@@ -7,7 +7,12 @@
     "composer-permission-mode-visibility": true,
     "composer-recent-model-configurations-v1": [
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6-astra",
+        "reasoningEffort": "high",
+        "serviceTier": "priority"
+      },
+      {
+        "model": "gpt-6.2-sol",
         "reasoningEffort": "high",
         "serviceTier": "priority"
       },
@@ -15,11 +20,6 @@
         "model": "gpt-6.1-terra",
         "reasoningEffort": "high",
         "serviceTier": "priority"
-      },
-      {
-        "model": "gpt-6.1-sol",
-        "reasoningEffort": "high",
-        "serviceTier": null
       }
     ],
     "flat-project-sidebar-preferences-v1": {
@@ -34,7 +34,7 @@
   },
   "config": {
     "approval_policy": "never",
-    "model": "gpt-6.1-terra",
+    "model": "gpt-6.2-sol",
     "model_reasoning_effort": "high",
     "sandbox_mode": "danger-full-access",
     "service_tier": "priority"
@@ -1809,6 +1809,13 @@
       "thread_section_id": null
     },
     "01a21c60-a5f6-7242-9beb-842df0541c4b": {
+      "is_pinned": false,
+      "project_id": "01a1632f-1740-7682-9fd1-c72c516dbb71",
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a22aa4-0146-7c73-ba86-992546846a00": {
       "is_pinned": false,
       "project_id": "01a1632f-1740-7682-9fd1-c72c516dbb71",
       "section_entered_at_ms": null,

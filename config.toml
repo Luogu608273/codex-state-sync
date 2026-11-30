@@ -1,4 +1,4 @@
-model = "gpt-6.1-terra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 service_tier = "priority"
 sandbox_mode = "danger-full-access"
@@ -81,7 +81,7 @@ BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
 BROWSER_USE_CODEX_APP_VERSION = "26.1027.30824"
 NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/605/.codex/plugins/cache/openai-bundled/browser/26.1027.30824/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_NATIVE_PIPE = "1"
-SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-f85cb712-54d3-4516-ba8b-2b1cc006faf5'
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-d49d9216-c118-4d0f-abf7-a1ffd2e3c67f'
 CODEX_CLI_PATH = 'C:\Users\605\AppData\Local\Programs\Codex\app\resources\codex.exe'
 NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
