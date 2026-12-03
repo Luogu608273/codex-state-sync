@@ -1,3 +1,76 @@
+# Task Group: MAA WHK Assistant high-school chemistry acid-base titration tutoring
+
+scope: Continue Chinese, one-question-at-a-time practice on acid-base titration, endpoint/error reasoning, indicators, hydrolysis, and half-equivalence points.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the tutoring cadence and chemistry checks for comparable high-school problems; resume the unanswered half-equivalence prompt rather than declaring mastery.
+
+## Task 1: Acid-base titration and salt-hydrolysis guided practice
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-02T07-10-13-Tr3Y-chinese_chemistry_acid_base_titration_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T16-38-27-01a23596-edd1-78e3-a643-edaf51d0bf6a_01a235e7-b47f-7f63-906e-86fdb45e76d4.jsonl, updated_at=2026-12-02T08:51:33+00:00, partial: half-equivalence question unanswered)
+
+### keywords
+
+- 酸碱滴定, 滴定误差, 酚酞, 甲基橙, 半计量点, pH≈pKa, Ka, 0.08000 mol/L, 有效数字
+
+## User preferences
+
+- when tutoring, the user answered each prompt directly ("总共用掉 16.2 mL", "会偏高吧", "酚酞吧") -> use short Socratic steps, one judgement/calculation at a time, with immediate confirmation or correction. [Task 1]
+- when the user corrected “应该有 0.08 mol/L” -> check arithmetic and significant figures explicitly; retain `0.08000 mol/L` when the data warrant it. [Task 1]
+
+## Reusable knowledge
+
+- `c(NaOH)=0.1000×16.00/20.00=0.08000 mol/L`; burette readings increase downward, so `16.50−0.30=16.20 mL` and the terminal zero is significant. [Task 1]
+- With HCl titrating NaOH, phenolphthalein changes shallow red to colourless and remains so after shaking about 30 seconds. A tip droplet not delivered into the flask makes the read volume include unreacted HCl, so calculated NaOH concentration is high; using NaOH to rinse the conical flask similarly adds unaccounted NaOH and gives high. [Task 1]
+- Strong acid–strong base equivalence is approximately pH 7 at 25 °C. Acetic acid titrated by NaOH has an alkaline equivalence point through acetate hydrolysis; choose phenolphthalein (about pH 8.2–10), not methyl orange (3.1–4.4), for its roughly 7.5–10 jump. [Task 1]
+
+## Failures and how to do differently
+
+- Do not mark the tutoring complete: first ask the user to derive the `Ka/c(H+)` relation for the 10.00 mL half-equivalence point (20.00 mL total), then confirm `pH≈pKa`. [Task 1]
+- “Stopping at pH=7 is low” applies only if pH 7 was wrongly treated as the endpoint; choose the endpoint from indicator range and the pH jump. [Task 1]
+
+# Task Group: MAA OI Assistant P18116 dual ST-table implementation and performance analysis
+
+scope: Implement Luogu P18116 in the user's contest C++ style, validate it thoroughly, and measure real bottlenecks before claiming micro-optimizations help.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=Reuse the implementation/test plan only after checking P18116 constraints, compiler, input, and target platform; local Windows timings do not explain a contest timing by themselves.
+
+## Task 1: Write and verify P18116 with bidirectional ST tables and binary search
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-11-30T04:16:17+00:00, success: 10 samples, 1200 differential cases, and constructed full scale passed)
+
+### keywords
+
+- P18116, brave.cpp, st1, st2, query1, query2, binary search, RMQ, CKK, brave10.in, TDM-GCC 10.3.0
+
+## Task 2: Explain local 3 s versus contest 900 ms timing
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-11-30T04:16:17+00:00, partial: actual contest build/platform unavailable)
+
+### keywords
+
+- GetProcessTimes, wall-clock, CPU time, fread, buffered output, 235714097 RMQs, 2.53s, 900ms, i5-12500
+
+## User preferences
+
+- when the user asked “参照我的码风重写” -> inspect actual current CKK examples and follow their global arrays, short names, `init/solve/main`, and tab-indented contest formatting. [Task 1]
+- when the user said “st 表要开成 st1 st2” and “query 不要传 st 数组” -> make the requested constant-factor variant, then benchmark it rather than assuming a gain. [Task 1][Task 2]
+- when asking “为什么跑了 3s，我赛场上是 900ms” -> report reproducible wall/CPU timing, machine/compiler, I/O contribution, and operation counts; do not attribute cross-platform differences without evidence. [Task 2]
+
+## Reusable knowledge
+
+- The validated solution uses global `st1[M][N]`/`st2[M][N]` with separate `query1`/`query2`; preprocessing is `O(n log n)`, and each query alternates directional binary searches at about `O(log n log A)`. Keep test artefacts under `C:\Users\605\Documents\Output\P18116`, not the project. [Task 1]
+- Evidence: official `brave1.in`–`brave10.in`, 1200 random stepwise-brute cases, and a constructed total `N=Q=600000` stress case passed. [Task 1]
+- On i5-12500 / Windows / TDM-GCC 10.3.0, `brave10` had about 600000 queries, 13,178,334 legs, 235,714,568 binary steps, and 235,714,097 RMQs. `fread` plus buffered output lowered about 3.31 s to 2.53 s; table splitting and removing the table parameter were noise/small fluctuation because `-O2` already largely inlined them. [Task 2]
+
+## Failures and how to do differently
+
+- No actual contest source, compiler flags, platform, or matching timer was available; call the 900 ms cause unconfirmed. To pursue it, compare a fast-I/O build on the same input, compiler, and timing method first. [Task 2]
+- If fast I/O still misses target, reduce binary-search/RMQ work or its per-query constant; do not keep selling `st1/st2` or parameter removal as deterministically effective. [Task 2]
+
 # Task Group: Zhengrui 2246 “股票” linearization and original-problem lookup
 
 scope: Replace the stock solution's sparse-table/discretization bottlenecks with a validated O(n) preprocessing path, and report source lookup only at the level evidence supports.
@@ -327,16 +400,16 @@ applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Use for M
 - Symptom: “smooth lighting failed” is interpreted as a sealed room suddenly becoming dark -> cause: the visual observation was not restated first -> confirm whether the user means uniform face brightness, stepwise light levels, AO, or global darkness before dating it. [Task 1]
 - Symptom: “PE 0.14.0 corresponds to Java 1.8” is stated as a strict equivalence -> cause: redstone components arrived on different timelines -> list matched and unmatched features; observer presence rules out Java 1.8 as a single-feature-complete match. [Task 1]
 
-# Task Group: PCL Minecraft 26.3 Fabric repair and modded gameplay questions
+# Task Group: PCL Minecraft Fabric repair, modded gameplay, and Java diagnosis
 
-scope: Repair the actual PCL-selected Fabric profile through local configuration, then answer version-specific 26.3 mod compatibility and diamond-acquisition questions.
-applies_to: cwd=D:\PCL 正式版 2.12.7.3; reuse_rule=Reuse the profile/caching checks only for this PCL layout or after confirming an equivalent structure; recheck mod metadata and Minecraft version-specific loot/mechanics.
+scope: Diagnose effective PCL instance configuration/logs, answer 26.3 Fabric questions, and keep legacy Forge Java requirements isolated per instance.
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Recheck selected profile, mod metadata, and per-instance Java requirement; static validation is not a launch test when the user asked not to run it.
 
 ## Task 1: Repair the PCL 26.3 instance so it launches Fabric Loader 0.20.1
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-10T02-02-13-rEKc-repair_pcl_fabric_26_3_and_minecraft_diamond_options.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-13T00:08:59+00:00, success: static Fabric/profile/dependency validation passed)
+- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: static Fabric/profile/dependency validation passed)
 
 ### keywords
 
@@ -346,7 +419,7 @@ applies_to: cwd=D:\PCL 正式版 2.12.7.3; reuse_rule=Reuse the profile/caching 
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-10T02-02-13-rEKc-repair_pcl_fabric_26_3_and_minecraft_diamond_options.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-13T00:08:59+00:00, success: Modrinth side requirements checked)
+- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: Modrinth side requirements checked)
 
 ### keywords
 
@@ -356,16 +429,27 @@ applies_to: cwd=D:\PCL 正式版 2.12.7.3; reuse_rule=Reuse the profile/caching 
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-10T02-02-13-rEKc-repair_pcl_fabric_26_3_and_minecraft_diamond_options.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-13T00:08:59+00:00, success: local loot tables and vault constraint checked)
+- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, partial: local loot tables and vault constraint checked)
 
 ### keywords
 
 - diamonds, Y=-58, branch mining, TNT tunnel bore, Fortune III, trial vault, ominous vault, 128 players
 
+## Task 4: Fix a 1.18.2 Forge Java mismatch without changing the 26.3 instance
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: log identified JDK 25 selection)
+
+### keywords
+
+- Minecraft 1.18.2, Forge 40.2.10, Java 17, Microsoft JDK 25.0.1, Unsupported class file major version 69, javaw.exe
+
 ## User preferences
 
 - when repairing Windows/PCL configuration, the user said “不要使用 Computer Use，使用命令行解决问题” -> use the command line rather than GUI automation. [Task 1]
 - when the user said “不用启动，修好了告诉我” -> complete static configuration, dependency, and file validation without launching the game unless requested. [Task 1]
+- when the user emphasized “必须要钻石本体，钻石装备已经通过村民获取了” -> distinguish diamond items from equipment sources. [Task 3]
 
 ## Reusable knowledge
 
@@ -373,12 +457,14 @@ applies_to: cwd=D:\PCL 正式版 2.12.7.3; reuse_rule=Reuse the profile/caching 
 - Set `PCL\\config.json` `MinecraftInstallManifest.Components.ModLoaderVersions.Fabric` to the loader version and clear `.minecraft\\PCL.ini` `InstanceCache` after a version-profile repair. The validated repair also checked seven official Fabric libraries, the KnotClient entry, the Mojang client hash, manifest, cache invalidation, and nine enabled mods' required dependencies. [Task 1]
 - `colorful-anvils-unoffical-port` is marked `client_side=required` and `server_side=required`: install it on both sides for multiplayer; a single-player world has its embedded server locally. [Task 2]
 - Vanilla single-player/small servers have no practical stationary diamond-item farm. Batch acquisition is Y=-58 branch mining or a TNT tunnel bore with Fortune III. Trial-chamber vaults can yield diamonds, but a vault records its most recent 128 distinct players, so one player cannot repeatedly key-farm it for production. [Task 3]
+- A Minecraft 1.18.2 + Forge 40.2.10 pack requiring Java 17 failed because PCL chose Microsoft JDK 25.0.1 (`Unsupported class file major version 69`). Set that pack's per-instance 64-bit Java 17 `bin\\javaw.exe`; do not alter the 26.3 Java-25 instance. [Task 4]
 
 ## Failures and how to do differently
 
 - Symptom: Fabric files exist but PCL still starts vanilla -> cause: only the nested loader profile was checked -> inspect the root version JSON, its `mainClass`, and PCL install manifest; invalidate `InstanceCache`. [Task 1]
 - Symptom: a repair validation starts Minecraft without consent -> cause: treating launch testing as mandatory -> honor “不用启动”; report the exact static checks completed and their boundary. [Task 1]
 - Symptom: trial-vault rewards are presented as solo diamond automation -> cause: omitting the 128-distinct-player history constraint -> distinguish loot availability from a practical repeatable farm. [Task 3]
+- Symptom: an old Forge pack breaks after a Java update -> inspect the launch log's actual selected Java, then change only that instance's runtime. [Task 4]
 
 # Task Group: MAA OI Assistant two-dimensional prefix-sum DP optimization
 
@@ -659,16 +745,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - P9531, JOIST 2022, Reconstruction Project, LCT, Kruskal, MST, DSU, prefix-suffix MST, |t-x|<w-x, interval, oi-training
 
-## Task 18: Prepare five Zhengrui contest packages, including C++ SPJs
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-02T12-58-40-2sVT-zr_batch_solutions_and_cpp_spj_preference.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\archived_sessions\rollout-2026-11-02T20-58-41-01a19c57-2be6-7db3-b1a8-461248416d85.jsonl, updated_at=2026-11-02T13:46:19+00:00, 20 problems/78 files locally validated and SHA-256 read-back verified)
-
-### keywords
-
-- 正睿, ZR2-4, ZR2-6, ZR2-7, ZR2-8, ZR2-9, std.cpp, solution.md, partial.cpp, SPJ, spj.cpp, Google Drive, ZROI
-
 ## Task 22: Complete Zhengrui #2235 ZR2-10 package and repair the embedded browser
 
 ### rollout_summary_files
@@ -689,16 +765,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - tree-dp, rerooting, radius R, f_u, g_u, h_v, O(n² log n), O(n log n), (s,d), state merge, connected component
 
-## Task 21: Record P17833《迁徙》prompt-assisted AC review
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-02T06-37-55-TRyP-record_p17833_migration_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\02\rollout-2026-11-02T18-12-33-01a19afa-952a-7cb0-980e-490708b8601b_01a19bbf-141d-76e2-ac02-07f051486742.jsonl, updated_at=2026-11-02T10:14:05+00:00, user-reported prompt-assisted AC; implementation/judge record not inspected)
-
-### keywords
-
-- P17833, 迁徙, migrate, pre, suf, 最短路, 状态压缩, 分叉计数, 桶统计, O(n)
-
 ## User preferences
 
 - when the user said “不讨论这个证明了，你告诉我有哪些满足四边形不等式的东西” -> when a proof detail is no longer useful, switch to a reusable classification/examples rather than continuing that proof. [Task 39]
@@ -717,13 +783,10 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - when the user says “过了，原题是 P14347，你总结记录到原题题号” -> archive under the confirmed formal problem number as well as the training name; mark it “提示后 AC/提示后完成” rather than independent mastery. [Task 28]
 - when the user supplies a WA implementation or says “TLE 了，有什么卡常建议吗 给完整代码” -> first produce a smallest concrete counterexample and minimal boundary fix; for performance, retain the verified algorithm and give the complete replacement rather than generic tips. [Task 29]
 - when the user says "过了，总结记录吧" -> update training record and single-problem review, preserving prompt-assisted AC versus independent mastery. [Task 2]
-- when the user says "过了，总结记录吧" after P17833 -> record the user's existing derivation separately from hint-supplied steps and retain "提示后 AC，未独立重做" rather than marking mastery. [Task 21]
 - for [hint], give one advancing hint and wait; honor "是/否", "只找原题", and "不要给思路" literally. [Task 2]
 - when the user says "有原题吗，我想做一下" -> prioritize a submit-ready problem/link and necessary property hint, not full code/solution. [Task 3]
 - when the user has the framework and says "问题在于单点修改怎么证明" -> address that exact proof gap rather than restating the full algorithm. [Task 10]
 - when teaching CSP-S 2026 T4, the user said “教我今年 ST4，我场上会了 n^4” and supplied `f_{u,s,d,k,1/2}` -> continue from the user's state and symbols; give exactly one next observation, then wait rather than re-teaching or disclosing a full solution. [Task 19]
-- when delivering Zhengrui materials, the user required `ZR2-场次`, `std.cpp`/`solution.md`/`partial.cpp`, and “额外留一下 SPJ” -> use the requested competition directory names; for interactive problems leave a local judge and running notes. [Task 18]
-- when the user said “留 cpp SPJ。顺便在本地 agents 里面写一下，编写 SPJ 时优先考虑 cpp” -> prefer C++ for special/interactive judges and retain compilable `.cpp` source. [Task 18]
 - when the embedded browser blocked a requested contest package, the user said “直接尝试修复”“继续，不用问我” -> continue safe diagnosis and repair rather than returning the environment problem for user action. [Task 22]
 - when discussing this tree DP, the user clarified selection is “尽量靠近根” and an overextended component adds at “原连通块的最高点的父亲” -> retain these canonical placements explicitly in transitions and connectivity reasoning. [Task 19]
 
@@ -752,9 +815,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - P9531 has `N≤500, M≤100000, Q≤1000000`; per-query O(n) merging is the bottleneck. For a fixed edge `e=(u,v,w)` and `x≤w`, use Kruskal's strict-smaller-cost connectivity criterion and first solve `|t-x|<w-x` to turn edge selection into an x-interval question. [Task 25]
 - CF379F: dynamic leaf additions update diameter endpoints by comparing distances to both old endpoints via LCA/binary lifting; prove the diameter-endpoint property before relying on it. [Task 3]
 - For a rooted side, the proposed O(n log n) summary is `(s,d)`: `s=0` means no selected point and `d` is maximum depth kept below R; `s>0` is minimum selected count and `d` is distance to the component's highest point. Optimize first by `s`, then smaller `d`. On adding one parent: unselected depth reaching R becomes `(1,0)` by selecting the new root; an existing component that exceeds the radius becomes `(s+1,R)` by adding the parent of its highest point. The older fixed-root recurrence is `f_u=1+Σ[h_v+1>R]f_v`. [Task 19]
-- P17833《迁徙》: after fixing adjacent fork points `b,b+1`, keep the local splice constraints `L_b=a` and `R_{b+1}=c`; `(pre_a+1)(suf_c+1)` alone is insufficient. Compress the last/first-edge conditions into one-dimensional `pre/suf`, then aggregate independent left/right candidates with forward/reverse buckets for O(n) time and O(n) space; keep `a<b`, `c>b+1`, and zero-length extensions counted as 1. [Task 21]
-- The Zhengrui batch delivered 20 problems/78 files in `ZR2-4`, `ZR2-6`, `ZR2-7`, `ZR2-8`, `ZR2-9`; 40 programs compiled, 36 ordinary file-IO checks and 4 local-interactor checks passed, and SHA-256 read-back passed. The retired local Drive-sync path is not a current default; use connected Drive tools instead. [Task 18] [ad-hoc note]
-- Interactive deliverables include `ZR2-4\check\spj.cpp` and `ZR2-9\period\spj.cpp` plus `judge.md`. `check` has a deterministic 9-round finite-state certificate; `period` has a n<=1e6 9-query upper-bound certificate and 16,587 local hidden-string tests. [Task 18]
 - ZR2-10 has `README.md`, `validation.json`, and four problem folders each containing `solution.md`, `std.cpp`, and `partial.cpp`. All eight programs compiled with TDM-GCC 10.3.0 C++17 `-O2`; samples, 623 independent small-data cases, file IO, stress, and SHA-256 read-back passed, but it was not online-submitted. [Task 22]
 
 ## Failures and how to do differently
@@ -774,9 +834,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - P9531 teaching stopped after the first interval hint and has no user confirmation, LCT model, proof, complexity, or implementation validation; wait for the user's inequality/connectedness response, then supply only one additional observation. [Task 25]
 - Tree rerooting has not derived the multi-branch merge, a full rerooting/data structure, or an O(n log n) proof. Before implementing, prove merge sufficiency and per-edge/amortized complexity, verify `(s,d)` for outside-side interactions, and check R=0/1, leaves, and both cut-side maximum-distance definitions. [Task 19]
 - Symptom: embedded browser shows “This page crashed” / `render process gone exitCode=18 reason=launch-failed` -> inspect Codex browser logs and Windows SideBySide first. In this rollout the missing assembly was `156.0.8078.48`; adding `156.0.8078.48.manifest` declaring `chrome_elf.dll` restored statement access. [Task 22]
-- P17833's user-reported AC did not include final code or online judge evidence; do not present implementation or complexity as submission-verified. Before multiplying decomposed path counts, explicitly check the local three-point splice condition; otherwise the direct product misses valid constraints. [Task 21]
-- Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [Task 18] [ad-hoc note]
-- Random `check` observations of at most 6 rounds do not prove an 8-round guarantee; distinguish them from the deterministic 9-round partial certificate. [Task 18]
+- Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [ad-hoc note]
 
 # Task Group: MuMu virtrite 2 Windows transparency utility
 
@@ -916,59 +974,47 @@ applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Requery v
 - Symptom: a snapshot is presented as BOF's final individual ranking -> cause: sorting raw average rather than the official category -> name the metric and date, and mark scores volatile. [Task 2]
 - Symptom: UTF-8 output fails with `UnicodeEncodeError: 'gbk' codec can't encode character` -> set `PYTHONIOENCODING=utf-8` or `sys.stdout.reconfigure(encoding='utf-8')`. Naive substring matches such as xi/Yi Xi or uma/JURUMA are candidates only; require conservative boundaries and official Credits/team-role verification. [Task 3]
 
-# Task Group: Chat research on NetEase rankings and Arknights current modes
+# Task Group: Chat research on NetEase ranking order and Arknights Morpheus damage
 
-scope: Evidence-led research on NetEase server ordering and current Arknights Garrison Protocol/Matrix behavior.
-applies_to: cwd=C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule=Recheck current game season and platform responses; treat the Matrix UI conclusion as unconfirmed until tested in game.
+scope: Distinguish NetEase’s returned hot order from capped display fields, and calculate Morpheus skills under explicit target/trigger assumptions.
+applies_to: cwd=C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule=Recheck platform responses, live character data, target positioning, and any current-game details before reuse.
 
 ## Task 1: NetEase equal-heat ordering
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_tie_order_and_arknights_garrison_strategies.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-11-26T11:10:24+00:00, partial: returned order verified; internal tie-break undocumented)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_hot_song_order_and_arknights_morpheus_damage_analysi.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-02T10:20:18+00:00, partial: returned order verified; internal tie-break undocumented)
 
 ### keywords
 
 - 网易云, popularity=100, score=100, /api/v1/artist/songs, order=hot, 塞壬唱片-MSR, 铁花飞, Speed of Light, 评论数
 
-## Task 2: Garrison Protocol 精准奥术 / 不屈 strategy
+## Task 2: Calculate Morpheus S2/S3 damage and recommend a daily skill
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_tie_order_and_arknights_garrison_strategies.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-11-26T11:10:24+00:00, current pact/build guidance)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_hot_song_order_and_arknights_morpheus_damage_analysi.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-02T10:20:18+00:00, uncertain: conditional panel calculation, not full live combat proof)
 
 ### keywords
 
-- 卫戍协议, 精准, 奥术, 不屈, 霍尔海雅, 圣聆初雪, 森蚺, 大丑, 砾, PRTS盟约记录
-
-## Task 3: Holographic Combat Matrix historical settlement replay
-
-### rollout_summary_files
-
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_tie_order_and_arknights_garrison_strategies.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-11-26T11:10:24+00:00, uncertain: no in-game UI verification)
-
-### keywords
-
-- 全息作战矩阵, 回顾焦点, 危机合约, 历史结算, completed indicators, Terminal, Cycle Challenges
+- 莫菲丝, Morpheus, 二技能, 三技能, 梦醒, 卡尔顿, DPS, 总伤, 溅射, PRTS
 
 ## User preferences
 
 - when platform scores tie, the user corrected: "不对不对，你研究一下网易云相同热度是怎么排的" -> reproduce the displayed/server order rather than substitute comment counts. [Task 1]
-- when asking game-build follow-ups, the user asked for exact substitutions and strategy details -> give operator roles, activation thresholds, layer caps, and fallback cards rather than generic archetype advice. [Task 2]
-- when clarifying “就是大合约里面那个‘回顾焦点’” -> distinguish replaying a historical highest-score settlement from viewing medals/completed indicators. [Task 3]
+- when community data are missing, the user said “如果社区没有数据你就对着面板算一个总伤” -> state level/trust/potential/module/resistance/buff/position assumptions and separate operator, summon, and mechanism damage. [Task 2]
+- when the user asked “区分一下” and whether 梦醒 was included -> always show per-enemy and all-enemies total, and label which mechanisms/triggers are or are not included. [Task 2]
 
 ## Reusable knowledge
 
-- `popularity=100` and `score=100` are exposed/rounded fields, not a tie-break. `/api/v1/artist/songs?id=32540734&order=hot` reproduced artist-page order; its first six were 铁花飞, Speed of Light, 酸橙色信笺, 直到大地变成一颗酸橙, Little Wish, 浸春芜. Comment totals cannot reconstruct that order. [Task 1]
-- 精准 and 奥术 both activate at two units; pursue three distinct units of each only when the board supports it. 霍尔海雅 is the core tier-IV layer engine; 圣聆初雪 is a viable later 奥术 carry and can replace 卡达 without forcing three 谢拉格. [Task 2]
-- 不屈 beginner route: 森蚺 strategy's 大丑 can repeatedly defeat 砾 with friendly fire to stack 不屈 and reach reliable ground-unit redeployment; 百炼嘉维尔“意志鼓舞” and 大帝“加急调派” are alternatives. [Task 2]
-- Crisis Contract documents “回顾焦点” as replaying a historical highest-score settlement without a new record. Matrix sources document permanent batches, scores, medals, and completed indicators, but no equivalent replay control. [Task 3]
+- `popularity`/`score` can saturate at 100. `/api/artist/top/song?id=...` and `/api/v1/artist/songs?id=...&order=hot` preserve the server hot sequence, but public material does not expose its tie algorithm; comments from `/api/v1/resource/comments/R_SO_4_{song_id}` do not reproduce it. [Task 1]
+- At E2 90, max trust, potential 1, module 3, no external buff, zero RES, Morpheus attack is 795. S2 base: about 2,609 DPS / 104,300 over 40 s to one target, plus conditional 7,155 Dreamwake explosions. S3 base: about 2,971 DPS / 104,000 over 35 s single-target; 2 close targets total about 302,900 including mutual splash. [Task 2]
+- Use parameterized totals rather than a false “all mechanics” number: `D2=2385*N普攻+7155*N梦醒爆炸+357.75*N撞击有效跳数+150*N卡尔顿有效攻击段数`; `D3=4754.1*N主伤+2170.35*N溅射+310.05*N撞击有效跳数+150*N卡尔顿有效攻击段数`. S3 is the conditional daily default; S2 suits dense/control/sleep setups. [Task 2]
 
 ## Failures and how to do differently
 
 - Do not sort capped popularity by comments or infer a cross-artist/global Top 20 from separate artist hot lists; preserve `order=hot` and label its internal rule undocumented. [Task 1]
-- Verify exact season/sequence, operator skill assignments, and deployment-direction wording before a fixed Protocol build; terminology/effects may change. [Task 2]
-- Documentation silence does not establish Matrix lacks the feature: inspect a completed Matrix result UI before a definitive answer. [Task 3]
+- Early calculation omitted Dreamwake and blurred per-target versus aggregate damage. First list direct damage, triggered damage, summon/module terms, trigger counts, and geometry; if counts are unfixed, give formulas or explicitly idealized scenarios. [Task 2]
 # Task Group: MAA Arknights Assistant roguelike resume-existing-exploration analysis
 
 scope: Determine whether MAA can take over an already-running Integrated Strategies exploration without abandoning it; distinguish source-chain inference from device-tested behavior.

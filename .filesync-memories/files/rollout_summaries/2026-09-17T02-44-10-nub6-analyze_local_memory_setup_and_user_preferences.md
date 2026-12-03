@@ -1,6 +1,6 @@
 thread_id: 01a0ad40-0a71-7253-b435-433591a7cbc0
 updated_at: 2026-11-23T12:41:15+00:00
-rollout_path: \\?\C:\Users\605\.codex\sessions\2026\09\17\rollout-2026-09-17T10-44-10-01a0ad40-0a71-7253-b435-433591a7cbc0.jsonl
+rollout_path: C:\Users\605\.codex\archived_sessions\rollout-2026-09-17T10-44-10-01a0ad40-0a71-7253-b435-433591a7cbc0.jsonl.zst
 cwd: \\?\C:\Users\605\Documents\Codex\2026-09-17\h
 
 # 阅读用户资料并整理为本地记忆，随后修正记忆范围与指令分组

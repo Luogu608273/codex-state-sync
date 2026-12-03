@@ -7,14 +7,14 @@
     "composer-permission-mode-visibility": true,
     "composer-recent-model-configurations-v1": [
       {
-        "model": "gpt-6.1-sol",
-        "reasoningEffort": "high",
-        "serviceTier": null
-      },
-      {
         "model": "gpt-6.2-sol",
         "reasoningEffort": "high",
         "serviceTier": "priority"
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "reasoningEffort": "high",
+        "serviceTier": null
       },
       {
         "model": "gpt-6.1-terra",
@@ -34,7 +34,7 @@
   },
   "config": {
     "approval_policy": "never",
-    "model": "gpt-6.1-terra",
+    "model": "gpt-6.2-astra",
     "model_reasoning_effort": "high",
     "sandbox_mode": "danger-full-access",
     "service_tier": "priority"

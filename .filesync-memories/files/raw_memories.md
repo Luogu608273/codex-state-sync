@@ -5,7 +5,7 @@ Merged stage-1 raw memories (stable ascending thread-id order):
 ## Thread `01a0ad40-0a71-7253-b435-433591a7cbc0`
 updated_at: 2026-11-23T12:41:15+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\2026-09-17\h
-rollout_path: \\?\C:\Users\605\.codex\sessions\2026\09\17\rollout-2026-09-17T10-44-10-01a0ad40-0a71-7253-b435-433591a7cbc0.jsonl
+rollout_path: C:\Users\605\.codex\archived_sessions\rollout-2026-09-17T10-44-10-01a0ad40-0a71-7253-b435-433591a7cbc0.jsonl.zst
 rollout_summary_file: 2026-09-17T02-44-10-nub6-analyze_local_memory_setup_and_user_preferences.md
 
 ---
@@ -80,85 +80,66 @@ References:
 - 最终输出是仅包含合并后的 hint/teach 片段的写作块。
 
 ## Thread `01a12fd8-6c2e-79d0-ad7d-1a99f236e032`
-updated_at: 2026-11-26T11:10:24+00:00
+updated_at: 2026-12-02T10:20:18+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat
 rollout_path: \\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl
-rollout_summary_file: 2026-10-12T11-21-15-0NtU-netease_tie_order_and_arknights_garrison_strategies.md
+rollout_summary_file: 2026-10-12T11-21-15-0NtU-netease_hot_song_order_and_arknights_morpheus_damage_analysi.md
 
 ---
-description: Investigated NetEase tie-order behavior and current Arknights Garrison Protocol builds; music ranking remained incomplete, while 精准奥术/不屈 guidance was grounded in current pact data. Historical Matrix settlement replay was not verified.
-task: netease_tie_order_arknights_garrison_strategy
-task_group: C:\Users\605\Documents\Codex\2026-10-22\new-chat
-task_outcome: partial
-cwd: C:\Users\605\Documents\Codex\2026-10-22\new-chat
-keywords: 网易云, popularity=100, order=hot, artist_songs, 精准, 奥术, 不屈, 霍尔海雅, 圣聆初雪, 森蚺, 大丑, 砾, 回顾焦点
+description: 网易云同热度排序研究未完成；随后完成莫菲丝二三技能的条件化伤害计算与日常技能建议，核心教训是严格区分每敌人伤害、全体合计和未计入机制
+task: 分析莫菲丝二三技能总伤并推荐日常技能
+task_group: arknights-strength-calculation
+ task_outcome: uncertain
+cwd: \\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat
+keywords: 莫菲丝, 明日方舟, PRTS, 卡尔顿, 二技能, 三技能, 梦醒, 噩梦, 总伤, DPS, 网易云排序
 ---
 
-### Task 1: NetEase equal-heat ordering
+### Task 1: 网易云同热度排序
 
-task: Determine how NetEase orders songs whose visible popularity/heat values are equal.
-task_group: NetEase music ranking
+task: 研究网易云相同热度值的真实排序规则
+task_group: netease-music-ranking
 task_outcome: partial
 
 Preference signals:
-- The user corrected the proxy approach: “不对不对，你研究一下网易云相同热度是怎么排的” -> preserve NetEase’s displayed/server ordering instead of replacing it with comment counts.
+- 用户说“改按评论数，制作能区分名次的榜单”，随后看到截图又纠正“研究一下网易云相同热度是怎么排的” -> 不要把饱和字段或评论数擅自当成平台真实排序；必须核对实际排序入口。
 
 Reusable knowledge:
-- `popularity=100` and `score=100` are rounded/exposed fields and cannot explain the displayed order. `/api/v1/artist/songs?id=32540734&order=hot` reproduced the artist page order.
-- Verified first six 塞壬唱片-MSR hot songs: 铁花飞, Speed of Light, 酸橙色信笺, 直到大地变成一颗酸橙, Little Wish, 浸春芜; all had popularity 100.
-- Comment totals do not define this order: 铁花飞 had 8,083 comments but preceded Speed of Light with 25,285.
+- `popularity`/`score` 可全部为100，不能排序；`/api/artist/top/song?id=...` 与 `/api/v1/artist/songs?id=...&order=hot` 返回网易云服务端的歌手热门顺序，但公开资料未验证其具体算法。
+- 评论总数可用 `/api/v1/resource/comments/R_SO_4_{song_id}?limit=1&offset=0` 查询，但评论数与热门作品顺序不一致。
 
 Failures and how to do differently:
-- Do not sort tied popularity values by comments unless the user explicitly asks for that proxy. The tie-break algorithm was not identified; report the returned `order=hot` sequence and mark the internal rule undocumented.
-- The requested cross-game 20-song lists were not completed.
+- 任务没有完成最终二游和明日方舟榜单；未来需明确歌手内热门顺序不能直接推出跨歌手全站排名。
 
 References:
-- `https://music.163.com/api/artist/32540734`
-- `https://music.163.com/api/v1/artist/songs?id=32540734&order=hot&limit=100&offset=0`
-- API module contract: `order: query.order || 'hot' //hot,time`
+- 塞壬唱片-MSR artist ID `32540734`；HOYO-MiX artist ID `12487174`。
+- 证据：`铁花飞` 8083评论却排在 `Speed of Light` 25285评论之前；两者公开热度均100。
 
-### Task 2: Garrison Protocol 精准奥术 / 不屈
+### Task 2: 莫菲丝总伤与技能选择
 
-task: Explain how to play current Garrison Protocol 精准奥术 and 不屈 builds.
-task_group: Arknights Garrison Protocol strategy
-task_outcome: success
-
-Preference signals:
-- The user asked targeted operator substitutions and strategy details, so future answers should provide exact roles, activation counts, layer caps, and fallback cards rather than vague archetype descriptions.
-
-Reusable knowledge:
-- 精准奥术 core: 霍尔海雅 is a key tier-IV layer engine; skill activations add both active pact layers. Start with two-person activation, then pursue three distinct 精准 and three distinct 奥术 when the board can support it.
-- Useful skeleton: 霍尔海雅 + 空弦 + 承曦格雷伊 + 华法琳 + 艾雅法拉 + 卡达/other Arcane unit + 流明 + frontline. Avoid spending the entire economy chasing one exact operator.
-- 圣聆初雪 is a valid later Arcane damage carry. Her 谢拉格/奥术 trait gains SP and 谢拉格 layers when enemies freeze; she can replace 卡达 and does not require forcing a full three-谢拉格 composition.
-- 不屈 beginner strategy: choose 森蚺’s 大丑 strategy, use 大丑’s friendly-fire behavior to repeatedly defeat 砾, stack 不屈, and eventually obtain reliable ground-unit redeployment. 百炼嘉维尔“意志鼓舞” and 大帝“加急调派” are alternative support strategies.
-
-Failures and how to do differently:
-- Verify season/sequence and current operator skill assignments before giving a fixed build; terminology and effects can change between protocol versions.
-- Positioning effects such as “身前一格” must be explained relative to deployment direction.
-
-References:
-- Current-source handles: PRTS `卫戍协议·规程/PRTS盟约记录`, Closure Wiki `zh-tw/stronghold-protocol/3`, SquadPool `arknights-pacts`.
-- Core mechanics: 精准 and 奥术 activate with 2 units; their 3-unit effects provide ranged amplification/penetration and resistance reduction/anti-stealth. 森蚺 strategy + 大丑 + 砾 is the standard 不屈 loop.
-
-### Task 3: Holographic Matrix historical settlement replay
-
-task: Determine whether 全息作战矩阵 can reopen a prior settlement page like Crisis Contract’s “回顾焦点.”
-task_group: Arknights historical result UI
+task: 在缺少稳定实测时按面板计算莫菲丝二、三技能，并给出日常技能建议
+task_group: arknights-strength-calculation
 task_outcome: uncertain
 
 Preference signals:
-- The user clarified the exact feature: “就是大合约里面那个‘回顾焦点’” -> distinguish replaying a historical highest-score settlement from merely viewing medals or completed indicators.
+- 用户要求“如果社区没有数据你就对着面板算一个总伤” -> 统一说明等级、信赖、潜能、模组、法抗、外部拐和站位假设。
+- 用户要求“区分一下”每个人还是总共，并追问梦醒是否计入 -> 输出必须同时列每名敌人与全体合计，并明确是否打满机制。
 
 Reusable knowledge:
-- Crisis Contract documentation confirms “回顾焦点” can replay the historical highest-score settlement screen without creating a new record.
-- Matrix references confirm permanent batches and completed-indicator tracking, but no reliable source confirmed an equivalent replay feature.
+- 计算条件：精二90、满信赖、1潜、专三、三级模组、无外部拐、0法抗；攻击力 `795 = 675+60+60`。
+- 二技能基础：普攻约2385/次；专三梦醒爆炸约7155/次；本体单目标约2609 DPS、10.43万总伤；四目标分离各1次爆炸约44.60万合计；理想四目标聚集、每人吃4次爆炸约53.19万合计。梦醒次数受20%触发、噩梦和血量影响，不是固定值。
+- 三技能基础：单目标约2971 DPS、10.40万/35秒；双目标分离合计20.80万；双目标互溅合计30.29万；四目标特定聚集模型合计约49.29万。上述主要是本体主伤/溅射，未固定加入召唤物普攻和死亡撞击。
+- 公式必须参数化：`D2=2385*N普攻+7155*N梦醒爆炸+357.75*N撞击有效跳数+150*N卡尔顿有效攻击段数`；`D3=4754.1*N主伤+2170.35*N溅射+310.05*N撞击有效跳数+150*N卡尔顿有效攻击段数`。
+- 日常默认建议三技能：启动快、范围大、立即召唤4只卡尔顿并转移90%伤害；二技能用于密集敌群、控场或睡眠体系。此结论未获用户确认。
 
 Failures and how to do differently:
-- Do not claim Matrix lacks the feature solely because documentation omits it. The rollout did not perform an in-game verification; answer should remain “unconfirmed” until the actual Matrix result UI is checked.
+- 初次漏算二技能梦醒，后续补正；初次多目标表述易误解，必须从第一版就分“每名敌人/全体合计”。
+- 不要把“全部机制打满”压成一个无依据数字；若没有固定触发次数，给基础值+按触发次数的公式，或明确理想场景。
 
 References:
-- PRTS `危机合约` entry: explicit “回顾焦点” description.
-- PRTS `全息作战矩阵` entry: permanent batches, scores, medals, and completed indicators; no documented replay control.
+- `https://prts.wiki/w/莫菲丝`
+- `https://prts.wiki/w/卡尔顿`
+- `https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/master/zh_CN/gamedata/excel/character_table.json`
+- 机制关键词：`梦醒时，莫菲丝对其周围造成攻击力300%的法术伤害`；`攻击力+160%，同时攻击2个目标造成攻击力230%的法术伤害`；`90%直接转移给生命值最低的卡尔顿承担`。
 
 ## Thread `01a13a60-5be3-7973-8397-81dbf07ff71d`
 updated_at: 2026-11-25T06:16:27+00:00
@@ -531,48 +512,6 @@ References:
 - 用户反馈：`半透明正常，画面刷新正常，不闪屏`；最终老板键验证：`正常，直接半透明显示，不闪了`。
 - 最终自测：`Self-test exit code: 0`。
 
-## Thread `01a19afa-952a-7cb0-980e-490708b8601b`
-updated_at: 2026-11-02T10:14:05+00:00
-cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
-rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\02\rollout-2026-11-02T18-12-33-01a19afa-952a-7cb0-980e-490708b8601b_01a19bbf-141d-76e2-ac02-07f051486742.jsonl
-rollout_summary_file: 2026-11-02T06-37-55-TRyP-record_p17833_migration_review.md
-
----
-description: 记录 P17833《迁徙》提示后 AC；核心 takeaway 是把相邻分叉路径条件压入一维 pre/suf 状态，并按中心点拆成左右独立聚合，避免枚举三元组。
-task: P17833 迁徙训练复盘与训练档案更新
-task_group: oi-training记录
- task_outcome: success
-cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
-keywords: P17833, 迁徙, migrate, pre, suf, 最短路, 状态压缩, 分叉计数, 桶统计, O(n)
----
-
-### Task 1: P17833《迁徙》复盘记录
-
-task: 记录提示后 AC 的算法推导、卡点和后续检查项
-task_group: oi-training记录
-task_outcome: success
-
-Preference signals:
-- 用户说“过了，总结记录吧” -> 通过后希望立即更新训练记录、训练档案和单题复盘。
-- 文档将题目记为“提示后 AC，未独立重做，不标记已掌握”，且注明最终提交和评测记录未读取 -> 类似训练记录应区分用户反馈、提示程度与实际核验，不能把 AC 自动等同于掌握。
-
-Reusable knowledge:
-- 用户场上自述已有 O(n²) 窗口 DP，并独立得到：两条最短路恰有一个不同位置，且不同岛屿编号相邻。
-- 将涉及前后点的条件压入一维状态：`pre_c` 统计以 `c` 为终点且最后一跳满足 `R_a=c` 的路径数；`suf_a` 对称统计第一跳满足 `L_c=a` 的路径数。
-- 固定相邻分叉点 `b,b+1` 后，必须补拼接条件 `L_b=a` 与 `R_{b+1}=c`；仅使用 `(pre_a+1)(suf_c+1)` 会漏掉连接限制。
-- 左右候选集合在固定 `b` 后独立，可拆成乘积；用正反扫描桶分别统计 `|A_b|` 与 `|C_b|`，每个中心点 O(1)，讨论方案总复杂度 O(n) 时间、O(n) 空间。
-- 记录中明确保留边界：`a<b`、`c>b+1`，零长度延伸单独计 1；计数和乘法应使用足够宽的整数类型。
-
-Failures and how to do differently:
-- 未读取最终代码、线上评测和场上得分，未来引用时只能说“用户反馈 AC”，不能声称实现或复杂度已被提交验证。
-- 单一相邻分叉的完整证明及局部条件对全局最短路结构的充分性没有完整展开；后续重做时应补证明并独立实现。
-
-References:
-- `outputs/复盘/2026-11-02-P17833-迁徙.md`
-- `outputs/训练记录.md`：`## 2026-11-02 CSP-S 2026 T3 迁徙`
-- `outputs/训练档案.md`：`## 2026-11-02 迁徙：状态压缩与独立贡献聚合`
-- Verification: `git diff --check -- outputs/训练记录.md outputs/训练档案.md` exited successfully with no output.
-
 ## Thread `01a19bc7-cd8d-7ae1-b22c-027e9526ed71`
 updated_at: 2026-11-05T07:47:08+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
@@ -608,72 +547,6 @@ References:
 - cwd: `C:\Users\605\Documents\Codex\MAA OI Assistant`
 - Local transitions: `(s=0, depth reaches R) -> (1,0)` and existing component exceeding radius after one upward step -> `(s+1,R)`.
 - Prior notation: `f_u`, `g_u`, `h_v`, radius `R`.
-
-## Thread `01a19c57-2be6-7db3-b1a8-461248416d85`
-updated_at: 2026-11-02T13:46:19+00:00
-cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
-rollout_path: C:\Users\605\.codex\archived_sessions\rollout-2026-11-02T20-58-41-01a19c57-2be6-7db3-b1a8-461248416d85.jsonl
-rollout_summary_file: 2026-11-02T12-58-40-2sVT-zr_batch_solutions_and_cpp_spj_preference.md
-
----
-description: 完成五场正睿比赛的 20 题 std/solution/partial 整理并保存到本地 CKK，同步加入交互题 C++ SPJ；用户明确偏好 SPJ 优先使用并保留 cpp
- task: compile_and_deliver_zr2-4_zr2-6_zr2-7_zr2-8_zr2-9_solutions_with_spj
- task_group: MAA OI Assistant竞赛题解与本地云盘交付
- task_outcome: success
- cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
- keywords: 正睿, ZR2-4, ZR2-6, ZR2-7, ZR2-8, ZR2-9, std.cpp, partial.cpp, solution.md, SPJ, spj.cpp, 交互题, CKK, Google Drive, 本地同步盘, ZROI
----
-
-### Task 1: 五场比赛题解包
-
-task: 为正睿 #2214/#2225/#2226/#2227/#2234 编写并整理 std、题解、partial，保存到 CKK
- task_group: 竞赛题解编写与本地交付
- task_outcome: success
-
-Preference signals:
-- 用户指定二十联测目录格式为 `ZR2-场次`，最终应使用 `ZR2-4`、`ZR2-6`、`ZR2-7`、`ZR2-8`、`ZR2-9`。
-- 用户要求每题包含 `std.cpp`、`solution.md`、`partial.cpp`，并指定保存到 `C:\Users\605\我的云端硬盘\CKK`。
-- 用户后续明确要求交互题“额外留一下 SPJ” -> 交互题交付默认应附本地判题器和运行说明。
-
-Reusable knowledge:
-- 最终交付共 20 题、78 个文件，目标目录为 `C:\Users\605\我的云端硬盘\CKK\ZR2-4`、`ZR2-6`、`ZR2-7`、`ZR2-8`、`ZR2-9`；SHA-256 回读校验通过。
-- 40 份程序均完成编译；36 份普通程序通过默认文件 IO 检查，4 份交互程序通过本地交互器检查。
-- 交互题文件：`ZR2-4\check\spj.cpp`、`ZR2-4\check\judge.md`、`ZR2-9\period\spj.cpp`、`ZR2-9\period\judge.md`。
-- `check` 确定性 partial 的有限状态证书为最多 9 轮：`initial_states=195828`、`recovery_states=495315`、`transitions=12769602`。随机 std 本地 10000 组最多观察到 6 轮，但不应据此宣称 8 轮满分。
-- `period` 的质因子幂二分上界在 n≤1e6 时最多 9 次询问；本地交互测试覆盖 16587 个隐藏串，另有完整 n 上界证书。
-- 验证和产物统一放在 `C:\Users\605\Documents\Output\ZR-batch-20261102`，避免污染 Codex 工作区。
-
-Failures and how to do differently:
-- Google Drive 搜索没有定位 CKK，正睿网页直连也曾失败；用户指定本地同步盘后才完成。未来类似任务应优先检查 `C:\Users\605\我的云端硬盘\CKK`，不要把它当作普通 Google Drive API 目录。
-- `check` 的随机版和确定性 9 轮版必须在 README/solution 中明确区分；随机测试结果不能替代最坏轮数证明。
-- ending 的初版实现曾因后缀排序方向和空后缀处理出错，对拍发现后修正；类似大整数/位分配题必须保留独立小数据暴力验证。
-
-References:
-- `C:\Users\605\Documents\Output\ZR-batch-20261102\delivery.json`
-- `C:\Users\605\Documents\Output\ZR-batch-20261102\final-checks.json`
-- `C:\Users\605\Documents\Output\ZR-batch-20261102\interactive.json`
-- `C:\Users\605\Documents\Output\ZR-batch-20261102\spj-validation.json`
-
-### Task 2: C++ SPJ 偏好与项目规则
-
-task: 保留 cpp SPJ，并把“编写 SPJ 时优先考虑 cpp”写入本地 agents
- task_group: 项目工作流偏好与 AGENTS.md
- task_outcome: success
-
-Preference signals:
-- 用户原话：“留 cpp SPJ。顺便在本地 agents 里面写一下，编写 SPJ 时优先考虑 cpp” -> 未来编写特殊判题器或交互判题器时，默认优先 C++ 并保留 `.cpp` 源文件。
-
-Reusable knowledge:
-- 已修改 `C:\Users\605\Documents\Codex\MAA OI Assistant\AGENTS.md`，新增：`编写 SPJ（特殊判题器、交互判题器）时优先使用 C++，并保留 .cpp 源文件。`
-- 已写入 `C:\Users\605\.codex\memories_v2\extensions\ad_hoc\notes\2026-11-02-spj-cpp-preference.md`。
-
-Failures and how to do differently:
-- 不要只提供 Python SPJ 或只保留生成脚本；交付时应留下可直接编译的 C++ `.cpp` 判题器，并最好附编译运行说明。
-
-References:
-- `AGENTS.md:73`
-- `C:\Users\605\我的云端硬盘\CKK\ZR2-4\check\spj.cpp`
-- `C:\Users\605\我的云端硬盘\CKK\ZR2-9\period\spj.cpp`
 
 ## Thread `01a1a13e-bda1-75b3-beee-c5c25b43253f`
 updated_at: 2026-11-03T12:08:36+00:00
@@ -1060,72 +933,89 @@ References:
 - 最终验证：`sample0` 至 `sample5` 全部输出与 `.out` 文件一致。
 
 ## Thread `01a1c331-0b45-7523-b01a-f24a04cbec48`
-updated_at: 2026-11-13T00:08:59+00:00
+updated_at: 2026-11-30T07:04:12+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\CHAT with GPT
 rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl
-rollout_summary_file: 2026-11-10T02-02-13-rEKc-repair_pcl_fabric_26_3_and_minecraft_diamond_options.md
+rollout_summary_file: 2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md
 
 ---
-description: 修复 PCL 中实际仍启动原版的 Minecraft 26.3 Fabric 实例；确认 Colorful Anvils 的服务端要求；总结 26.3 原版钻石本体获取方案
-task: repair-pcl-fabric-26.3-and-answer-minecraft-mod-gameplay-questions
-task_group: windows-pcl-minecraft
-task_outcome: success
-cwd: D:\PCL 正式版 2.12.7.3
-keywords: PCL, Fabric, Minecraft 26.3, fabric-loader-0.20.1, KnotClient, InstallManifest, InstanceCache, Colorful Anvils, trial vault, diamonds
+description: 修复 PCL Minecraft 26.3 Fabric 配置，并诊断模组服务器要求、钻石获取及 Java 版本错误
+task: Minecraft/PCL Fabric repair and compatibility diagnosis
+task_group: windows-minecraft-pcl
+ task_outcome: success
+cwd: C:\Users\605\Documents\Codex\CHAT with GPT
+keywords: PCL, Fabric Loader 0.20.1, Minecraft 26.3, KnotClient, ModLoaderVersions, Java 17, Java 25, Unsupported class file major version 69, Colorful Anvils, vault, diamond
 ---
 
-### Task 1: 修复 PCL Fabric 实例
+### Task 1: 修复 Fabric 未启动
 
-task: 将现有 PCL 26.3 实例从原版启动配置修复为 Fabric 0.20.1，命令行完成且不启动游戏
-task_group: windows-pcl-minecraft
-task_outcome: success
+task: 将 Fabric Loader 0.20.1 接入 PCL 的现有 Minecraft 26.3 实例，不启动游戏
+ task_group: PCL/Fabric configuration
+ task_outcome: success
 
 Preference signals:
-- 用户说“不要使用 Computer Use，使用命令行解决问题” -> 后续 Windows 修复任务应优先使用命令行。
-- 用户说“不用启动，修好了告诉我” -> 配置修复后只做静态文件和依赖验证，不主动启动游戏。
+- 用户说“不要使用 Computer Use，使用命令行解决问题” -> 类似 Windows 修复任务优先使用命令行。
+- 用户说“不用启动，修好了告诉我” -> 修改后只做静态配置、哈希和依赖验证，不主动启动游戏。
 
 Reusable knowledge:
-- 初始状态：`D:\PCL 正式版 2.12.7.3\.minecraft\versions\26.3\26.3.json` 仍使用 `net.minecraft.client.main.Main`；Fabric profile 被放在实例内部额外的 `versions\fabric-loader-0.20.1-26.3` 目录，PCL 实际未采用。
-- 修复内容：将 Fabric 官方 profile 的 libraries/arguments 合并到根部 `26.3.json`，将 `mainClass` 改为 `net.fabricmc.loader.impl.launch.knot.KnotClient`；更新 `PCL\config.json` 中 `MinecraftInstallManifest.Components.ModLoaderVersions.Fabric` 为 `0.20.1`；清空 `.minecraft\PCL.ini` 的 `InstanceCache`。
-- 本地校验通过：7 个 Fabric 官方库、KnotClient 入口、Mojang 客户端哈希、安装清单和缓存失效；启用的 9 个模组无缺少必需依赖。
-- 两份 Jade 文件 SHA-256 相同，重复文件已改名为 `[玉2 🔍] Jade-mc26.3-Fabric-26.3.5.jar.disabled`。
+- PCL 上次使用的是原版 `net.minecraft.client.main.Main`；Fabric profile 位于实例下额外的 `versions` 子目录，PCL 因此没有使用它。
+- 修复涉及 `26.3.json`、`26.3\PCL\config.json` 中的 `MinecraftInstallManifest.Components.ModLoaderVersions.Fabric`，以及清空 `.minecraft\PCL.ini` 的 `InstanceCache`。
+- 官方 Fabric profile 与本地版本一致，验证了 7 个库、KnotClient 入口、Minecraft 客户端哈希和安装清单；9 个启用模组无缺失依赖。
+- 两份 Jade 文件 SHA-256 相同；保留一份，将 `[玉2 🔍] Jade-mc26.3-Fabric-26.3.5.jar` 改为 `.disabled`。
+- 备份目录：`D:\PCL 正式版 2.12.7.3\.minecraft\versions\26.3\PCL\fabric-repair-backup-20261112-144429`。
 
 Failures and how to do differently:
-- 初次 Computer Use 被用户 Esc 停止；不要继续调用 Computer Use，应切换到命令行。
-- 不要仅依据 Fabric loader profile 存在就判断修复完成，必须检查 PCL 实际使用的根 profile、`mainClass` 和 install manifest。
+- Computer Use 被用户按 Esc 停止，之前没有产生修改；后续直接使用命令行完成。
 
 References:
-- 实例：`D:\PCL 正式版 2.12.7.3\.minecraft\versions\26.3`
-- 备份：`D:\PCL 正式版 2.12.7.3\.minecraft\versions\26.3\PCL\fabric-repair-backup-20261112-144429`
-- 校验输出：`Fabric 0.20.1: verified 7 official libraries, KnotClient entry, Mojang client hash, install manifest, cache invalidation.`
+- 新入口：`net.fabricmc.loader.impl.launch.knot.KnotClient`
+- 旧入口：`net.minecraft.client.main.Main`
+- 验证输出：`Fabric 0.20.1: verified 7 official libraries, KnotClient entry, Mojang client hash, install manifest, cache invalidation.`
 
 ### Task 2: Colorful Anvils 服务端要求
 
-task: 判断铁砧彩色改名模组是否要求服务端安装
-task_group: minecraft-fabric-mod-compatibility
-task_outcome: success
-
-Reusable knowledge:
-- Modrinth 项目 `colorful-anvils-unoffical-port` 标注 `client_side=required`、`server_side=required`，支持 Minecraft 26.3 Fabric。
-- 多人服务器必须客户端和服务端都装；单人世界本地安装即可，因为单人游戏有内置服务端。
-
-References:
-- `https://modrinth.com/mod/colorful-anvils-unoffical-port`
-
-### Task 3: Minecraft 26.3 钻石本体获取
-
-task: 为 Java 26.3 生存寻找可量产钻石本体的方案
-task_group: minecraft-26.3-gameplay
+task: 判断铁砧彩色改名模组是否需要服务端安装
+task_group: Fabric mod compatibility
  task_outcome: success
 
 Reusable knowledge:
-- 原版单人/小服没有适合固定挂机、持续产出钻石本体的实用农场；批量获取应采用 Y=-58 左右分支采矿，或使用 TNT 隧道机扩大开采范围，再用时运 III 收集。
-- 本地 `26.3.jar` 战利品表确认试炼密室普通宝库可出钻石，不祥宝库可出钻石和钻石块。
-- 宝库只记录最近 128 名不同玩家；第 129 名不同玩家会使最早玩家记录被遗忘，因此理论上可循环，但单人/小服不可行，不能靠单人重复刷钥匙量产。
+- Modrinth API 将 `Colorful Anvils Unoffical Port` 标记为客户端 required、服务端 required，兼容 Fabric 26.3。
+- 多人服客户端和服务端都必须安装；单人只需本地安装，因为单人包含内置服务端。
 
 References:
-- `D:\PCL 正式版 2.12.7.3\.minecraft\versions\26.3\26.3.jar`
-- 已检查：`data/minecraft/loot_table/chests/trial_chambers/reward_common.json`、`reward_ominous_common.json`、`reward_ominous_rare.json`
+- `https://modrinth.com/mod/colorful-anvils-unoffical-port`
+- Modrinth 字段：`client_side: required`, `server_side: required`
+
+### Task 3: 26.3 获取钻石本体
+
+task: 查询 Minecraft Java 26.3 可批量获取钻石物品的方案
+ task_group: Minecraft survival mechanics
+ task_outcome: partial
+
+Preference signals:
+- 用户强调“必须要钻石本体，钻石装备已经通过村民获取了” -> 必须把钻石物品与钻石装备交易分开讨论。
+
+Reusable knowledge:
+- 本地 26.3 `26.3.jar` 战利品表确认：`reward_common.json` 含 `minecraft:diamond`，`reward_ominous_common.json` 含钻石，`reward_ominous_rare.json` 含 `minecraft:diamond_block`。
+- 宝库最多记录 128 名玩家；第 129 名玩家可使最早玩家重新获得奖励，因此理论上可循环，但不适合单人挂机。
+- 实用大量获取仍是 Y≈-58 深层采矿/隧道机配合时运 III；没有验证出单人固定地点持续产出钻石本体的普通农场。
+
+### Task 4: Java 17 被判定不兼容
+
+task: 根据错误报告解释 Java 不兼容原因
+ task_group: Forge Java compatibility
+ task_outcome: success
+
+Reusable knowledge:
+- 整合包 `The Legend of Tinker.json`：Minecraft 1.18.2、Forge 40.2.10、`javaVersion.majorVersion: 17`。
+- PCL 实际选择 Microsoft JDK 25.0.1，日志为：`ModLauncher ... starting: java version 25.0.1 by Microsoft`。
+- 关键报错：`Unsupported class file major version 69`；这是旧版 Forge/Mixin 组件无法处理 Java 25 类文件，不是 Java 17 本身有问题。
+- 应在该整合包的独立设置中指定 64 位 Java 17 的 `bin\javaw.exe`；不要把 26.3 实例改成 Java 17。
+
+References:
+- 报告文件：`C:\Users\605\Documents\错误报告-2026-11-30_15.03.12.zip`
+- 报错：`Unsupported class file major version 69`
+- PCL 记录：`最终选定的 Java：JDK 25 (25.0.1)`
 
 ## Thread `01a1cd52-11df-7c23-9e5f-562e210e3e9a`
 updated_at: 2026-11-12T03:26:20+00:00
@@ -2145,4 +2035,110 @@ Reusable knowledge:
 References:
 - 洛谷新版临时难度定义：https://www.luogu.com.cn/discuss/1312513
 - 规模依据：用户补充“1e6，允许单 log”。
+
+## Thread `01a22aa4-0146-7c73-ba86-992546846a00`
+updated_at: 2026-11-30T04:16:17+00:00
+cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl
+rollout_summary_file: 2026-11-30T04-08-41-45W0-p18116_st.md
+
+---
+description: P18116 双向 ST 表+二分实现已完成并通过样例、随机对拍和满数据验证；性能瓶颈主要是二分/RMQ次数，拆分 ST 表收益不明显，快 I/O 可节省约 0.7–0.8 秒。
+task: P18116 ST 表二分实现、码风重写与性能分析
+task_group: MAA OI Assistant / 竞赛代码优化
+task_outcome: partial
+cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
+keywords: P18116, brave, ST表, st1, st2, query1, query2, 二分, RMQ, fread, 快读, 性能, CKK, TDM-GCC
+---
+
+### Task 1: P18116 解法实现与验证
+
+task: 使用双向 ST 表和二分实现洛谷 P18116，并按用户 CKK 码风重写。
+task_group: 竞赛算法实现
+ task_outcome: success
+
+Preference signals:
+- 用户说“参照我的码风重写” -> 后续应读取 `C:\Users\605\我的云端硬盘\CKK` 中的真实代码，沿用其全局数组、短变量名、`init/solve/main` 和竞赛排版。
+- 用户要求“st 表要开成 st1 st2”，并进一步要求“query 不要传 st 数组” -> 对常数优化请求应直接改成全局 `st1/st2` 和独立 `query1/query2`，但必须实测收益。
+
+Reusable knowledge:
+- 实现文件：`outputs/P18116/brave.cpp`。
+- 参考码风文件：`C:\Users\605\我的云端硬盘\CKK\P11994.cpp`、`C:\Users\605\我的云端硬盘\CKK\2267F2.cpp`。
+- 结构使用前缀和 `s`、两张 RMQ 表 `st1/st2`，每次方向移动二分可达且可击杀的最远位置。
+- 10 组官方样例、1200 组随机数据与逐步暴力模拟、满规模构造数据均通过。
+
+Failures and how to do differently:
+- 初版代码和后续改版都没有先完成全部性能验证就对用户宣称“满数据还在跑”；类似任务应等待完整验证结果后再总结。
+
+References:
+- 编译：`C:\TDM-GCC-64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra outputs\\P18116\\brave.cpp -o C:\\Users\\605\\Documents\\Output\\P18116\\brave.exe`
+- 数据目录：`C:\Users\605\Downloads\brave`
+- 产物目录：`C:\Users\605\Documents\Output\P18116`
+
+### Task 2: 解释本机 3 秒与赛场 900ms 的差异
+
+task: 对同一 `brave10.in` 复测并分析性能差异。
+task_group: C++ 性能分析
+ task_outcome: partial
+
+Preference signals:
+- 用户要求解释“为什么跑了 3s，我赛场上是 900ms” -> 应报告墙钟/CPU 时间、机器、编译器、I/O 和核心操作计数，不应直接臆测。
+
+Reusable knowledge:
+- 满规模统计：约 600000 queries、13178334 legs、235714568 binary steps、235714097 RMQs。
+- `st1/st2` 拆分和去掉 `query` 数组参数没有稳定明显收益；`-O2` 已基本内联查询。
+- `fread` 快读与缓冲输出使 `brave10` 从约 3.3s 降至约 2.53s，快 I/O 是已验证的有效优化。
+- 本机为 Windows + Intel i5-12500 + TDM-GCC 10.3.0，不能直接代表赛场环境。
+
+Failures and how to do differently:
+- 未取得赛场实际源码、编译参数和平台，因此无法确定 900ms 的唯一原因；结论应标为未完全归因。
+- 若继续优化，应优先采用快 I/O，然后减少约 2.36 亿次二分判定/RMQ，而不是继续优化 `query` 的数组参数形式。
+
+References:
+- 性能计数原文：`600000 queries, 13178334 legs, 235714568 binary steps, 235714097 RMQs`
+- 复测结果：普通版本 `brave10` 约 3.31s；拆表版本约 3.35s；去参数版本约 3.17s；快读快写版本约 2.53s。
+- 满数据快 I/O 版本约 3.78s，普通 I/O 版本约 4.3–4.5s。
+
+## Thread `01a23596-edd1-78e3-a643-edaf51d0bf6a`
+updated_at: 2026-12-02T08:51:33+00:00
+cwd: \\?\C:\Users\605\Documents\Codex\MAA WHK Assistant
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T16-38-27-01a23596-edd1-78e3-a643-edaf51d0bf6a_01a235e7-b47f-7f63-906e-86fdb45e76d4.jsonl
+rollout_summary_file: 2026-12-02T07-10-13-Tr3Y-chinese_chemistry_acid_base_titration_tutoring.md
+
+---
+description: 中文高二化学酸碱滴定互动练习；已完成滴定读数、误差、指示剂和盐类水解判断，半计量点 pH 题尚未回答
+task: acid_base_titration_guided_practice
+task_group: chemistry-tutoring
+ task_outcome: partial
+cwd: C:\Users\605\Documents\Codex\MAA WHK Assistant
+keywords: 酸碱滴定, 滴定误差, 酚酞, 醋酸钠水解, 半计量点, pH, Ka
+---
+
+### Task 1: 酸碱滴定与盐类水解
+
+task: 通过逐题问答复习酸碱滴定计算、终点现象、读数误差、指示剂和半计量点
+ task_group: chemistry-tutoring
+ task_outcome: partial
+
+Preference signals:
+- 用户连续用简短答案参与每一步（“总共用掉 16.2 mL”“会偏高吧”“酚酞吧”），说明类似辅导宜采用一次一个小问题、即时确认和纠正的 Socratic 方式。
+- 用户主动指出“应该有 0.08 mol/L”，表明计算题应核对数值并明确有效数字，而不能只接受近似值。
+
+Reusable knowledge:
+- `c(NaOH)=0.1000×16.00/20.00=0.08000 mol/L`。
+- 滴定管用量为末读数减初读数；`16.50−0.30=16.20 mL`，按读数精度保留末尾 0。
+- 酚酞滴定 NaOH 的终点现象可写为：溶液由浅红色变为无色，摇匀后约 30 秒不恢复浅红色。
+- 滴定结束时尖嘴挂有未落入锥形瓶的盐酸：读数差把未反应的盐酸也算入，故计算的 NaOH 浓度偏高。
+- 用待测 NaOH 润洗锥形瓶并倒掉后，残留 NaOH 额外消耗盐酸，而计算分母仍为移取的 `20.00 mL`，结果偏高。
+- 醋酸被 NaOH 完全中和后生成醋酸钠；醋酸根水解产生 `OH−`，所以化学计量点 pH 大于 7。用 NaOH 滴定醋酸应选酚酞（约 pH 8.2–10），不选甲基橙（pH 3.1–4.4）。
+
+Failures and how to do differently:
+- 最后提出的半计量点问题（`Ka=1.8×10^-5`，醋酸与醋酸根浓度近似相等）没有得到用户答案，任务仍是 partial；后续应引导得出 `pH≈pKa≈4.74`，并说明半计量点时 `c(A−)=c(HA)`。
+- “提前停止导致偏低”只在把 pH=7 错当终点时成立；应区分化学计量点、指示剂终点，并强调选择覆盖 pH 突跃的指示剂。
+
+References:
+- `c(NaOH)=0.1000×16.00/20.00=0.08000 mol/L`
+- `16.50−0.30=16.20 mL`
+- `Ka(CH3COOH)=1.8×10^-5`
+- 题目 PDF：`C:/Users/605/Downloads/2026-2027学年上学期高二化学期中考(定稿).pdf`
 
