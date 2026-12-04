@@ -12,7 +12,8 @@ v1
 - In incremental learning (“接下来做什么”“然后呢”) and chemistry practice, use one short question at a time with immediate correction; check arithmetic and significant figures when challenged.
 - For viable `[debug]`, preserve the supplied approach/style, make the smallest justified repair, identify concrete faults, and validate it before reporting.
 - “过了，总结记录吧” means record the review/training status while preserving “提示后 AC/完成” versus independent mastery.
-- For performance questions, benchmark the requested micro-optimization and report wall/CPU time, machine/compiler, I/O, and hot-operation counts; do not infer contest performance from local timing.
+- For performance questions, test the supplied contest code on the specified data and report wall/CPU time, machine/compiler, I/O, and platform-bounded estimates; do not substitute a rewrite or infer judge acceptance from local timing.
+- When repeated resends do not resolve a stuck Codex chat, inspect thread state and local logs for a specific cause rather than repeating generic restart/network advice.
 - Use command-line repair when requested and do not launch software after “不用启动”.
 - Do not treat retired local cloud-drive mounts as current defaults; use connected Google Drive or a path supplied in the current request. [ad-hoc note]
 
@@ -23,8 +24,31 @@ v1
 - For MAA work, recheck account/roster/theme/resources and keep main- and small-account facts separate; never store secrets.
 - For current game/platform questions, distinguish returned ordering from exposed rounded fields and give conditional mechanics calculations as formulas when trigger counts/geometry are unknown.
 - When PCL/Fabric seems installed but launches vanilla, inspect the root version JSON, effective `mainClass`, install manifest, and cache; legacy Forge Java fixes should be per instance.
+- For a long-running Codex `inProgress` turn, use `read_thread`/`wait_threads(timeoutMs:0)` and the read-only `logs_2.sqlite` thread logs; a 429 plus `responses_retry` means backoff, not model thinking. Do not keep resending once confirmed.
 
 ## What's in Memory
+
+### C:\Users\605\Documents\Codex\MAA OI Assistant
+
+#### 2026-12-03
+
+- P18116 contest-code full-data benchmark: `P18116`, `contest.cpp`, `full.in`, `600000 matches`, `st1`, `st2`, `i7-8700K`
+  - desc: User-supplied contest code measured three times on `N=Q=600000`; includes a bounded CCF/NOI Linux i7-8700K estimate.
+  - learnings: Median local wall time was 1.594 s; the ~1.6 s contest code is not the prior ~3.3 s rewrite, and 1.4–1.8 s remains an estimate rather than judge proof.
+
+#### 2026-11-27
+
+- Progressive contest-algorithm learning: `FHQ Treap`, `split(u,k)`, `bitset 多选择背包`, `2×2 翻转`, `贡献法 DP`
+  - desc: Interactive Chinese teaching patterns and reusable algorithm facts.
+  - learnings: Preserve user notation and advance one proof/code observation at a time.
+
+### C:\Users\605\Documents\Codex\2026-12-02\s
+
+#### 2026-12-02
+
+- Codex thread stuck in “正在思考”: `429 Too Many Requests`, `responses_retry`, `logs_2.sqlite`, `read_thread`, `wait_threads`, `inProgress`
+  - desc: Windows Codex diagnosis for a thread whose displayed thinking state was service retry backoff; use before advising another resend.
+  - learnings: Filter the local SQLite `logs` table by `thread_id` and WARN/ERROR; bare 429 evidence does not identify the exact plan/account limit.
 
 ### C:\Users\605\Documents\Codex\MAA WHK Assistant
 
@@ -41,20 +65,6 @@ v1
 - NetEase hot order and Morpheus damage: `popularity=100`, `order=hot`, `莫菲丝`, `梦醒`, `D2`, `D3`
   - desc: Search here for server ordering limits or conditional S2/S3 per-target versus aggregate damage.
   - learnings: Comments do not reconstruct returned order; list mechanism terms/trigger assumptions before a total-damage claim.
-
-### C:\Users\605\Documents\Codex\MAA OI Assistant
-
-#### 2026-11-30
-
-- P18116 dual ST tables and timing: `P18116`, `st1`, `st2`, `query1`, `fread`, `235714097 RMQs`
-  - desc: Validated bidirectional ST-table/binary-search implementation, CKK style, differential tests, and measured hot path.
-  - learnings: Fast I/O materially helped; table splitting/parameter removal did not reliably help under local `-O2`.
-
-#### 2026-11-27
-
-- Progressive contest-algorithm learning: `FHQ Treap`, `split(u,k)`, `bitset 多选择背包`, `2×2 翻转`, `贡献法 DP`
-  - desc: Interactive Chinese teaching patterns and reusable algorithm facts.
-  - learnings: Preserve user notation and advance one proof/code observation at a time.
 
 ### C:\Users\605\Documents\Codex\CHAT with GPT / PCL
 

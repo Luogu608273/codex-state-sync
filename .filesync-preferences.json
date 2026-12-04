@@ -12,14 +12,14 @@
         "serviceTier": "priority"
       },
       {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.2-sol",
         "reasoningEffort": "high",
         "serviceTier": null
       },
       {
-        "model": "gpt-6.1-terra",
+        "model": "gpt-6.1-sol",
         "reasoningEffort": "high",
-        "serviceTier": "priority"
+        "serviceTier": null
       }
     ],
     "flat-project-sidebar-preferences-v1": {

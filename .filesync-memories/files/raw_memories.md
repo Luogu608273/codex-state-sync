@@ -548,64 +548,6 @@ References:
 - Local transitions: `(s=0, depth reaches R) -> (1,0)` and existing component exceeding radius after one upward step -> `(s+1,R)`.
 - Prior notation: `f_u`, `g_u`, `h_v`, radius `R`.
 
-## Thread `01a1a13e-bda1-75b3-beee-c5c25b43253f`
-updated_at: 2026-11-03T12:08:36+00:00
-cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
-rollout_path: C:\Users\605\.codex\archived_sessions\rollout-2026-11-03T19-50-06-01a1a13e-bda1-75b3-beee-c5c25b43253f.jsonl
-rollout_summary_file: 2026-11-03T11-50-05-Cs6r-zr2_10_contest_solutions_browser_repair_validation.md
-
----
-description: 完成正睿 #2235 四题题包；修复 Codex 内置浏览器缺失程序集问题，并完成 C++17 标准/部分分程序、题解和多层验证
- task: 为正睿 #2235 四题生成 solution.md、std.cpp、partial.cpp 并保存验证
- task_group: MAA OI Assistant / OI contest package generation
- task_outcome: success
- cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
- keywords: ZR2-10, zhengruioi, browser-crash, SideBySide, 156.0.8078.48.manifest, C++17, TDM-GCC, validation, SHA-256
----
-
-### Task 1: 浏览器故障恢复
-
-task: 修复内置浏览器崩溃以读取正睿题面
-task_group: Codex browser troubleshooting
-task_outcome: success
-
-Reusable knowledge:
-- Windows 日志显示 Codex 浏览器渲染进程因缺少程序集 `156.0.8078.48` 启动失败：`render process gone exitCode=18 reason=launch-failed`，SideBySide 事件提示找不到该依赖程序集。
-- 在 `C:\Users\605\AppData\Local\Programs\Codex\app\156.0.8078.48.manifest` 写入声明 `chrome_elf.dll` 的 Win32 assembly manifest 后，内置浏览器恢复，比赛页面可正常读取。
-- 修复后应重新创建新标签页验证，不要仅依据文件写入成功判断浏览器已恢复。
-
-Failures and how to do differently:
-- 直接连接崩溃标签页或重复导航会超时；先查 `C:\Users\605\AppData\Local\Codex\Logs\2026\11\03` 和 Windows SideBySide 事件可更快定位。
-
-References:
-- 修复路径：`C:\Users\605\AppData\Local\Programs\Codex\app\156.0.8078.48.manifest`
-- 错误字符串：`Timed out waiting for tab ... to finish its initial navigation`；`找不到从属程序集 156.0.8078.48`
-
-### Task 2: 四题题包生成与验证
-
-task: 生成 #2235 A-D 的题解、std.cpp、partial.cpp
-task_group: OI contest solution packaging
-task_outcome: success
-
-Preference signals:
-- 用户要求“直接尝试修复”“继续，不用问我” -> 环境问题可自动排障时应持续执行，不重复要求用户介入。
-- 用户期望每题同时有完整题解、标准程序和部分分程序，并明确复杂度、证明、适用范围与验证状态。
-
-Reusable knowledge:
-- 交付路径：`C:\Users\605\我的云端硬盘\CKK\ZR2-10`。
-- 每题文件命名固定为 `<problem>/solution.md`、`<problem>/std.cpp`、`<problem>/partial.cpp`；四题目录为 `chengdu`、`wuhan`、`shenyang`、`xiamen`。
-- 编译器：`C:\TDM-GCC-64\bin\g++.exe`，默认 C++17；编译产物和测试文件放 `C:\Users\605\Documents\Output\ZR2-10`，不要放入交付目录。
-- 本次修复了武汉标准程序公式系数、厦门“查询值已存在”边界和厦门分块查询效率；应保留开发期反例并在最终验证中回归。
-
-Failures and how to do differently:
-- 初始厦门程序在跨分块且恰好命中已有键的随机测试中失败；独立 BST 对拍定位后修复停止条件，并将反例纳入回归。
-- 厦门初始 `B=700` 的插入密集测试略超 2 秒；测试不同分块参数后最终改为 `B=450`，并用未结束查询链表减少重复扫描。
-
-References:
-- 验证脚本：`C:\Users\605\Documents\Output\ZR2-10\verify.py`、`stress.py`、`extra.py`、`final_check.py`
-- 最终状态标志：`file IO: 8 passed`、`final checks passed`、`SHA-256 read-back verification passed`
-- 最终 README 明确声明：未在线提交，没有官方 AC 或分数。
-
 ## Thread `01a1a414-4975-7c33-80ad-a44c9a087bd5`
 updated_at: 2026-11-23T12:41:48+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\2026-11-04\cong
@@ -2037,67 +1979,61 @@ References:
 - 规模依据：用户补充“1e6，允许单 log”。
 
 ## Thread `01a22aa4-0146-7c73-ba86-992546846a00`
-updated_at: 2026-11-30T04:16:17+00:00
+updated_at: 2026-12-03T10:48:15+00:00
 cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
 rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl
-rollout_summary_file: 2026-11-30T04-08-41-45W0-p18116_st.md
+rollout_summary_file: 2026-11-30T04-08-41-45W0-p18116_contest_code_benchmark_and_i7_8700k_estimate.md
 
 ---
-description: P18116 双向 ST 表+二分实现已完成并通过样例、随机对拍和满数据验证；性能瓶颈主要是二分/RMQ次数，拆分 ST 表收益不明显，快 I/O 可节省约 0.7–0.8 秒。
-task: P18116 ST 表二分实现、码风重写与性能分析
-task_group: MAA OI Assistant / 竞赛代码优化
-task_outcome: partial
-cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
-keywords: P18116, brave, ST表, st1, st2, query1, query2, 二分, RMQ, fread, 快读, 性能, CKK, TDM-GCC
----
-
-### Task 1: P18116 解法实现与验证
-
-task: 使用双向 ST 表和二分实现洛谷 P18116，并按用户 CKK 码风重写。
-task_group: 竞赛算法实现
+description: P18116 赛时代码已在自造满数据上验证正确并完成性能估算；用户偏好按真实赛时代码、真实满数据和竞赛常数进行复测
+ task: P18116 ST表二分代码性能复测与评测机估算
+task_group: oi-performance-benchmarking
  task_outcome: success
+cwd: C:\Users\605\Documents\Codex\MAA OI Assistant
+keywords: P18116, brave, ST表, st1, st2, query1, query2, 二分, 满数据, i7-8700K, NOI Linux, g++ -O2
+---
+
+### Task 1: 赛时代码满数据复测
+
+task: 用用户提供的 P18116 赛时代码在 N=Q=600000 满数据上验证答案并测时
+task_group: P18116-performance
+task_outcome: success
 
 Preference signals:
-- 用户说“参照我的码风重写” -> 后续应读取 `C:\Users\605\我的云端硬盘\CKK` 中的真实代码，沿用其全局数组、短变量名、`init/solve/main` 和竞赛排版。
-- 用户要求“st 表要开成 st1 st2”，并进一步要求“query 不要传 st 数组” -> 对常数优化请求应直接改成全局 `st1/st2` 和独立 `query1/query2`，但必须实测收益。
+- 用户说“不要比较了，再测测满数据” -> 用户要求时应停止版本横向比较，直接测指定代码和指定满数据。
+- 用户强调“st 表要开成 st1 st2”“query 不要传 st 数组” -> 用户偏好竞赛风格的常数优化：拆分全局数组、专用 query 函数、减少参数传递。
+- 用户提供赛时代码后要求查看 -> 性能结论应基于用户原始代码，不应以重写版本替代。
 
 Reusable knowledge:
-- 实现文件：`outputs/P18116/brave.cpp`。
-- 参考码风文件：`C:\Users\605\我的云端硬盘\CKK\P11994.cpp`、`C:\Users\605\我的云端硬盘\CKK\2267F2.cpp`。
-- 结构使用前缀和 `s`、两张 RMQ 表 `st1/st2`，每次方向移动二分可达且可击杀的最远位置。
-- 10 组官方样例、1200 组随机数据与逐步暴力模拟、满规模构造数据均通过。
+- 用户赛时代码使用全局 `st1[M][N]`、`st2[M][N]` 和独立 `query1/query2`，并维护当前可达左右边界；该版本在自造满数据上 60 万个答案全部匹配。
+- 三次墙钟耗时为 `1.594、1.576、1.596 s`，中位数 `1.594 s`；CPU 中位数 `1.562 s`。
 
 Failures and how to do differently:
-- 初版代码和后续改版都没有先完成全部性能验证就对用户宣称“满数据还在跑”；类似任务应等待完整验证结果后再总结。
+- 不要把此前约 3.3 s 的重写版本耗时当作用户赛时代码性能；两者实现的折返处理和常数不同。
 
 References:
-- 编译：`C:\TDM-GCC-64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra outputs\\P18116\\brave.cpp -o C:\\Users\\605\\Documents\\Output\\P18116\\brave.exe`
-- 数据目录：`C:\Users\605\Downloads\brave`
-- 产物目录：`C:\Users\605\Documents\Output\P18116`
+- 源码：`C:\Users\605\Documents\Output\P18116\contest.cpp`
+- 输入：`C:\Users\605\Documents\Output\P18116\full.in`
+- 答案：`C:\Users\605\Documents\Output\P18116\full.ans`
+- 验证输出：`600000 matches` 三次均成立。
 
-### Task 2: 解释本机 3 秒与赛场 900ms 的差异
+### Task 2: i7-8700K 评测时间估算
 
-task: 对同一 `brave10.in` 复测并分析性能差异。
-task_group: C++ 性能分析
- task_outcome: partial
-
-Preference signals:
-- 用户要求解释“为什么跑了 3s，我赛场上是 900ms” -> 应报告墙钟/CPU 时间、机器、编译器、I/O 和核心操作计数，不应直接臆测。
+task: 根据本机实测和 i7-8700K 硬件信息估算 CCF 评测耗时
+task_group: hardware-performance-estimation
+task_outcome: success
 
 Reusable knowledge:
-- 满规模统计：约 600000 queries、13178334 legs、235714568 binary steps、235714097 RMQs。
-- `st1/st2` 拆分和去掉 `query` 数组参数没有稳定明显收益；`-O2` 已基本内联查询。
-- `fread` 快读与缓冲输出使 `brave10` 从约 3.3s 降至约 2.53s，快 I/O 是已验证的有效优化。
-- 本机为 Windows + Intel i5-12500 + TDM-GCC 10.3.0，不能直接代表赛场环境。
+- 程序是单线程，不能按 6 核/12 线程加速。
+- 本机 i5-12500 拆测完整程序 CPU 中位数约 `1.812 s`，同等输入输出约 `0.719 s`，计算部分约 `1.09 s`。
+- 参考单核成绩 i5-12500 约 1913、i7-8700K 约 1590，粗略估算 i7-8700K 上约 `1.4~1.8 s`，中心值约 `1.6 s`；这是估算区间，不是实机验证。
 
 Failures and how to do differently:
-- 未取得赛场实际源码、编译参数和平台，因此无法确定 900ms 的唯一原因；结论应标为未完全归因。
-- 若继续优化，应优先采用快 I/O，然后减少约 2.36 亿次二分判定/RMQ，而不是继续优化 `query` 的数组参数形式。
+- 评测时间会受 NOI Linux、GCC 版本、睿频、机器负载和数据折返结构影响；后续应明确区分“本机实测”和“评测机推测”。
 
 References:
-- 性能计数原文：`600000 queries, 13178334 legs, 235714568 binary steps, 235714097 RMQs`
-- 复测结果：普通版本 `brave10` 约 3.31s；拆表版本约 3.35s；去参数版本约 3.17s；快读快写版本约 2.53s。
-- 满数据快 I/O 版本约 3.78s，普通 I/O 版本约 4.3–4.5s。
+- i7-8700K：6 核 12 线程，最高睿频 4.7 GHz。
+- 题目环境/时限参考：P18116 洛谷标注时限 1.50 s、内存 1 GB；用户代码在自造满数据上的本机实测中位数为 1.594 s。
 
 ## Thread `01a23596-edd1-78e3-a643-edaf51d0bf6a`
 updated_at: 2026-12-02T08:51:33+00:00
@@ -2141,4 +2077,46 @@ References:
 - `16.50−0.30=16.20 mL`
 - `Ka(CH3COOH)=1.8×10^-5`
 - 题目 PDF：`C:/Users/605/Downloads/2026-2027学年上学期高二化学期中考(定稿).pdf`
+
+## Thread `01a235c1-48f3-7e23-aea7-e82bbb5f3115`
+updated_at: 2026-12-02T08:02:49+00:00
+cwd: \\?\C:\Users\605\Documents\Codex\2026-12-02\s
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T15-56-52-01a235c1-48f3-7e23-aea7-e82bbb5f3115_01a235c1-a2f9-7d02-aea3-6ae064e19815.jsonl
+rollout_summary_file: 2026-12-02T07-56-29-K8cZ-diagnose_codex_thread_stuck_thinking_429_rate_limit.md
+
+---
+description: 排查 Codex 对话卡在“正在思考”时，通过线程状态与本地 SQLite 日志确认是 429 限流及自动退避，而非单纯模型思考
+ task: diagnose Codex desktop thread stuck in thinking state
+ task_group: codex-app-troubleshooting
+ task_outcome: success
+ cwd: C:\Users\605\Documents\Codex\2026-12-02\s
+keywords: Codex, 429 Too Many Requests, responses_retry, logs_2.sqlite, read_thread, wait_threads, rate limit, PowerShell
+---
+
+### Task 1: 排查“化学”对话卡住
+
+task: 定位 Codex 线程 `01a23596-edd1-78e3-a643-edaf51d0bf6a` 长时间处于 inProgress 的原因
+task_group: Codex desktop troubleshooting
+task_outcome: success
+
+Preference signals:
+- 用户反馈“多次重新发送无效，你尝试排查原因” -> 类似故障应检查线程状态和本地日志，避免继续让用户重复发送。
+- 用户需要具体根因而非泛泛建议 -> 应区分模型思考、客户端显示异常、网络断开和服务端限流，并提供日志证据。
+
+Reusable knowledge:
+- 线程状态可用 `mcp__codex_app__read_thread` 和 `wait_threads(timeoutMs:0)` 检查；本案多次显示 `active`、最新 turn `inProgress`、无 assistant message/tool marker。
+- Codex 本地日志在 `C:\Users\605\.codex\logs_2.sqlite`，`logs` 表可按 `thread_id` 查询 WARN/ERROR。
+- 本案日志多次出现 `429 Too Many Requests` 与 `responses_retry`，自动退避等待约 148、245、363 秒；因此“正在思考”实际是服务端限流后的重试等待。
+- 日志没有具体 429 error code，不能确定是短时速率限制、模型/账户额度还是 ChatGPT 特定用量限制。
+
+Failures and how to do differently:
+- 初始只观察线程状态并给出重发/重启/网络等通用建议；未来遇到长时间 inProgress 应尽早读取 `logs_2.sqlite`。
+- 确认 429 后不要反复停止和重发，以免再次触发限流；优先等待当前退避，必要时查看 ChatGPT/Codex Usage 或切换可用模型。
+- PowerShell 日志中的 `Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell` 是环境能力提示，不是本次 429 根因。
+
+References:
+- 线程 ID：`01a23596-edd1-78e3-a643-edaf51d0bf6a`
+- 关键错误：`handle_response_stream_error ... retrying sampling request ... last status: 429 Too Many Requests`
+- 查询示例：`select ts,level,target,substr(feedback_log_body,1,1000) from logs where thread_id=? and ts>? order by id desc limit 100`
+- 官方参考：`https://developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery`
 

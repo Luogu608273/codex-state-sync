@@ -29,47 +29,78 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse
 - Do not mark the tutoring complete: first ask the user to derive the `Ka/c(H+)` relation for the 10.00 mL half-equivalence point (20.00 mL total), then confirm `pH≈pKa`. [Task 1]
 - “Stopping at pH=7 is low” applies only if pH 7 was wrongly treated as the endpoint; choose the endpoint from indicator range and the pH jump. [Task 1]
 
-# Task Group: MAA OI Assistant P18116 dual ST-table implementation and performance analysis
+# Task Group: MAA OI Assistant P18116 contest-code performance benchmarking
 
-scope: Implement Luogu P18116 in the user's contest C++ style, validate it thoroughly, and measure real bottlenecks before claiming micro-optimizations help.
-applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=Reuse the implementation/test plan only after checking P18116 constraints, compiler, input, and target platform; local Windows timings do not explain a contest timing by themselves.
+scope: Benchmark the user's actual P18116 ST-table/binary-search contest code on specified full data and give bounded, platform-aware timing estimates.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=Reuse the test layout and reporting rules after checking the exact source, input, compiler, and target platform; do not transfer a Windows result to a contest judge as a guarantee.
 
-## Task 1: Write and verify P18116 with bidirectional ST tables and binary search
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-11-30T04:16:17+00:00, success: 10 samples, 1200 differential cases, and constructed full scale passed)
-
-### keywords
-
-- P18116, brave.cpp, st1, st2, query1, query2, binary search, RMQ, CKK, brave10.in, TDM-GCC 10.3.0
-
-## Task 2: Explain local 3 s versus contest 900 ms timing
+## Task 1: Re-test the supplied contest code on full data
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-11-30T04:16:17+00:00, partial: actual contest build/platform unavailable)
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_contest_code_benchmark_and_i7_8700k_estimate.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-03T10:48:15+00:00, success: three full-data runs and 600000 answer matches)
 
 ### keywords
 
-- GetProcessTimes, wall-clock, CPU time, fread, buffered output, 235714097 RMQs, 2.53s, 900ms, i5-12500
+- P18116, contest.cpp, full.in, full.ans, N=Q=600000, st1, st2, query1, query2, g++ -std=c++17 -O2, 600000 matches
+
+## Task 2: Estimate CCF i7-8700K judge time
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_contest_code_benchmark_and_i7_8700k_estimate.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-03T10:48:15+00:00, success: bounded estimate, not judge verification)
+
+### keywords
+
+- i7-8700K, NOI Linux 2.0, i5-12500, Geekbench single-core, estimate_io, 1.4~1.8 s, 1.5 s limit, single-thread
 
 ## User preferences
 
-- when the user asked “参照我的码风重写” -> inspect actual current CKK examples and follow their global arrays, short names, `init/solve/main`, and tab-indented contest formatting. [Task 1]
-- when the user said “st 表要开成 st1 st2” and “query 不要传 st 数组” -> make the requested constant-factor variant, then benchmark it rather than assuming a gain. [Task 1][Task 2]
-- when asking “为什么跑了 3s，我赛场上是 900ms” -> report reproducible wall/CPU timing, machine/compiler, I/O contribution, and operation counts; do not attribute cross-platform differences without evidence. [Task 2]
+- when the user said “不要比较了，再测测满数据” -> stop unrelated version comparisons and run the specified source on the specified full data. [Task 1]
+- when the user said “st 表要开成 st1 st2” and “query 不要传 st 数组” -> retain the requested contest-style constant-factor structure, but measure the actual supplied code rather than substituting a rewrite. [Task 1]
+- when the user provides contest code for performance checking -> base conclusions on that real code, not an earlier rewritten implementation. [Task 1]
 
 ## Reusable knowledge
 
-- The validated solution uses global `st1[M][N]`/`st2[M][N]` with separate `query1`/`query2`; preprocessing is `O(n log n)`, and each query alternates directional binary searches at about `O(log n log A)`. Keep test artefacts under `C:\Users\605\Documents\Output\P18116`, not the project. [Task 1]
-- Evidence: official `brave1.in`–`brave10.in`, 1200 random stepwise-brute cases, and a constructed total `N=Q=600000` stress case passed. [Task 1]
-- On i5-12500 / Windows / TDM-GCC 10.3.0, `brave10` had about 600000 queries, 13,178,334 legs, 235,714,568 binary steps, and 235,714,097 RMQs. `fread` plus buffered output lowered about 3.31 s to 2.53 s; table splitting and removing the table parameter were noise/small fluctuation because `-O2` already largely inlined them. [Task 2]
+- The supplied contest code uses global `st1`/`st2`, dedicated `query1`/`query2`, and maintained reachable boundaries. With `g++ -std=c++17 -O2`, three `N=Q=600000` runs produced `1.594`, `1.576`, and `1.596 s` wall time (median `1.594 s`), median CPU `1.562 s`, and `600000 matches` each time. Source/data/answer are under `C:\Users\605\Documents\Output\P18116`. [Task 1]
+- Its roughly 1.6 s result versus an earlier roughly 3.3 s rewrite is attributed to the state-maintenance / effective turn-and-binary-search pattern, not merely splitting the ST tables. Input foldback structure materially affects runtime. [Task 1]
+- The program is single-threaded. The i5-12500 decomposition measured about `1.812 s` complete CPU, `0.719 s` comparable I/O, and `1.09 s` compute; scaling single-core evidence gives a rough i7-8700K range of `1.4~1.8 s`, centre about `1.6 s`. [Task 2]
 
 ## Failures and how to do differently
 
-- No actual contest source, compiler flags, platform, or matching timer was available; call the 900 ms cause unconfirmed. To pursue it, compare a fast-I/O build on the same input, compiler, and timing method first. [Task 2]
-- If fast I/O still misses target, reduce binary-search/RMQ work or its per-query constant; do not keep selling `st1/st2` or parameter removal as deterministically effective. [Task 2]
+- Do not reuse the former ~3.3 s rewritten-version measurement as the contest-code result: the implementations differ in foldback handling and constants. [Task 1]
+- An i7-8700K figure is an estimate, not a judge run. State the range and separate it from local measurements; NOI Linux/GCC, frequency/turbo, load, I/O, and data structure can move the result. At a 1.5 s limit, do not promise acceptance from the Windows full-data run. [Task 2]
+
+# Task Group: Codex desktop “正在思考” / 429 rate-limit diagnosis
+
+scope: Diagnose a Windows Codex thread that remains `inProgress` by distinguishing service retries from genuine model work, client UI state, or connectivity failures.
+applies_to: cwd=C:\Users\605\Documents\Codex\2026-12-02\s; reuse_rule=Reuse the read-only thread and local-log triage on this Windows Codex installation; a bare HTTP 429 does not identify the specific account, plan, or rate-limit cause.
+
+## Task 1: Diagnose the “化学” thread stuck in “正在思考”
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-02T07-56-29-K8cZ-diagnose_codex_thread_stuck_thinking_429_rate_limit.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-12-02\s, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T15-56-52-01a235c1-48f3-7e23-aea7-e82bbb5f3115_01a235c1-a2f9-7d02-aea3-6ae064e19815.jsonl, updated_at=2026-12-02T08:02:49+00:00, success: local 429 retry evidence identified)
+
+### keywords
+
+- Codex, 正在思考, inProgress, read_thread, wait_threads, logs_2.sqlite, responses_retry, 429 Too Many Requests, retry-after, PowerShell
+
+## User preferences
+
+- when the user said “多次重新发送无效，你尝试排查原因” -> inspect the thread state and local logs rather than tell them to resend again. [Task 1]
+- when a conversation is stuck, the user needs a specific evidenced cause rather than generic network/restart advice -> distinguish active model work, stale UI, disconnection, and server rate limiting. [Task 1]
+
+## Reusable knowledge
+
+- Check the thread with `read_thread` and `wait_threads(timeoutMs:0)` first. In this case they repeatedly showed `active` and a latest `inProgress` turn with no assistant message or tool marker. [Task 1]
+- Query the local SQLite log `C:\Users\605\.codex\logs_2.sqlite`, table `logs`, by `thread_id`, WARN/ERROR level, and `429`/`rate_limit`/`retry-after`. The reusable read-only shape is `select ts,level,target,substr(feedback_log_body,1,1000) from logs where thread_id=? and ts>? order by id desc limit 100`. [Task 1]
+- Here `responses_retry` logged `429 Too Many Requests` and automatic waits of roughly 148, 245, and 363 seconds. The visible thinking state was retry backoff, not continued model reasoning. [Task 1]
+
+## Failures and how to do differently
+
+- Do not stop and resend repeatedly after confirming a 429; that may create further rate-limited requests. Prefer waiting for the current retry, then check Usage or choose another available model if needed. [Task 1]
+- A 429 without `error.code` cannot distinguish short request-rate limiting from model/account/plan or ChatGPT-specific usage limits. Preserve that uncertainty. `Shell snapshot not supported yet for PowerShell` was unrelated environment capability output, not the request failure. [Task 1]
 
 # Task Group: Zhengrui 2246 “股票” linearization and original-problem lookup
 
@@ -745,16 +776,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - P9531, JOIST 2022, Reconstruction Project, LCT, Kruskal, MST, DSU, prefix-suffix MST, |t-x|<w-x, interval, oi-training
 
-## Task 22: Complete Zhengrui #2235 ZR2-10 package and repair the embedded browser
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-03T11-50-05-Cs6r-zr2_10_contest_solutions_browser_repair_validation.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\03\rollout-2026-11-03T19-50-06-01a1a13e-bda1-75b3-beee-c5c25b43253f.jsonl, updated_at=2026-11-03T12:08:36+00:00, four packages locally validated and SHA-256 read-back verified; not online-submitted)
-
-### keywords
-
-- ZR2-10, contest/2235, chengdu, wuhan, shenyang, xiamen, solution.md, std.cpp, partial.cpp, This page crashed, 156.0.8078.48.manifest, SideBySide, file IO: 8 passed
-
 ## Task 19: Derive O(n log n) rerooting DP for connected-radius tree covering
 
 ### rollout_summary_files
@@ -787,7 +808,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - when the user says "有原题吗，我想做一下" -> prioritize a submit-ready problem/link and necessary property hint, not full code/solution. [Task 3]
 - when the user has the framework and says "问题在于单点修改怎么证明" -> address that exact proof gap rather than restating the full algorithm. [Task 10]
 - when teaching CSP-S 2026 T4, the user said “教我今年 ST4，我场上会了 n^4” and supplied `f_{u,s,d,k,1/2}` -> continue from the user's state and symbols; give exactly one next observation, then wait rather than re-teaching or disclosing a full solution. [Task 19]
-- when the embedded browser blocked a requested contest package, the user said “直接尝试修复”“继续，不用问我” -> continue safe diagnosis and repair rather than returning the environment problem for user action. [Task 22]
 - when discussing this tree DP, the user clarified selection is “尽量靠近根” and an overextended component adds at “原连通块的最高点的父亲” -> retain these canonical placements explicitly in transitions and connectivity reasoning. [Task 19]
 
 ## Reusable knowledge
@@ -815,7 +835,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - P9531 has `N≤500, M≤100000, Q≤1000000`; per-query O(n) merging is the bottleneck. For a fixed edge `e=(u,v,w)` and `x≤w`, use Kruskal's strict-smaller-cost connectivity criterion and first solve `|t-x|<w-x` to turn edge selection into an x-interval question. [Task 25]
 - CF379F: dynamic leaf additions update diameter endpoints by comparing distances to both old endpoints via LCA/binary lifting; prove the diameter-endpoint property before relying on it. [Task 3]
 - For a rooted side, the proposed O(n log n) summary is `(s,d)`: `s=0` means no selected point and `d` is maximum depth kept below R; `s>0` is minimum selected count and `d` is distance to the component's highest point. Optimize first by `s`, then smaller `d`. On adding one parent: unselected depth reaching R becomes `(1,0)` by selecting the new root; an existing component that exceeds the radius becomes `(s+1,R)` by adding the parent of its highest point. The older fixed-root recurrence is `f_u=1+Σ[h_v+1>R]f_v`. [Task 19]
-- ZR2-10 has `README.md`, `validation.json`, and four problem folders each containing `solution.md`, `std.cpp`, and `partial.cpp`. All eight programs compiled with TDM-GCC 10.3.0 C++17 `-O2`; samples, 623 independent small-data cases, file IO, stress, and SHA-256 read-back passed, but it was not online-submitted. [Task 22]
 
 ## Failures and how to do differently
 
@@ -833,7 +852,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - P17834 symptom: chain difference scan returns feasible too early -> cause: inspecting illegal right-end deletion starts outside `[1,len-m+1]`; restrict the scan even if the difference array has values there. Compilation, 990 random brute comparisons, and large constructed benchmarks are not online AC; submit or validate against official data before claiming acceptance. [Task 29]
 - P9531 teaching stopped after the first interval hint and has no user confirmation, LCT model, proof, complexity, or implementation validation; wait for the user's inequality/connectedness response, then supply only one additional observation. [Task 25]
 - Tree rerooting has not derived the multi-branch merge, a full rerooting/data structure, or an O(n log n) proof. Before implementing, prove merge sufficiency and per-edge/amortized complexity, verify `(s,d)` for outside-side interactions, and check R=0/1, leaves, and both cut-side maximum-distance definitions. [Task 19]
-- Symptom: embedded browser shows “This page crashed” / `render process gone exitCode=18 reason=launch-failed` -> inspect Codex browser logs and Windows SideBySide first. In this rollout the missing assembly was `156.0.8078.48`; adding `156.0.8078.48.manifest` declaring `chrome_elf.dll` restored statement access. [Task 22]
 - Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [ad-hoc note]
 
 # Task Group: MuMu virtrite 2 Windows transparency utility
