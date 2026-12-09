@@ -7,12 +7,12 @@
     "composer-permission-mode-visibility": true,
     "composer-recent-model-configurations-v1": [
       {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.2-astra",
         "reasoningEffort": "high",
         "serviceTier": "priority"
       },
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6-astra",
         "reasoningEffort": "high",
         "serviceTier": "priority"
       },
