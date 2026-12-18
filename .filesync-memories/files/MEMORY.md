@@ -1,33 +1,114 @@
-# Task Group: MAA WHK Assistant high-school chemistry acid-base titration tutoring
+# Task Group: MAA WHK Assistant interactive high-school biology immunology tutoring
 
-scope: Continue Chinese, one-question-at-a-time practice on acid-base titration, endpoint/error reasoning, indicators, hydrolysis, and half-equivalence points.
-applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the tutoring cadence and chemistry checks for comparable high-school problems; resume the unanswered half-equivalence prompt rather than declaring mastery.
+scope: Continue Chinese high-school immunology through a question-answer-correction cadence; distinguish textbook exam conclusions from conditional research-level exceptions.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the interaction style and validated foundational facts for comparable biology tutoring; do not mark the unfinished intracellular-virus question as completed.
 
-## Task 1: Acid-base titration and salt-hydrolysis guided practice
+## Task 1: Learn immune organs, functions, three lines of defense, and humoral immunity
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-02T07-10-13-Tr3Y-chinese_chemistry_acid_base_titration_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T16-38-27-01a23596-edd1-78e3-a643-edaf51d0bf6a_01a235e7-b47f-7f63-906e-86fdb45e76d4.jsonl, updated_at=2026-12-02T08:51:33+00:00, partial: half-equivalence question unanswered)
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-interactive_immunology_learning_memory_b_cell_signals.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-16T09:48:44+00:00, success: foundations completed through three lines of defense)
 
 ### keywords
 
-- 酸碱滴定, 滴定误差, 酚酞, 甲基橙, 半计量点, pH≈pKa, Ka, 0.08000 mol/L, 有效数字
+- 高中生物, 免疫调节, 免疫防御, 免疫自稳, 免疫监视, 三道防线, 骨髓, 胸腺, 抗体, 浆细胞, 巨噬细胞
+
+## Task 2: Clarify memory-B-cell secondary-response conditions
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-interactive_immunology_learning_memory_b_cell_signals.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-16T09:48:44+00:00, partial: next intracellular-virus question unanswered)
+
+### keywords
+
+- 记忆B细胞, 辅助性T细胞, 第二信号, 二次免疫, CD4, Tfh, 体液免疫, 抗原特异性, 细胞内病毒
 
 ## User preferences
 
-- when tutoring, the user answered each prompt directly ("总共用掉 16.2 mL", "会偏高吧", "酚酞吧") -> use short Socratic steps, one judgement/calculation at a time, with immediate confirmation or correction. [Task 1]
-- when the user corrected “应该有 0.08 mol/L” -> check arithmetic and significant figures explicitly; retain `0.08000 mol/L` when the data warrant it. [Task 1]
+- when learning biology, the user gives short answers and continues after feedback -> use “提问—用户作答—判定—补充易错点”; do not deliver a whole chapter before they attempt it. [Task 1]
+- when the user asks “那是不是可以认为记忆 B 细胞不需要第二个信号” or flags “这个好像是自身免疫病吧” -> state the boundary, applicable conditions, and exceptions; distinguish high-school exam conclusions from research-level conditional evidence rather than make an absolute claim. [Task 1][Task 2]
 
 ## Reusable knowledge
 
-- `c(NaOH)=0.1000×16.00/20.00=0.08000 mol/L`; burette readings increase downward, so `16.50−0.30=16.20 mL` and the terminal zero is significant. [Task 1]
-- With HCl titrating NaOH, phenolphthalein changes shallow red to colourless and remains so after shaking about 30 seconds. A tip droplet not delivered into the flask makes the read volume include unreacted HCl, so calculated NaOH concentration is high; using NaOH to rinse the conical flask similarly adds unaccounted NaOH and gives high. [Task 1]
-- Strong acid–strong base equivalence is approximately pH 7 at 25 °C. Acetic acid titrated by NaOH has an alkaline equivalence point through acetate hydrolysis; choose phenolphthalein (about pH 8.2–10), not methyl orange (3.1–4.4), for its roughly 7.5–10 jump. [Task 1]
+- Bone marrow produces hematopoietic stem cells and is where B cells mature; the thymus is where T cells mature. Neonatal thymectomy does not stop stem-cell production or B-cell maturation, but blocks normal T-cell maturation; mature B cells do not imply fully normal humoral immunity. [Task 1]
+- Classify a substance/cell in the three lines of defense by its site and context: saliva lysozyme and respiratory cilia are first-line; plasma lysozyme and tissue phagocytes are second-line; antigen-specific antibodies are third-line. Macrophages can also participate in third-line defense by antigen presentation. [Task 1]
+- Antibodies are secreted proteins made by plasma cells: attached ribosome → ER → vesicle → Golgi → vesicle → cell membrane → extracellular space by exocytosis; mitochondrial capacity supports the energy demand. Clearing aged, damaged, or cancerous cells can be normal immune homeostasis/surveillance; damage to normal self tissue is the autoimmune-disease context. [Task 1]
+- High-school conclusion: secondary immune responses are faster and usually reach a higher antibody peak; memory B cells for A do not recognize unrelated B. Do not infer from speed that memory B cells categorically need only a first signal: dependence on helper-T/CD4/Tfh support varies by antigen type and conditions. [Task 2]
 
 ## Failures and how to do differently
 
-- Do not mark the tutoring complete: first ask the user to derive the `Ka/c(H+)` relation for the 10.00 mL half-equivalence point (20.00 mL total), then confirm `pH≈pKa`. [Task 1]
-- “Stopping at pH=7 is low” applies only if pH 7 was wrongly treated as the endpoint; choose the endpoint from indicator range and the pH jump. [Task 1]
+- Symptom: conditional research findings are taught as a universal rule -> cause: evidence on memory-B-cell secondary responses varies by antigen and experimental conditions -> give the textbook conclusion first, then explicitly qualify exceptions; use stable textbooks/abstracts when browser results are `undefined` or PMC is blocked by “Checking your browser before accessing PMC”. [Task 2]
+- The rollout ended at “抗体无法直接作用于细胞内病毒、免疫系统如何解决”; there is no user answer or final explanation yet. Resume with a question rather than claiming the cellular-immunity portion is complete. [Task 2]
+
+# Task Group: MAA WHK Assistant high-school chemistry Ksp and selective-precipitation tutoring
+
+scope: Continue Chinese, one-question-at-a-time practice on solubility products, ion products, common-ion effects, and selective precipitation.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the tutoring cadence and chemistry checks for comparable high-school problems; resume the unverified hydroxide-pH prompt rather than declaring mastery.
+
+## Task 1: Ksp/Qsp and selective-precipitation guided practice
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-02T07-10-13-Tr3Y-ksp_selective_precipitation_chemistry_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\04\rollout-2026-12-04T18-05-41-01a23596-edd1-78e3-a643-edaf51d0bf6a_01a24084-4aaa-77c0-81ca-d1d76fab4bdd.jsonl, updated_at=2026-12-10T06:58:31+00:00, partial: final M(OH)2 pH exercise unanswered)
+
+### keywords
+
+- Ksp, Qsp, CaF2, AgCl, common-ion effect, selective precipitation, pH, M(OH)2
+
+## User preferences
+
+- when tutoring, the user submitted short calculation/interval answers such as “$Q_{sp}=10^{-8}>K_{sp}$” and “$5.2 \le pH < 7.5$” -> use short explanation, one calculation/judgement question, then wait and immediately confirm or correct. [Task 1]
+
+## Reusable knowledge
+
+- For CaF2 with molar solubility `s`, `Ksp=s(2s)^2=4s^3`. For AgCl, compare `Qsp=[Ag+][Cl-]` with `Ksp`: `Q>K` means precipitation; in the verified example, `10^-8 > 1.8×10^-10`. [Task 1]
+- In `0.010 mol/L` NaCl saturated with AgCl, treat `[Cl-]≈0.010`, giving `[Ag+]≈Ksp/[Cl-]=1.8×10^-8 mol/L`. [Task 1]
+- A selective-precipitation interval includes the pH at which a target is completely precipitated, but excludes the pH at which an unwanted ion begins to precipitate; the verified range was `5.2≤pH<7.5`. [Task 1]
+
+## Failures and how to do differently
+
+- Do not mark the module complete: the final `Ksp=1.0×10^-12`, `[M2+]=0.010 mol/L` `M(OH)2` prompt was not answered. Resume from `Ksp=[M2+][OH-]^2`, then verify the numerical pH. [Task 1]
+
+# Task Group: Factory Age 1.0.6 and ATM10 8.6 mob-farming and automation comparison
+
+scope: Compare practical, pack-specific mob and resource automation routes, particularly meat/slime production, selected-mob spawning, and alternatives to Apothic Spawners.
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Recheck installed pack version, manifests, scripts, recipes, and in-game behavior; distinguish source/JAR evidence from a tested production line.
+
+## Task 1: Factory Age meat production and selected-mob spawning
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-10T02-02-13-rEKc-factory_age_atm10_mob_farming_comparison.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\09\rollout-2026-12-09T16-59-02-01a1c331-0b45-7523-b01a-f24a04cbec48_01a25a07-1249-75f1-8959-03ae4cc835c1.jsonl, updated_at=2026-12-09T09:03:51+00:00, success: local JAR/source/manifest evidence)
+
+### keywords
+
+- Factory Age 1.0.6, Industrial Foregoing, Slaughter Factory, Mechanical Dirt, RFTools Utility, Spawner, Syringe, Matter Beamer, Apothic Spawners
+
+## Task 2: ATM10 additions relevant to spawning and resources
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-10T02-02-13-rEKc-factory_age_atm10_mob_farming_comparison.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\09\rollout-2026-12-09T16-59-02-01a1c331-0b45-7523-b01a-f24a04cbec48_01a25a07-1249-75f1-8959-03ae4cc835c1.jsonl, updated_at=2026-12-09T09:03:51+00:00, partial: manifest/script comparison; recipes not exhaustively validated)
+
+### keywords
+
+- ATM10 8.6, apothic_spawners, hostilenetworks, mob_grinding_utils, mysticalagriculture, productivebees, ATM Star
+
+## User preferences
+
+- when asking “肉汤怎么量产” and “有没有类似神化的刷怪笼刷怪方式” -> give an executable machine chain with inputs, outputs, connections, and material/energy requirements, not merely mod names. [Task 1]
+- when asking what ATM has that Factory Age lacks -> lead with differences directly relevant to the current spawning/resource need before broader exploration, technology, and endgame differences. [Task 2]
+
+## Reusable knowledge
+
+- Industrial Foregoing Slaughter Factory output depends on current health: animals yield about `1 mB` meat and `20 mB` pink slime per health point; non-animals about `20 mB` meat and `1 mB` pink slime. Mechanical Dirt consumes `20 mB` meat per spawn; a full-health 20-HP zombie source calculation gives about `400 mB` meat, roughly 20 spawns before other throughput constraints. [Task 1]
+- Factory Age 1.0.6 includes RFTools Utility 7.0.12 but not Apothic Spawners. For selected mobs, fill a `Syringe` by repeated samples, load its data into an RFTools `Spawner`, connect a `Matter Beamer` to it with a wrench, supply FE to both, continuous redstone to the beamer, and the spawner's required materials. [Task 1]
+- ATM10 8.6 local modlist includes `apothic_spawners`, `hostilenetworks`, `mob_grinding_utils`, `mysticalagriculture`, and `productivebees`, which were not found in the Factory Age 1.0.6 manifest. Its relevant routes include configurable Apothic spawners, Hostile Neural Networks model drops, Dreadful Dirt/Mob Masher, resource seeds, and resource bees. [Task 2]
+
+## Failures and how to do differently
+
+- Do not call the Mechanical Dirt loop tested: its rate is source-derived, not in-game measured. Network/CurseForge 403 and remote GitHub 404 responses are not positive evidence; prefer local JARs, manifest, quests, scripts, and source. [Task 1][Task 2]
+- Do not collapse “missing mod,” “mod present but recipe disabled,” and “feature untested” into one claim; the ATM10/Factory Age comparison is not an exhaustive recipe audit. [Task 2]
 
 # Task Group: MAA OI Assistant P18116 contest-code performance benchmarking
 
@@ -399,206 +480,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Reuse the
 - Search results mix international/Chinese servers, mobile, and Switch content; establish platform and server before counting free songs or quoting events. Fandom returned 402, so prefer official notices plus cross-checked wiki sources. [Task 1]
 - The earlier answer did not give all requested pack names, current prices, or sale status. Do not infer prices from historical snippets; inspect the current target-server store and identify whether the user means story chapters or World Mode. [Task 2]
 
-# Task Group: Minecraft Pocket Edition historical version identification and Java gameplay mapping
-
-scope: Identify remembered iOS Pocket Edition feature sets and map them to the closest Java gameplay stage without treating release dates as a one-to-one equivalence.
-applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Use for Minecraft version-history questions; recheck release notes when a precise first-feature or Java-version claim matters.
-
-## Task 1: Map remembered PE features to a lower bound and Java gameplay stage
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-16T10-33-03-9Hi9-minecraft_pocket_edition_java_version_mapping.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\16\rollout-2026-11-16T19-07-01-01a1e3ea-e2bf-7902-b8ee-5b5831758849_01a1e409-f811-7f22-9166-3753544dbaad.jsonl, updated_at=2026-11-16T11:23:53+00:00, partial: feature lower bound established; smooth-lighting symptom cannot date a precise PE minor version)
-
-### keywords
-
-- Minecraft, Pocket Edition, MCPE 0.9.0, 0.12.1, 0.14.0, 0.15.0, Java 1.8, Java 1.11, item frame, anvil, observer, sticky piston, slime block, smooth lighting
-
-## User preferences
-
-- when comparing historical versions, the user corrected “不是同期版本，而是对应的版本” -> compare the actual feature set and gameplay stage rather than matching release dates. [Task 1]
-- when the user adds features such as “有铁砧” and “有侦测器和粘性活塞，活塞推动粘液块可以把村民弹起” -> revise the earlier lower bound explicitly instead of retaining a rough first answer. [Task 1]
-- when a visual memory is described as “平滑光照是失效的，就是每格亮度完全相同” -> distinguish uniform per-block lighting / missing smooth-lighting transitions from an overall room-darkening symptom before inferring a version. [Task 1]
-
-## Reusable knowledge
-
-- PE 0.9.0 added infinite worlds, giant mushrooms, vines, and a Java-1.7.2-like biome range; mushrooms alone do not distinguish 0.9.x from 0.10.x. PE 0.12.1 had enchanting tables and anvils; PE 0.14.0 added item frames and slime blocks; PE 0.15.0 added pistons, sticky pistons, and observers. [Task 1]
-- A remembered item-frame/anvil/enchantment set has a PE 0.14.0 lower bound; adding observers and sticky pistons raises it to PE 0.15.0. Java 1.8 explains slime-block piston entity launching, but not observers; report individual feature first appearances and an overall gameplay approximation separately rather than calling the whole set “Java 1.8.” [Task 1]
-- Early PE smooth-lighting behavior changed across releases, so “each block has the same brightness and adjacent blocks jump” supports a missing-transition description but cannot independently pin a PE minor version. [Task 1]
-
-## Failures and how to do differently
-
-- Symptom: “smooth lighting failed” is interpreted as a sealed room suddenly becoming dark -> cause: the visual observation was not restated first -> confirm whether the user means uniform face brightness, stepwise light levels, AO, or global darkness before dating it. [Task 1]
-- Symptom: “PE 0.14.0 corresponds to Java 1.8” is stated as a strict equivalence -> cause: redstone components arrived on different timelines -> list matched and unmatched features; observer presence rules out Java 1.8 as a single-feature-complete match. [Task 1]
-
-# Task Group: PCL Minecraft Fabric repair, modded gameplay, and Java diagnosis
-
-scope: Diagnose effective PCL instance configuration/logs, answer 26.3 Fabric questions, and keep legacy Forge Java requirements isolated per instance.
-applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Recheck selected profile, mod metadata, and per-instance Java requirement; static validation is not a launch test when the user asked not to run it.
-
-## Task 1: Repair the PCL 26.3 instance so it launches Fabric Loader 0.20.1
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: static Fabric/profile/dependency validation passed)
-
-### keywords
-
-- PCL, Minecraft 26.3, Fabric 0.20.1, KnotClient, 26.3.json, InstallManifest, InstanceCache, Jade
-
-## Task 2: Decide whether Colorful Anvils needs a server installation
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: Modrinth side requirements checked)
-
-### keywords
-
-- Colorful Anvils, colorful-anvils-unoffical-port, Modrinth, client_side=required, server_side=required, Fabric
-
-## Task 3: Find a practical vanilla 26.3 source of diamond items
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, partial: local loot tables and vault constraint checked)
-
-### keywords
-
-- diamonds, Y=-58, branch mining, TNT tunnel bore, Fortune III, trial vault, ominous vault, 128 players
-
-## Task 4: Fix a 1.18.2 Forge Java mismatch without changing the 26.3 instance
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-10T02-02-13-rEKc-minecraft_pcl_fabric_java_diamond_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T14-38-07-01a1c331-0b45-7523-b01a-f24a04cbec48_01a1ce7a-5a13-71b2-85d4-059d052fcb37.jsonl, updated_at=2026-11-30T07:04:12+00:00, success: log identified JDK 25 selection)
-
-### keywords
-
-- Minecraft 1.18.2, Forge 40.2.10, Java 17, Microsoft JDK 25.0.1, Unsupported class file major version 69, javaw.exe
-
-## User preferences
-
-- when repairing Windows/PCL configuration, the user said “不要使用 Computer Use，使用命令行解决问题” -> use the command line rather than GUI automation. [Task 1]
-- when the user said “不用启动，修好了告诉我” -> complete static configuration, dependency, and file validation without launching the game unless requested. [Task 1]
-- when the user emphasized “必须要钻石本体，钻石装备已经通过村民获取了” -> distinguish diamond items from equipment sources. [Task 3]
-
-## Reusable knowledge
-
-- PCL actually launches the instance-root `26.3.json`: Fabric is enabled only when that file contains Fabric libraries/arguments and `mainClass=net.fabricmc.loader.impl.launch.knot.KnotClient`; an extra internal `versions\\fabric-loader-0.20.1-26.3` profile alone is insufficient. [Task 1]
-- Set `PCL\\config.json` `MinecraftInstallManifest.Components.ModLoaderVersions.Fabric` to the loader version and clear `.minecraft\\PCL.ini` `InstanceCache` after a version-profile repair. The validated repair also checked seven official Fabric libraries, the KnotClient entry, the Mojang client hash, manifest, cache invalidation, and nine enabled mods' required dependencies. [Task 1]
-- `colorful-anvils-unoffical-port` is marked `client_side=required` and `server_side=required`: install it on both sides for multiplayer; a single-player world has its embedded server locally. [Task 2]
-- Vanilla single-player/small servers have no practical stationary diamond-item farm. Batch acquisition is Y=-58 branch mining or a TNT tunnel bore with Fortune III. Trial-chamber vaults can yield diamonds, but a vault records its most recent 128 distinct players, so one player cannot repeatedly key-farm it for production. [Task 3]
-- A Minecraft 1.18.2 + Forge 40.2.10 pack requiring Java 17 failed because PCL chose Microsoft JDK 25.0.1 (`Unsupported class file major version 69`). Set that pack's per-instance 64-bit Java 17 `bin\\javaw.exe`; do not alter the 26.3 Java-25 instance. [Task 4]
-
-## Failures and how to do differently
-
-- Symptom: Fabric files exist but PCL still starts vanilla -> cause: only the nested loader profile was checked -> inspect the root version JSON, its `mainClass`, and PCL install manifest; invalidate `InstanceCache`. [Task 1]
-- Symptom: a repair validation starts Minecraft without consent -> cause: treating launch testing as mandatory -> honor “不用启动”; report the exact static checks completed and their boundary. [Task 1]
-- Symptom: trial-vault rewards are presented as solo diamond automation -> cause: omitting the 128-distinct-player history constraint -> distinguish loot availability from a practical repeatable farm. [Task 3]
-- Symptom: an old Forge pack breaks after a Java update -> inspect the launch log's actual selected Java, then change only that instance's runtime. [Task 4]
-
-# Task Group: MAA OI Assistant two-dimensional prefix-sum DP optimization
-
-scope: Reduce string-DP transitions that sum the strict upper-left rectangle from quartic to quadratic time.
-applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=Reuse for states with a `p<i,q<j` rectangle sum after confirming the same state semantics and boundary indexing.
-
-## Task 1: Optimize `f[i,j]` with a two-dimensional prefix sum
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-12T01-14-30-wY1s-dp_2d_prefix_sum_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\12\rollout-2026-11-12T11-17-40-01a1cd52-11df-7c23-9e5f-562e210e3e9a_01a1cdc2-d6be-7f82-b291-f58e2e939b6e.jsonl, updated_at=2026-11-12T03:26:20+00:00, success: O(n^4) transition reduced to O(n^2))
-
-### keywords
-
-- DP, 二维前缀和, prefix sum, f[i,j], g[i,j], S_i=S_j, O(n^2), p<i, q<j
-
-## Reusable knowledge
-
-- For `f[i,j] = 1 + sum_{p<i,q<j} f[p,q]` when `S_i=S_j`, define `g[i,j]=sum_{p<=i,q<=j}f[p,q]`: then `f[i,j]=1+g[i-1,j-1]`; otherwise it is `0`. Update `g` by inclusion-exclusion, `g[i,j]=f[i,j]+g[i,j-1]+g[i-1,j]-g[i-1,j-1]`, with row/column 0 set to 0. The answer is `g[n,n]`. [Task 1]
-
-## Failures and how to do differently
-
-- Symptom: the equal-character condition is implemented as `i=j` -> cause: confusing matching symbols with matching indices -> compare `S_i` and `S_j`; `S=00` has a valid `f[1,2]` counterexample. [Task 1]
-
-# Task Group: CSP-S 2026 submission archive analysis and Markdown reporting
-
-scope: Scan a large contest-submission archive, separate distinctive examples from repeated mistakes, and produce evidence-checked Chinese Markdown reports.
-applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-05\b-n; reuse_rule=Reuse the analysis and validation workflow for comparable source archives, but do not reuse this contest's counts, contestant IDs, or report conclusions.
-
-## Task 1: Generate sorted distinctive-case and repeated-pattern reports from `answers`
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-05T08-52-15-vk2l-csp_s_2026_misleading_code_awards_markdown.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-05\b-n, rollout_path=C:\Users\605\.codex\sessions\2026\11\05\rollout-2026-11-05T16-52-20-01a1aae8-a323-7be2-8cec-4c49ec7b99a9.jsonl, updated_at=2026-11-05T09:17:47+00:00, success: report evidence, sorting, counts, fences, and anti-false-positive assertions passed)
-
-### keywords
-
-- CSP-S 2026, answers, GD-CSP-S-2026迷惑行为大赏.md, 重复现象统计与选手名单.md, freopen, Floyd ijk, Floyd ikj, GB18030, GB2312, UTF-8, TDM-GCC, -fsyntax-only
-
-## User preferences
-
-- when compiling a code-archive report, the user requested “整理为 Markdown，按选手排序，附带代码片段，然后做简要说明” -> sort by contestant number; retain original representative snippets with path/line context and a brief explanation. [Task 1]
-- when the user said “较多重复的（比如 `//freopen`，`ijk` 和 `ikj`）仅做统计并列表，只把独特的展示代码片段并作说明” -> put only distinctive examples in the body; aggregate repeated patterns with complete counts/lists. [Task 1]
-- when source encodings and I/O audits matter, the user explicitly flagged GB2312 versus UTF-8 and a `//freopen` beside an active call -> decode per file and inspect effective code/conditional branches, not raw comment hits. [Task 1]
-- when the user requested “根本没开文件读写的也统计” -> separately classify no I/O, empty files, commented-only I/O, and input-only/output-only cases. [Task 1]
-
-## Reusable knowledge
-
-- Scan source per file: prefer UTF-8, then use GB18030-compatible decoding for GB2312/GBK; output Markdown as UTF-8. Strip comments and strings, process conditional compilation, macros, line splicing, alternate APIs, and Pascal `assign/reset/rewrite` before classifying file I/O. [Task 1]
-- For Floyd, verify loop scope and that `k` is the transfer intermediate in `dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])`; list multi-round repeated relaxation separately instead of calling every `ijk/ikj` text match wrong. [Task 1]
-- Large scan output should be written to `work/*.json` or `*.txt`, queried in small slices, then checked with final assertions. Use TDM-GCC 10.3.0 GNU++14 `-fsyntax-only` for suspicious effective code and exclude environment-only diagnostics such as missing `iconv.h`. [Task 1]
-- The completed archive had 5,068 contestant directories and 18,220 source programs; outputs were `outputs\GD-CSP-S-2026迷惑行为大赏.md` (51 contestants/53 distinctive entries) and `outputs\重复现象统计与选手名单.md`. These counts are archive-specific. [Task 1]
-
-## Failures and how to do differently
-
-- Symptom: text scanning labels ordinary build loops or valid code as bad Floyd -> cause: matching `ijk/ikj` without transfer-expression/scope analysis -> inspect the actual relaxation and treat multi-pass structures separately. [Task 1]
-- Symptom: `.pas` is wrongly classified as no I/O -> cause: only C/C++ I/O recognition -> add Pascal-specific I/O detection. [Task 1]
-- Symptom: commented `feropen/freoepn` or a missing local header is reported as contestant compile failure -> cause: scanning inactive text or conflating environment diagnostics -> classify/compile comment-stripped effective code and record the environmental cause. [Task 1]
-
-# Task Group: Minecraft Java 26.3 low-cost dupe-like emerald farming research
-
-scope: Distinguish a requested string-duper-like item-production mechanism from conventional farms, gamerules, and server extensions.
-applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-05\xian; reuse_rule=Version- and server-sensitive research only; recheck current Minecraft/Paper compatibility and test any plugin before recommending it as working.
-
-## Task 1: Find dupe-like early-game emerald production in Java 26.3
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-05T10-02-47-dl3q-minecraft_26_3_emerald_farms_dupe_alternatives.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-05\xian, rollout_path=C:\Users\605\.codex\archived_sessions\rollout-2026-11-05T18-02-51-01a1ab29-3801-7f63-aa77-25948289ec00.jsonl, updated_at=2026-11-11T08:04:03+00:00, partial: no vanilla gamerule restores string duplication; Paper plugin remains untested)
-
-### keywords
-
-- Minecraft 26.3, Java, emerald farm, string duper, tripwire hook dupe, gamerule, random_tick_speed, Paper, StringDuperFix
-
-## Task 2: Find non-raid mid/late-game emerald automation
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-05T10-02-47-dl3q-minecraft_26_3_emerald_farms_dupe_alternatives.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-05\xian, rollout_path=C:\Users\605\.codex\archived_sessions\rollout-2026-11-05T18-02-51-01a1ab29-3801-7f63-aa77-25948289ec00.jsonl, updated_at=2026-11-11T08:04:03+00:00, uncertain: researched routes need server-type and full-build verification)
-
-### keywords
-
-- Minecraft 26.3, non-raid emerald farm, End portal sand duper, glass panes, cartographer, iron farm, toolsmith, villager restock, void trading
-
-## User preferences
-
-- when the user corrected “不是这样的，希望有刷线机类似的方案” -> interpret the request as a low-cost duplication/exploit-like continuous item source (or a compatible server extension), not bamboo, crop, or ordinary villager-trading farms. [Task 1]
-- when the user mentions a gamerule in this context -> distinguish a vanilla `/gamerule` from Paper configuration, plugins, and mods; do not represent server-side compatibility settings as vanilla commands. [Task 1]
-- when the user asks “中后期的除了袭击塔以外的方式” -> prioritize non-raid setups that automate/stockpile materials for concentrated later trading. [Task 2]
-
-## Reusable knowledge
-
-- `/gamerule minecraft:random_tick_speed` accelerates random ticks such as plant growth; it does not accelerate villager restocks or restore tripwire/string duplication. [Task 1]
-- The research evidence places traditional tripwire-hook duplication through 26.1-pre1 and says it was fixed in 26.1-pre2, so it cannot be assumed to work in 26.3. `StringDuperFix` claims Paper 26.3 support, but its 26.3 status was alpha and it was not tested in this rollout. [Task 1]
-- Closest researched vanilla stockpile machine: an End-portal gravity-block/sand duper, then smelt sand to glass, craft 6 glass into 16 panes, and trade the researched 11 panes for 1 emerald with a cartographer; trade selection, restocking, demand, and discounts limit throughput. [Task 2]
-- Simpler reliable emerald route: iron farm to toolsmiths; researched apprentice trade is 4 iron ingots for 1 emerald, 12 uses per restock. Villagers need job sites and restock at most twice daily. Trial chambers, emerald-holding foxes, and obsolete void trading are not comparable scalable routes. [Task 2]
-
-## Failures and how to do differently
-
-- Symptom: an answer offers bamboo, sticks, crops, or fletcher trading -> cause: treating “刷线机类似” as merely a request for emerald income -> first establish whether the target is vanilla, Fabric/Carpet, or Paper/plugin duplication behavior. [Task 1]
-- Symptom: third-party claims say a 26.3 duper works -> cause: unverified/version-conflicting reports -> check Mojang changes and target-server documentation, then install and test in the actual environment before calling it viable. [Task 1]
-- Symptom: exact machine instructions are requested before server type is known -> cause: pure vanilla, Fabric/Carpet, and Paper differ materially on duplication behavior -> establish the environment first; label third-party “26.3 verified” pages/plugins as external evidence, not Mojang validation. [Task 2]
-
 # Task Group: FileSync Codex online-sync scope and `.rmp` exclusion
 
 scope: Explain and verify the difference between ordinary FileSync synchronization and safe online backup while Codex is active.
@@ -608,7 +489,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-04\cong; reuse_rule=Reuse o
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_online_sync_and_rmp_exclusion.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\19\rollout-2026-11-19T22-06-40-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a1f421-86a4-7263-a765-c0fa95224105.jsonl, updated_at=2026-11-23T12:41:48+00:00, success: online scope checked and `.rmp` exclusion regression-tested)
+- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_online_sync_and_rmp_exclusion.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\04\rollout-2026-12-04T17-46-50-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a24073-09d3-7841-8287-bfc3a4b59977.jsonl, updated_at=2026-11-23T12:41:48+00:00, success: online scope checked and `.rmp` exclusion regression-tested)
 
 ### keywords
 
@@ -618,7 +499,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-04\cong; reuse_rule=Reuse o
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_online_sync_and_rmp_exclusion.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\19\rollout-2026-11-19T22-06-40-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a1f421-86a4-7263-a765-c0fa95224105.jsonl, updated_at=2026-11-23T12:41:48+00:00, success: installed and regression-tested)
+- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_online_sync_and_rmp_exclusion.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\04\rollout-2026-12-04T17-46-50-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a24073-09d3-7841-8287-bfc3a4b59977.jsonl, updated_at=2026-11-23T12:41:48+00:00, success: installed and regression-tested)
 
 ### keywords
 
@@ -696,119 +577,28 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md, outputs/训练记录.md, outputs/训练档案.md, 提示后完成, 用户反馈 AC, git diff --check
 
-## Task 31: Construct the maximum number of directed triangles for P10441 `乒乓球`
 
-### rollout_summary_files
 
-- rollout_summaries/2026-11-14T07-25-11-26dU-p10441.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\14\rollout-2026-11-14T17-02-48-01a1d8f2-2ac4-72d1-8e61-bca07fbca476_01a1d94b-88f5-7393-9a84-6d3d18e66b84.jsonl, updated_at=2026-11-16T07:04:49+00:00, user-reported prompt-assisted AC; records updated)
 
-### keywords
 
-- P10441, 乒乓球, JOIST 2024, 出度, 三元环, 贪心, 翻边, 后缀加一, long long, 多测, ans矩阵
 
-## Task 23: Locate ZR2-7 originals and write a verified 1-based T2 `path.cpp` standard solution
 
-### rollout_summary_files
 
-- rollout_summaries/2026-11-10T01-31-56-oaor-find_original_problems_and_write_t2_path_std.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\archived_sessions\rollout-2026-11-10T09-31-57-01a1c315-529e-7f21-9874-e8cf31aa26d3.jsonl, updated_at=2026-11-10T02:12:25+00:00, T1--T4 source mapping and T2 sample0--sample5 verified)
 
-### keywords
-
-- ZR2-7, path, Browsing the Collection, QOJ 2617, reverse BFS, successor DSU, 1-indexed, bitmask, path.cpp, path.in, path.out
-
-## Task 26: Debug and optimize P11994/Uiro value-greedy ST-table solution
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-12T09-12-56-Pij3-p11994_uiro_st_rmq_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T17-15-32-01a1cf08-1769-7dc3-8e99-cadee2329a4d_01a1d430-d3a3-7423-8a2c-22a59cd68737.jsonl, updated_at=2026-11-13T12:33:49+00:00, brute-force and full-scale local performance validated)
-
-### keywords
-
-- P11994, Uiro, JOI, ST table, RMQ, low, lst, sum, binary search, TLE, O(NV+QV+NlogN)
-
-## Task 28: Debug, verify, and archive P14347 [JOISC 2019] Lamps three-state DP
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-13T00-42-22-KQ0H-p14347_joisc_2019_lamps_three_state_dp_debug_and_archive.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T09-05-29-01a1d25b-0290-70d0-8681-4c5bc5f3638b_01a1d270-2f83-7cd0-9cef-cd9233db3a5e.jsonl, updated_at=2026-11-13T02:59:12+00:00, user-reported prompt-assisted AC; records updated)
-
-### keywords
-
-- P14347, JOISC 2019, Lamps, 灯, nung, three-state DP, interval assignment, interval XOR, rolling array, 0-to-1
-
-## Task 29: Debug P17834 tree-radius WA and produce a faster local implementation
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-13T08-31-15-Zf8U-p17834_debug_wa_and_optimize_tle.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\archived_sessions\rollout-2026-11-13T16-50-58-01a1d408-4abc-71e1-bee6-47382f8c93cc_01a1d41a-5832-78d1-b5f8-9129ca0e8421.jsonl, updated_at=2026-11-13T09:19:23+00:00, compiled/differential/performance tested; not online-submitted)
-
-### keywords
-
-- P17834, hub, tree radius, binary search, leaf peeling, degree-2 chain, difference array, XOR adjacency, fread, TLE, WA
-
-## Task 24: Optimize constants in P10787 tree-orientation doubling maintenance
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-09T07-45-17-F3CH-p10787_tree_orientation_constant_optimization_and_training_r.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\11\rollout-2026-11-11T16-18-59-01a1bf44-c3e4-7e62-89d8-badd9f1dbb63_01a1c9b0-58cf-7460-8d1c-33b9e36f7af6.jsonl, updated_at=2026-11-12T09:12:53+00:00, user-reported AC; optimization candidates remain unverified)
-
-### keywords
-
-- P10787, 树的定向, C++, 常数优化, tree doubling, LCA, update, query, add2, deque, st, f1, f2, fl, bfs, 训练记录
-
-## Task 27: Record P10787《树的定向》as user-reported AC
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-09T07-45-17-F3CH-p10787_tree_orientation_constant_optimization_and_training_r.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\11\rollout-2026-11-11T16-18-59-01a1bf44-c3e4-7e62-89d8-badd9f1dbb63_01a1c9b0-58cf-7460-8d1c-33b9e36f7af6.jsonl, updated_at=2026-11-12T09:12:53+00:00, `git diff --check` and record-presence checks passed; online record not read)
-
-### keywords
-
-- P10787, 树的定向, `outputs/训练记录.md`, `outputs/训练档案.md`, `outputs/复盘/2026-11-12-P10787-树的定向.md`, 用户反馈 AC, 提示后完成, 未独立重做
-
-## Task 25: Guide P9531 from prefix/suffix MST merging toward LCT
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-07T07-38-30-w1fG-p9531_lct_guided_hint.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\07\rollout-2026-11-07T15-38-30-01a1b4f1-d68e-7d73-8129-43ad56c467f0.jsonl, updated_at=2026-11-07T07:39:08+00:00, partial: one next-step hint only)
-
-### keywords
-
-- P9531, JOIST 2022, Reconstruction Project, LCT, Kruskal, MST, DSU, prefix-suffix MST, |t-x|<w-x, interval, oi-training
-
-## Task 19: Derive O(n log n) rerooting DP for connected-radius tree covering
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-02T10-22-05-lDc5-tree_dp_rerooting_onlogn_incomplete.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\03\rollout-2026-11-03T20-30-42-01a19bc7-cd8d-7ae1-b22c-027e9526ed71_01a1a163-eb18-7eb2-9ae0-61af0bc67a9d.jsonl, updated_at=2026-11-05T07:47:08+00:00, partial: state/upward transitions clarified; branch merge and full algorithm unproved)
-
-### keywords
-
-- tree-dp, rerooting, radius R, f_u, g_u, h_v, O(n² log n), O(n log n), (s,d), state merge, connected component
 
 ## User preferences
 
 - when the user said “不讨论这个证明了，你告诉我有哪些满足四边形不等式的东西” -> when a proof detail is no longer useful, switch to a reusable classification/examples rather than continuing that proof. [Task 39]
 - when progressing through algorithm study with “接下来做什么”“然后呢” -> use short consecutive sections: ask one key question, give a brief correction, then offer the next question. When asked “回答是或否”, reply only in that requested form. [Task 39]
 - when the user said “字符串只关心 AC 自动机和 KMP，其他的不考虑了” -> for later string-algorithm problems, default to AC automaton or KMP and avoid other string-algorithm topics. [Task 38]
-- when proving a constructive greedy before coding, the user asked “这样贪心能做到三元环数的上限” and only then “到这里就完成思考可以开始写了吗” -> establish the bound, final structure, invariant, and feasibility before implementation. [Task 31]
-- when checking a scan/continuity argument, the user supplied the endpoint reasoning `d_u-d_{u+1}=1` and why the leftmost increment is `<=0` -> prove the boundary explicitly, not merely assert continuity. [Task 31]
 - when combining layered combinatorial DP, the user proposed “那三层 dp 合起来可以考虑分步计算” -> prefer staged convolution of independently computed layers over an unnecessary three-dimensional joint state. [Task 30]
 - when the user says “教我这道题” and supplies a structural observation -> check that exact claim first, then give one counterexample or one advancing question and wait; do not disclose the full algorithm/code. [Task 32]
 - when the user provides complete code with `[debug]` for P10197 -> retain the dual-array interval/subset-DP idea, make the smallest justified repair, identify each concrete bug, and validate it before reporting; do not replace the algorithm merely because several boundary defects exist. [Task 32]
 - when the user reported “过了” and asked “总结记录吧” after P10197 -> write the single-problem review and training files, but record “提示后完成，含代码调试” and no independent redo. [Task 33]
-- when the user asked “改成 1-indexed” then clarified “位掩码不用 1-indexed，下标要 1-indexed” -> keep ordinary bitmask mathematics 0-based (`0..(1<<m)-1`, `1 << (j-1)`), while making entity, array, queue, and DSU positions 1-based. [Task 23]
-- when teaching an OI problem from the user's own derivation, continue interactively: P9531 evidence favors preserving their invariants and asking one next question rather than jumping to a complete LCT/proof/code solution. [Task 25]
-- when the user provides complete C++ and says “常数过大，有没有推荐的常数优化” -> investigate actual hot paths, memory layout, and access counts before generic compiler advice; identify unverified proposals as such. [Task 24]
-- when the user posts complete code and asks “给完整代码” while also asking “low 是什么，st 表是对着段建的吗” -> preserve the current value-enumeration framework, provide a directly replaceable complete implementation, then define `pre`/`low`/`pos`/segments before explaining the RMQ and complexity. [Task 26]
-- when the user says “过了，原题是 P14347，你总结记录到原题题号” -> archive under the confirmed formal problem number as well as the training name; mark it “提示后 AC/提示后完成” rather than independent mastery. [Task 28]
-- when the user supplies a WA implementation or says “TLE 了，有什么卡常建议吗 给完整代码” -> first produce a smallest concrete counterexample and minimal boundary fix; for performance, retain the verified algorithm and give the complete replacement rather than generic tips. [Task 29]
 - when the user says "过了，总结记录吧" -> update training record and single-problem review, preserving prompt-assisted AC versus independent mastery. [Task 2]
 - for [hint], give one advancing hint and wait; honor "是/否", "只找原题", and "不要给思路" literally. [Task 2]
 - when the user says "有原题吗，我想做一下" -> prioritize a submit-ready problem/link and necessary property hint, not full code/solution. [Task 3]
 - when the user has the framework and says "问题在于单点修改怎么证明" -> address that exact proof gap rather than restating the full algorithm. [Task 10]
-- when teaching CSP-S 2026 T4, the user said “教我今年 ST4，我场上会了 n^4” and supplied `f_{u,s,d,k,1/2}` -> continue from the user's state and symbols; give exactly one next observation, then wait rather than re-teaching or disclosing a full solution. [Task 19]
-- when discussing this tree DP, the user clarified selection is “尽量靠近根” and an overextended component adds at “原连通块的最高点的父亲” -> retain these canonical placements explicitly in transitions and connectivity reasoning. [Task 19]
 
 ## Reusable knowledge
 
@@ -818,40 +608,20 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - A binary matrix is reachable by adjacent 2×2 flips iff every row and column has even 1-count. Scan top-left to bottom-right through the first `n-1,m-1` positions, flipping at each 1; parity forces the remaining last row/column to zero. [Task 39]
 - Contribution DP: expand `f_i=Σ_{j<i}f_j(a_i-a_j)^2` using `S0=Σf_j`, `S1=Σa_jf_j`, `S2=Σa_j²f_j`, so `f_i=a_i²S0-2a_iS1+S2`; compute `f_i` before inserting i. For absolute-value transitions, maintain strict-left and total value-weighted sums in compressed Fenwick trees; right = total minus left, so equal values contribute zero. [Task 39]
 - The posed KMP-scale query asks for the largest `k<min(x,y)` such that `s[1..k]` is a suffix of both `s[1..x]` and `s[1..y]`, for `n,q≤5×10^5`; treat it as a prefix-function/border-chain or failure-tree problem to be solved, not an established algorithm. [Task 38]
-- P10441 `乒乓球`: directed-triangle count is `C(n,3)-Σ_i C(d_i,2)`, because the non-cycle triangle has a unique two-win vertex. With fixed total outdegree, minimizing the sum means balanced degrees: all `(n-1)/2` for odd `n`; `n/2` and `n/2-1` half each for even `n`. From the total-order orientation `i -> j (i<j)`, reversing `u -> v` changes the count by `t=d_u-d_v-1`. Scan `u=1..n`, `v=n..u+1`, and reverse when `0<t<=remaining`, updating `d_u--, d_v++`. [Task 31]
-- In that scan, completed rows uniformly add one to a suffix, so each step left lowers the candidate increment by at most one. At `v=u+1`, prior suffixes that increased `u` also increased `u+1`, while this row only decreases `d_u`, hence `d_u-d_{u+1}-1<=0`; if an increment exceeds `remaining`, keep scanning left until it equals `remaining`. The full greedy reverses exactly `v-u>floor(n/2)`, yielding the balanced degree sequence. Use `long long` for `m`/remaining; time and matrix space are `O(n^2)`. [Task 31]
 - P12445: retain the endpoint-constrained staged merge `pw[n-j] * f[n-1][j-1] % P * g[j-1][i-1]`; fixed `R`/`S` create disjoint edge classes and `ans_0` comes by complement. In the `h` inclusion-exclusion table, initialize `h[1][0]=1`, `h[1][1]=P-1`; carry the indispensable zero column with `h[i][0]=(pw[i-1]-1)*h[i-1][0]`, contributing to `t[i+1]`. Take `% P` after each multiplication. Exhaustively enumerate DAGs for small n before trusting the recurrence. [Task 30]
 - P10197 repaired implementation is `C:/Users/605/Documents/Output/P10197-debug-20261119/main.cpp`, with `check.py` beside it. Preserve the `f/g` DP but traverse the right sentinel `n+1`, update `lst` after every fixed point, use `R[i]=max` of endpoint values, index candidate intervals by sorted-candidate count `m`, enumerate nonempty proper submasks, and minimize every candidate transition. [Task 32]
 - P10197 state boundaries: nonempty-set states, including an empty candidate interval, must initialize to infinity; only `g[l][r][0]=0`. At a singleton, use the correct final `min(c[l], L[i])`; set the padding sentinel to `1e6` and subtract `2000000` (rather than collide with `1e9` infinity). The checker reported `PASS: 288 sample and exhaustive-permutation comparisons; seed=1019720261119`, plus n=300 balanced/short-gap/upper-bound cases. Complexity is `O(m^2 3^q)` time, `O(m^2 2^q)` space, with dual arrays about 90.8 MiB. [Task 32]
 - P10197 records live in `outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md`, `outputs/训练记录.md`, and `outputs/训练档案.md`; `git diff --check` passed. [Task 33]
-- ZR2-7 originals: T1 = Codeforces 1156C Match Points; T2 = QOJ #2617 Browsing the Collection; T3 = QOJ #10170 Data Structures Master; T4 = QOJ #7976 最后的晚餐. T2's checked solution is `C:\Users\605\Downloads\1110\path\path.cpp`: per-terminal reverse multi-source BFS over `(item, mask)`, with successor DSU to skip visited interval states; default `path.in/path.out`, `LOCAL` for stdio. `sample0` through `sample5` matched after `-std=c++14 -O2 -static`. [Task 23]
-- P10787 splits a restricted path into doubling segments with states 0/1/at-least-2 unoriented edges; segment-state changes follow reverse references and decrement `s_i = Σ min(c_B, 2)`, with count 1 queued for direction resolution. The LCA sides determine orientation; a contracted-tree two-coloring proves the next greedy bit may remain 0 after forced propagation. [Task 27]
-- For the P10787 `N=5e5+5`, `M=20` code, initialization can potentially split `query(..., i)` into `reg()`: all edges are initially unoriented, so a `k==0` segment contributes 1 and longer segments contribute 2. `build()` may compute the same-start parent `k+1` segment directly after `st[x][k]`, removing `add2(e[i].v, k-1, e[i].v)` while retaining upper-segment multi-parent references. [Task 24]
-- The `old.fl == cur.fl` early return is only justified because `bfs()` queries a constraint at `s[i] == 1`; then a segment has at most one remaining unoriented edge. It is not a general replacement for propagating `f1/f2`. [Task 24]
-- P11994/Uiro: for the repaired per-query binary-search version, `lst[i]` is the already determined prefix's right endpoint, initially `L-1`; `sum[i]` is indexed by query; initialize every `res=R+1`; update `sum` using the old `lst` before assigning `lst=res-1`; and precompute `pre[0]`. This version matched brute DP on 18,554 queries and ran a full random scale in about 2.17s. [Task 26]
-- To remove P11994's inner binary search, for fixed `x` let `low[i]` be the minimum `pre` from the current `x`-start segment to `i`, reset at `a[i]==x`; build ST on complete segment minima `low[pos[j+1]-1]`, read the right partial segment from `low[R]`, and compute `h=max(0,ceil(-mn/(2x)))` to select directly via `pos`. Thus scanning contributes `O(NV)`, queries `O(QV)`, and all segment ST tables `O(N log N)`. The optimized implementation agreed with 83,736 small intervals and benchmarked about 0.250s versus 9.448s baseline. [Task 26]
-- P14347: put assignments before XOR; DP states `0/1/2` mean assign 0/assign 1/retain. A transition starts an assignment when `t!=2 && t!=s`, and starts an XOR interval on `0→1` in `d=c xor b`. Initialize only `f[0][2]=0`, roll as current `p=i&1` / previous `p^1`, and answer at `f[n&1]`. The sample set and four extra cases passed; the record is user-reported prompt-assisted AC. [Task 28]
-- P17834 `check(x)`: after leaf peeling, if a degree-two chain of length `len` must delete `m=cnt-k` consecutive vertices, only starts `[1,len-m+1]` are legal; per-position forbidden starts are `[j+d_j-m+1,j-d_j]` with `d_j=x-h_j`. The 7-node path with `k=2` exposes scanning to `len` (wrong answer 1 instead of 2). The faster locally tested version preprocesses one leaf-peeling order, walks chains using XOR adjacency, uses static arrays/fread, and prunes `m>2*x`; it remains unsubmitted. [Task 29]
-- P9531 has `N≤500, M≤100000, Q≤1000000`; per-query O(n) merging is the bottleneck. For a fixed edge `e=(u,v,w)` and `x≤w`, use Kruskal's strict-smaller-cost connectivity criterion and first solve `|t-x|<w-x` to turn edge selection into an x-interval question. [Task 25]
 - CF379F: dynamic leaf additions update diameter endpoints by comparing distances to both old endpoints via LCA/binary lifting; prove the diameter-endpoint property before relying on it. [Task 3]
-- For a rooted side, the proposed O(n log n) summary is `(s,d)`: `s=0` means no selected point and `d` is maximum depth kept below R; `s>0` is minimum selected count and `d` is distance to the component's highest point. Optimize first by `s`, then smaller `d`. On adding one parent: unselected depth reaching R becomes `(1,0)` by selecting the new root; an existing component that exceeds the radius becomes `(s+1,R)` by adding the parent of its highest point. The older fixed-root recurrence is `f_u=1+Σ[h_v+1>R]f_v`. [Task 19]
 
 ## Failures and how to do differently
 
 - FHQ Treap split error: saying the right subtree receives `s-k` nodes is wrong; it is `k-s-1`. Immediately self-check the boundary `k=s+1`. [Task 39]
 - For multi-choice bitset transitions, sequentially updating from the newly modified `f` incorrectly permits taking both `a[i]` and `b[i]`; evaluate both shifted terms from the old state. [Task 39]
 - Do not mark the prefix/suffix query as solved: this rollout provided neither an algorithm nor code/tests. Derive and verify a solution that meets `n,q≤5×10^5` before presenting it as established. [Task 38]
-- P10441 multi-test symptom: `d` resets but `ans` retains an earlier reversed edge; input `2\n3 1\n3 0\n` leaves a triangle in the second case. Because every `i<j` is revisited, set `ans[j][i]=0` before calculating its increment, then set it to 1 only when reversing. Never stop on `t>remaining`; the one-step decrement bound is the reason a later `t==remaining` exists. [Task 31]
 - Symptom: reused `g` table undercounts or has an incorrectly restricted state space -> cause: forcing the ordinary prefix's last point into `S` -> only force the final point when extracting the size-`r` result; ordinary prefix endpoints may be either category. Keep both endpoint constraints: `1,n∈R` in `f`, and the first/last points in `S` in `g`. [Task 30]
 - P12445 symptom: `n=2` yields `2 0 0` rather than `1 0 1` -> the `h` zero column was neither propagated nor added to `t`; hand-check the smallest nontrivial case, and do not write `h[i][i]=-1` beyond the `h[1][1]` initialization. [Task 30]
 - P10197 symptom: `g[l+1][l][S]` unexpectedly contributes zero -> cause: default-zero initialization of a nonempty-set empty interval -> explicitly initialize all nonempty states to infinity, then check right sentinel coverage, `lst`, `m` versus `n`, `L/R` extrema, singleton formula, and submask minimization before trusting the implementation. The current result has local differential evidence and user-reported AC; it is not an independent redo. [Task 32][Task 33]
-- Symptom: “1-indexed” caused mask states to start at 1 -> cause: applying an array-index preference to the mathematical mask encoding -> retain empty mask `0` and standard bit positions, then recompile and rerun all samples. [Task 23]
-- Symptom: treating P10787 candidate speedups as a confirmed patch -> cause: neither the C++ change nor benchmarks were run, and `f1/f2` or parent-order updates may still matter -> preserve the original, differential-test `fl/f1/f2`, parent ordering, length-1/2 segments, and final-edge orientation, then compile and benchmark. User-reported AC does not confirm which optimization was used. [Task 24][Task 27]
-- P11994 symptom: empty binary-search range reads an uninitialized `res` -> cause: `lst=L` instead of `L-1` and no `res=R+1` default. Also never read `sum[lst[i]]`: balances are stored as `sum[i]`; compute old-prefix differences before overwriting `lst`. [Task 26]
-- P14347 symptom: rolling DP behaves erratically or misses a suffix XOR segment -> cause: indexing a two-layer `f` by `i`, globally-zero unreachable states, or counting `1→0` without a right sentinel. Use parity layers, INF unreachable states, and `0→1` segment starts. A legal-suffix-only approach is also unsound: `00100 → 10001` splits an assignment that can be shared. [Task 28]
-- P17834 symptom: chain difference scan returns feasible too early -> cause: inspecting illegal right-end deletion starts outside `[1,len-m+1]`; restrict the scan even if the difference array has values there. Compilation, 990 random brute comparisons, and large constructed benchmarks are not online AC; submit or validate against official data before claiming acceptance. [Task 29]
-- P9531 teaching stopped after the first interval hint and has no user confirmation, LCT model, proof, complexity, or implementation validation; wait for the user's inequality/connectedness response, then supply only one additional observation. [Task 25]
-- Tree rerooting has not derived the multi-branch merge, a full rerooting/data structure, or an O(n log n) proof. Before implementing, prove merge sufficiency and per-edge/amortized complexity, verify `(s,d)` for outside-side interactions, and check R=0/1, leaves, and both cut-side maximum-distance definitions. [Task 19]
 - Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [ad-hoc note]
 
 # Task Group: MuMu virtrite 2 Windows transparency utility
@@ -925,72 +695,6 @@ applies_to: cwd=Windows desktop and Codex desktop; reuse_rule=Hardware, app inte
 ## Failures and how to do differently
 
 - Clearing the input-language `Ctrl+Shift+0` conflict did not fix Milthm when 1–9 worked; inspect the application’s layered style/zero-key path. Synthetic self-tests do not prove game-renderer compatibility; try equal/elevated integrity for Endfield before blaming fullscreen. Rebuilding a low-level hook on resume also failed in later use; expose `RegisterHotKey` registration diagnostics. [Task 1]
-
-# Task Group: BOF22 rules, rankings, NetEase playlist audit, and BMS genre guide
-
-scope: Source-backed BOF22 research, full NetEase playlist-to-participant matching, and comparative BMS/rhythm-game genre explanations.
-applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Requery volatile rankings and check official BOF22 pages; reuse the audit method but not an identity match without current source evidence.
-
-## Task 1: Explain BOF22 rankings, timing, impression permissions, and Tripcode/Delete Key
-
-### rollout_summary_files
-
-- rollout_summaries/2026-10-14T12-49-48-QJBa-bof22_rules_rankings_playlist_crosscheck_and_genre_guide.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\19\rollout-2026-10-19T20-48-58-01a13a76-3840-7ff1-9bb2-e275f75b1894_01a15435-3eec-7482-ba85-cc8a640b9828.jsonl, updated_at=2026-11-16T08:54:50+00:00, official-rule research)
-
-### keywords
-
-- BOF22, manbow, impressions, Long Impression, individual war, old total, new total, median, Ratio Point, FINAL STRIKER, Tripcode, Delete Key
-
-## Task 2: Produce a current high-rated BOF22 snapshot
-
-### rollout_summary_files
-
-- rollout_summaries/2026-10-14T12-49-48-QJBa-bof22_rules_rankings_playlist_crosscheck_and_genre_guide.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\19\rollout-2026-10-19T20-48-58-01a13a76-3840-7ff1-9bb2-e275f75b1894_01a15435-3eec-7482-ba85-cc8a640b9828.jsonl, updated_at=2026-11-16T08:54:50+00:00, historical 2026-10-19 snapshot)
-
-### keywords
-
-- BOF22, event=152, action=sp, average, median, impressions >= 10, Disq, high-rated-snapshot.json
-
-## Task 3: Exhaustively match NetEase playlist 8483155610 to BOF22 participants
-
-### rollout_summary_files
-
-- rollout_summaries/2026-10-14T12-49-48-QJBa-bof22_rules_rankings_playlist_crosscheck_and_genre_guide.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\19\rollout-2026-10-19T20-48-58-01a13a76-3840-7ff1-9bb2-e275f75b1894_01a15435-3eec-7482-ba85-cc8a640b9828.jsonl, updated_at=2026-11-16T08:54:50+00:00, complete audit)
-
-### keywords
-
-- BOF22, 网易云, playlist 8483155610, api/v6/playlist/detail, api/song/detail, event=152, Credits, teamprofile, NoKANY, Kankitsu, Lime, UnicodeEncodeError, xi, JURUMA
-
-## Task 4: Explain BMS/rhythm-game genre labels comparatively
-
-### rollout_summary_files
-
-- rollout_summaries/2026-10-14T12-49-48-QJBa-bof22_rules_rankings_playlist_crosscheck_and_genre_guide.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\19\rollout-2026-10-19T20-48-58-01a13a76-3840-7ff1-9bb2-e275f75b1894_01a15435-3eec-7482-ba85-cc8a640b9828.jsonl, updated_at=2026-11-16T08:54:50+00:00, genre guide)
-
-### keywords
-
-- Speedcore, Neurofunk, Trance, Artcore, DnB, breakbeat, four-on-the-floor, bass texture, BMS, rhythm-game genres
-
-## User preferences
-
-- when the user asks about a “ranking,” explicitly distinguish average, raw total, adjusted total, median, team, and individual categories; give the official source, metric/formula, query time, and uncertainty. [Task 1]
-- when the user asks “目前评分较高” -> use current official data, an explicit threshold/metric, timestamp, and per-entry links rather than subjective recommendations. [Task 2]
-- when the user asks “把所有作者扒下来全部查一遍” -> cover all tracks/artists, retain per-item results, and separate confirmed creator matches from ambiguous aliases and non-creator roles. [Task 3]
-- when explaining genre labels, the user asked “还有其他更多的曲风也介绍一下” -> give a broad comparative map using drums, bass, sound design, and arrangement; treat BPM as secondary and distinguish strict genres from loose fusion/aesthetic labels. [Task 4]
-
-## Reusable knowledge
-
-- BOF22 old individual total is raw score sum; new total adds Ratio/FINAL STRIKER adjustments; median is a separate ranking. Long Impression is available without author status or mandatory account, requires a non-empty comment and 100–1000 score, and should follow actual BMS play. Tripcode is the public reviewer marker; Delete Key only edits/deletes a review. [Task 1]
-- For a current average snapshot, fetch `event.cgi?action=sp&event=152`, exclude `(Disq)`, require `impressions >= 10`, sort raw `average` descending, then median/impressions/ID. The 2026-10-19 snapshot (396 numeric rows, 38 eligible) is not the official individual-war order and becomes stale. [Task 2]
-- For playlist 8483155610, use `/api/v6/playlist/detail?id=...&n=100000&s=0` for track IDs and batch `/api/song/detail?ids=[...]`; retain artist-ID-0 records by name. The validated audit recovered 373 tracks, 275 raw artist records, 270 displayed names, cross-checked 475 BOF22 entries and 175 teams. [Task 3]
-- Treat artist field, Credits, and team member list as distinct evidence levels. Confirmed music/BMS names were NoKANY, Kankitsu/Lime, ARForest, Cranky, OfficialAz3, ああああ, 庭師, ARMYTOM, BITPLANE, kanoryo, LYRi "Cyanblue" WHiTE, nm-y, and 米虾Fomiki; classify vocal/lyric, graphics, virtual singer, team-only, and unresolved identities separately. [Task 3]
-- Neurofunk is bass-design-centered DnB; Speedcore is extreme high-tempo Hardcore; Artcore is a loose rhythm-game/doujin label often mixing melodic piano/strings with DnB or breakbeat. Use four-on-the-floor versus breakbeat, bass texture, primary melodic/sound-design focus, and gradual versus abrupt structure as the listening checklist. [Task 4]
-
-## Failures and how to do differently
-
-- Symptom: direct manbow/YouTube fetch is throttled or unavailable -> use official rule pages and direct HTTP retrieval where possible; label video-specific date/content claims unverified when unfetched. [Task 1]
-- Symptom: a snapshot is presented as BOF's final individual ranking -> cause: sorting raw average rather than the official category -> name the metric and date, and mark scores volatile. [Task 2]
-- Symptom: UTF-8 output fails with `UnicodeEncodeError: 'gbk' codec can't encode character` -> set `PYTHONIOENCODING=utf-8` or `sys.stdout.reconfigure(encoding='utf-8')`. Naive substring matches such as xi/Yi Xi or uma/JURUMA are candidates only; require conservative boundaries and official Credits/team-role verification. [Task 3]
 
 # Task Group: Chat research on NetEase ranking order and Arknights Morpheus damage
 
@@ -1175,7 +879,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=Reuse 
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-23T12-19-30-sEiO-select_hard_dp_and_create_p9171_markdown.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T20-19-30-01a20858-dac0-7e80-a289-1501e484a87e.jsonl, updated_at=2026-11-23T12:39:18+00:00, success: P9171 sheet and 25-point/100-point accounting generated; subtask proofs incomplete)
+- rollout_summaries/2026-11-23T12-19-30-sEiO-select_hard_dp_and_create_p9171_markdown.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T20-19-30-01a20858-dac0-7e80-a289-1501e484a87e.jsonl, updated_at=2026-11-23T12:39:18+00:00, success: P9171 sheet and 25-point/100-point accounting generated; subtask proofs incomplete)
 
 ### keywords
 

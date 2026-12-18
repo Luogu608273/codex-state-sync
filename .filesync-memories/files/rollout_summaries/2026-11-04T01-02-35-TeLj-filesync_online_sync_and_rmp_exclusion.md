@@ -1,6 +1,6 @@
 thread_id: 01a1a414-4975-7c33-80ad-a44c9a087bd5
 updated_at: 2026-11-23T12:41:48+00:00
-rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\19\rollout-2026-11-19T22-06-40-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a1f421-86a4-7263-a765-c0fa95224105.jsonl
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\12\04\rollout-2026-12-04T17-46-50-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a24073-09d3-7841-8287-bfc3a4b59977.jsonl
 cwd: \\?\C:\Users\605\Documents\Codex\2026-11-04\cong
 git_branch: main
 

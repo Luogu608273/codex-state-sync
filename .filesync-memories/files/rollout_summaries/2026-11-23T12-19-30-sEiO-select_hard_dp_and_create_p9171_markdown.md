@@ -1,6 +1,6 @@
 thread_id: 01a20858-dac0-7e80-a289-1501e484a87e
 updated_at: 2026-11-23T12:39:18+00:00
-rollout_path: C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T20-19-30-01a20858-dac0-7e80-a289-1501e484a87e.jsonl
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T20-19-30-01a20858-dac0-7e80-a289-1501e484a87e.jsonl
 cwd: \\?\C:\Users\605\Documents\Codex\MAA OI Assistant
 git_branch: main
 
