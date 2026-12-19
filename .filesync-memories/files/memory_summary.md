@@ -16,6 +16,8 @@ v1
 - For performance questions, test the supplied contest code on specified data and report wall/CPU time, environment, and bounded estimates; do not substitute a rewrite or infer judge acceptance from local timing.
 - When repeated resends do not resolve a stuck Codex chat, inspect thread state and local logs for a specific cause instead of repeating generic restart/network advice.
 - For modpack automation, provide a concrete machine chain (inputs, outputs, connections, power/material requirements), not just mod names.
+- For GTL machine-material questions, “后面不需要告诉我工作台和多方块摆放方式”: give block counts, raw-material totals, staged crafting, and savings; omit crafting-grid and structure-layer diagrams.
+- When asking “有什么是不能口服的吗”, give a named counterexample and mechanism rather than only an abstract hormone classification.
 - Do not treat retired local cloud-drive mounts as current defaults; use connected Google Drive or a current-request path. [ad-hoc note]
 
 ## General Tips
@@ -29,11 +31,17 @@ v1
 
 ### C:\Users\605\Documents\Codex\MAA WHK Assistant
 
-#### 2026-12-16
+#### 2026-12-17
 
 - Interactive high-school biology immunology tutoring: `免疫调节`, `三道防线`, `记忆B细胞`, `第二信号`, `二次免疫`, `细胞内病毒`
   - desc: Question-answer-correction teaching of immune organs, defense lines, humoral immunity, and the limits of the memory-B-cell “second signal” simplification.
-  - learnings: Resume with the unanswered intracellular-virus question; teach “二次免疫更快、更强” without claiming memory B cells universally need only a first signal.
+  - learnings: The cellular-immunity explanation was introduced; teach “二次免疫更快、更强” without claiming memory B cells universally need only a first signal.
+
+#### 2026-12-16
+
+- Hormone oral-availability counterexample: `肾上腺素`, `epinephrine`, `oral administration`, `first-pass metabolism`, `MAO`, `COMT`, `FDA`, `SmPC`
+  - desc: FDA/SmPC-backed explanation that ordinary oral epinephrine is ineffective despite having no peptide bond; use for biology/pharmacology counterexamples.
+  - learnings: Test digestive stability, absorption, and presystemic metabolism separately; say “not ordinarily orally effective,” not that every oral-related route fails.
 
 #### 2026-12-10
 
@@ -42,6 +50,12 @@ v1
   - learnings: Compare `Qsp` with `Ksp`; include a complete-precipitation lower endpoint but exclude an unwanted ion’s start-precipitation endpoint. Resume the unanswered hydroxide-pH calculation.
 
 ### C:\Users\605\Documents\Codex\CHAT with GPT
+
+#### 2026-12-17
+
+- GTL 1.4.5.0 steam machines and boiler water: `GTL`, `GTCEu`, `steam-foundry`, `steam-piston-hammer`, `large-steam-centrifuge`, `primitive-pump`, `steamPerWater`, `ftbquests`, `KubeJS`
+  - desc: Local pack-evidence planning for bronze gearboxes, steam interfaces, steam multiblocks, and sustained boiler water supply.
+  - learnings: Verify names/recipes with language files, KubeJS, and quests before decompiled fields; full bronze boiler is about 800 mB/s, while pump figures vary by biome/output hatch/rain/throttle.
 
 #### 2026-12-09
 

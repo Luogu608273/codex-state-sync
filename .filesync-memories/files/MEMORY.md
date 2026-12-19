@@ -1,13 +1,45 @@
+# Task Group: CHAT with GPT GTL 1.4.5.0 early steam machines and water planning
+
+scope: Plan early GTL steam-machine materials, interfaces, and boiler water from local pack evidence; omit workstation and multiblock-placement diagrams.
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Reuse only with GTL 1.4.5.0 local files or revalidate recipes/quests for another pack or version; do not treat `the_void` pump figures as universal.
+
+## Task 1: GTL steam-machine materials, interfaces, and large-boiler water supply
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-11T01-41-45-nxCZ-gtl_steam_machines_materials_and_water_planning.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\17\rollout-2026-12-17T15-01-13-01a262c3-7227-7540-a2b5-8aa7fb58470d_01a282ce-1565-7562-8482-e9c67c542972.jsonl, updated_at=2026-12-17T09:11:36+00:00, partial: machine facts validated locally; exact pump count remains environment-dependent)
+
+### keywords
+
+- GTL, GregTech, GTCEu, steam-foundry, steam-piston-hammer, large-steam-centrifuge, large-boiler, primitive-pump, steamPerWater, ftbquests, KubeJS
+
+## User preferences
+
+- when answering later machine-material questions, the user said “后面不需要告诉我工作台和多方块摆放方式” -> give structure-block counts, raw-material totals, staged crafting list, and material-saving advice; do not add crafting-grid or multiblock-layer diagrams. [Task 1]
+
+## Reusable knowledge
+
+- Local truth sources are `C:\Users\605\Documents\Output\GTL\gtceu-1.20.1-1.4.4.jar`, `H:\GTL\GregTech-Leisure-1.4.5.0.zip`, and the quest pack; inspect `.minecraft/kubejs/server_scripts/gtceu.js`, `.minecraft/config/gtceu.yaml`, and `config/ftbquests/quests/chapters/*.snbt` before bytecode. [Task 1]
+- Four bronze gearboxes need 72 bronze ingots (54 copper, 18 tin) without a gear mold, or 56 (42 copper, 14 tin) with one; the quest book can reward the full mold set. [Task 1]
+- Large steam centrifuge: steam input hatch plus steam item input/output buses; ordinary LV input/output hatches serve fluids. A typical build uses one LV fluid input, two LV fluid outputs, and LV muffler; viscous-resin centrifuging can omit the fluid input temporarily. [Task 1]
+- Steam piston hammer needs a low-pressure steam forging hammer and uses steam machine blocks, wrought-iron blocks, sticky pistons, steam input hatch, and steam item input/output buses; no muffler, maintenance, or fluid hatches. Small Market trades 1 cupronickel coin + 10 cobblestone for 10 steam machine blocks. `gtceu:steam_foundry` is 3×3×3 with 8 bronze fireboxes, 14 steam machine blocks, and the same steam/item interfaces; retain the existing low-pressure steam alloy smelter until alloy work is done. [Task 1]
+- `largeBoilers.steamPerWater: 160` and bronze-boiler max 6400 imply about 800 mB/s water at full output. Upgrade the primitive pump output hatch first, throttle boiler output to sustainable supply, and treat storage as a buffer only. [Task 1]
+
+## Failures and how to do differently
+
+- Symptom: a name/recipe inferred from obfuscated fields is wrong -> cross-check `zh_cn.json`, KubeJS recipes, and FTB Quests first; use decompiled structure code only to confirm capabilities. [Task 1]
+- Symptom: a fixed pump count is presented for all worlds -> cause: primitive-pump throughput varies by biome, output hatch, rain, and current throttle -> confirm those variables before calculating; the earlier `the_void` 100/400 mB/s figures are assumptions, not universal facts. [Task 1]
+
 # Task Group: MAA WHK Assistant interactive high-school biology immunology tutoring
 
 scope: Continue Chinese high-school immunology through a question-answer-correction cadence; distinguish textbook exam conclusions from conditional research-level exceptions.
-applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the interaction style and validated foundational facts for comparable biology tutoring; do not mark the unfinished intracellular-virus question as completed.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse the interaction style and validated foundational facts for comparable biology tutoring; the cellular-immunity explanation was covered but the session remains suitable for further practice.
 
 ## Task 1: Learn immune organs, functions, three lines of defense, and humoral immunity
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-16T08-46-30-m0Dt-interactive_immunology_learning_memory_b_cell_signals.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-16T09:48:44+00:00, success: foundations completed through three lines of defense)
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-17T09:08:16+00:00, success: foundations and three lines of defense)
 
 ### keywords
 
@@ -17,7 +49,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-16T08-46-30-m0Dt-interactive_immunology_learning_memory_b_cell_signals.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-16T09:48:44+00:00, partial: next intracellular-virus question unanswered)
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-17T09:08:16+00:00, partial: mechanism boundaries clarified and cellular-immunity explanation introduced)
 
 ### keywords
 
@@ -38,7 +70,34 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse
 ## Failures and how to do differently
 
 - Symptom: conditional research findings are taught as a universal rule -> cause: evidence on memory-B-cell secondary responses varies by antigen and experimental conditions -> give the textbook conclusion first, then explicitly qualify exceptions; use stable textbooks/abstracts when browser results are `undefined` or PMC is blocked by “Checking your browser before accessing PMC”. [Task 2]
-- The rollout ended at “抗体无法直接作用于细胞内病毒、免疫系统如何解决”; there is no user answer or final explanation yet. Resume with a question rather than claiming the cellular-immunity portion is complete. [Task 2]
+- For the intracellular-virus topic, retain the conclusion that antibodies mainly act on extracellular pathogens and cytotoxic T cells clear infected cells, then ask a fresh practice question rather than describing the topic as unfinished. [Task 2]
+
+# Task Group: MAA WHK Assistant pharmacology examples for hormone oral availability
+
+scope: Supply concrete, source-backed counterexamples when explaining why molecular class alone does not determine ordinary oral effectiveness.
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Use as an explanatory example, not individualized dosing or medical advice; recheck drug-label facts if the question needs current clinical guidance.
+
+## Task 1: Epinephrine as an amino-acid-derived hormone that is not ordinarily orally effective
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-16T09-30-36-dh46-epinephrine_oral_inactivity_example.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-36-01a27e30-7d6f-7620-b070-ded5d4724dea.jsonl, updated_at=2026-12-16T09:31:14+00:00, success: FDA/SmPC-backed counterexample)
+
+### keywords
+
+- 肾上腺素, epinephrine, adrenaline, amino acid derivative, oral administration, first-pass metabolism, MAO, COMT, FDA, SmPC
+
+## User preferences
+
+- when the user asks “有什么是不能口服的吗” -> lead with a named counterexample and its mechanism, not only an abstract classification rule. [Task 1]
+
+## Reusable knowledge
+
+- Epinephrine/adrenaline is an amino-acid-derived hormone that cannot reach useful systemic pharmacologic concentrations by ordinary oral administration: rapid oxidation and conjugation in gastrointestinal mucosa and liver (including MAO/COMT) cause marked first-pass loss, not protease cleavage. Evaluate digestive stability, absorption, and presystemic metabolism separately; no peptide bond does not imply oral effectiveness. [Task 1]
+
+## Failures and how to do differently
+
+- Symptom: broad web search returns `undefined` -> use a drug name plus `oral administration`/`inactivated`, and prioritize FDA/other regulator reviews or an official SmPC. State “not ordinarily orally effective,” not that every oral-related route is ineffective. [Task 1]
 
 # Task Group: MAA WHK Assistant high-school chemistry Ksp and selective-precipitation tutoring
 
@@ -439,46 +498,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-19\z; reuse_rule=Reuse the 
 - Symptom: proposing a rewritten complete YAML for a subscribed config -> cause: overlooking subscription updates and the user's override preference -> pivot to FlClash “扩展 → 脚本”. [Task 1]
 - Node names and local script checks do not prove an actual US exit, nor that voice UDP is intercepted; after import, apply the script, test the real egress, and check TUN/VPN handling before claiming deployment. [Task 1]
 
-# Task Group: Arcaea mobile free songs and main-story pack purchasing
-
-scope: Answer time-sensitive Arcaea mobile acquisition and purchase questions by server/platform, separating permanent free content, World Mode/World Extend events, vouchers, and story packs.
-applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Reuse the classification and ambiguity checks, but recheck current server, platform, event dates, song counts, and store prices.
-
-## Task 1: Find free songs and limited-time acquisition routes
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-17T09-53-22-mwQR-arcaea_free_songs_and_main_story_packs.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T17-53-22-01a1e8ec-e82c-7320-8902-02951d6268ad.jsonl, updated_at=2026-11-17T10:06:28+00:00, success: mobile free-content categories and dated events researched)
-
-### keywords
-
-- Arcaea, 韵律源点, 免费曲, World Mode, World Extend, Renegade, Voyage to The Future, Innocence, Memory Archive ticket, 明日方舟联动
-
-## Task 2: Clarify whether the first four main-story packs need purchase
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-17T09-53-22-mwQR-arcaea_free_songs_and_main_story_packs.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T17-53-22-01a1e8ec-e82c-7320-8902-02951d6268ad.jsonl, updated_at=2026-11-17T10:06:28+00:00, partial: pack names/numbering clarified; full current per-pack price check was not completed)
-
-### keywords
-
-- Eternal Core, Vicious Labyrinth, Luminous Sky, Adverse Prelude, Black Fate, main story, Chapter 4, Memory, World Mode
-
-## User preferences
-
-- when asking “有哪些曲可以免费获得” and then whether the main story needs purchase -> organize the answer as permanent free, World Mode unlock, limited-time free, and paid-but-voucher-eligible; state mobile platform, server, date, and expiry. [Task 1]
-- when correcting the scope to “前四章” -> list the specific packs and current prices/purchase order instead of only answering “要”; first distinguish story-pack numbering from World Mode Chapter 4. [Task 2]
-
-## Reusable knowledge
-
-- Mobile free content includes the base Arcaea pack, World Extend maps, beginner-mission rewards, and special collaborations. At the 2026-11-17 snapshot, the base pack was about 64 songs; some require permanent World Mode unlock. Tier 4 grants `Innocence`; Tier 5 grants a Memory Archive voucher subject to song-eligibility limits. [Task 1]
-- World Extend maps are time-limited and typically non-rerunning; flag nearby deadlines. `Renegade` was a limited World Mode collaboration unlock from 2026-11-17 through 2028-03-17, while `Voyage to The Future` was listed through 2026-11-19 23:59; these are historical, not durable availability claims. [Task 1]
-- The prologue is readable for free, while story song packs normally cost Memory rather than fragments. Act I order is Eternal Core → Vicious Labyrinth → Luminous Sky → Adverse Prelude → Black Fate → Final Verdict; `Adverse Prelude` is often called 3.5, so “the first four chapters” is ambiguous and needs explicit clarification. [Task 2]
-
-## Failures and how to do differently
-
-- Search results mix international/Chinese servers, mobile, and Switch content; establish platform and server before counting free songs or quoting events. Fandom returned 402, so prefer official notices plus cross-checked wiki sources. [Task 1]
-- The earlier answer did not give all requested pack names, current prices, or sale status. Do not infer prices from historical snippets; inspect the current target-server store and identify whether the user means story chapters or World Mode. [Task 2]
 
 # Task Group: FileSync Codex online-sync scope and `.rmp` exclusion
 
@@ -547,16 +566,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - 四边形不等式, Knuth 优化, FHQ Treap, split(u,k), k-s-1, 文艺平衡树, rev, bitset 多选择背包, f |= (f << a) | (f << b), 区间贪心, 并查集, 2×2 翻转, 贡献法 DP, 树状数组
 
-## Task 30: Debug P12445 `数好图` three-layer DP and record user-reported AC
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-14T06-58-41-lSS6-p12445_shu_hao_tu_dp_debug_and_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T15-02-15-01a1d8d9-e547-75e0-b493-4d341572d7ca_01a1e850-3d42-7ed3-9989-b5a43183332c.jsonl, updated_at=2026-11-17T08:12:41+00:00, success: user-reported AC; exhaustive n=2..6 DAG validation and n=2000 sanity passed)
-
-### keywords
-
-- P12445, 数好图, Promet, f, g, h, 容斥, DAG, modulo overflow, C++17, brute force
-
 ## Task 32: Debug and verify P10197 `Minimum Sum of Maximums` dual-array interval/subset DP
 
 ### rollout_summary_files
@@ -591,7 +600,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - when the user said “不讨论这个证明了，你告诉我有哪些满足四边形不等式的东西” -> when a proof detail is no longer useful, switch to a reusable classification/examples rather than continuing that proof. [Task 39]
 - when progressing through algorithm study with “接下来做什么”“然后呢” -> use short consecutive sections: ask one key question, give a brief correction, then offer the next question. When asked “回答是或否”, reply only in that requested form. [Task 39]
 - when the user said “字符串只关心 AC 自动机和 KMP，其他的不考虑了” -> for later string-algorithm problems, default to AC automaton or KMP and avoid other string-algorithm topics. [Task 38]
-- when combining layered combinatorial DP, the user proposed “那三层 dp 合起来可以考虑分步计算” -> prefer staged convolution of independently computed layers over an unnecessary three-dimensional joint state. [Task 30]
 - when the user says “教我这道题” and supplies a structural observation -> check that exact claim first, then give one counterexample or one advancing question and wait; do not disclose the full algorithm/code. [Task 32]
 - when the user provides complete code with `[debug]` for P10197 -> retain the dual-array interval/subset-DP idea, make the smallest justified repair, identify each concrete bug, and validate it before reporting; do not replace the algorithm merely because several boundary defects exist. [Task 32]
 - when the user reported “过了” and asked “总结记录吧” after P10197 -> write the single-problem review and training files, but record “提示后完成，含代码调试” and no independent redo. [Task 33]
@@ -608,7 +616,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - A binary matrix is reachable by adjacent 2×2 flips iff every row and column has even 1-count. Scan top-left to bottom-right through the first `n-1,m-1` positions, flipping at each 1; parity forces the remaining last row/column to zero. [Task 39]
 - Contribution DP: expand `f_i=Σ_{j<i}f_j(a_i-a_j)^2` using `S0=Σf_j`, `S1=Σa_jf_j`, `S2=Σa_j²f_j`, so `f_i=a_i²S0-2a_iS1+S2`; compute `f_i` before inserting i. For absolute-value transitions, maintain strict-left and total value-weighted sums in compressed Fenwick trees; right = total minus left, so equal values contribute zero. [Task 39]
 - The posed KMP-scale query asks for the largest `k<min(x,y)` such that `s[1..k]` is a suffix of both `s[1..x]` and `s[1..y]`, for `n,q≤5×10^5`; treat it as a prefix-function/border-chain or failure-tree problem to be solved, not an established algorithm. [Task 38]
-- P12445: retain the endpoint-constrained staged merge `pw[n-j] * f[n-1][j-1] % P * g[j-1][i-1]`; fixed `R`/`S` create disjoint edge classes and `ans_0` comes by complement. In the `h` inclusion-exclusion table, initialize `h[1][0]=1`, `h[1][1]=P-1`; carry the indispensable zero column with `h[i][0]=(pw[i-1]-1)*h[i-1][0]`, contributing to `t[i+1]`. Take `% P` after each multiplication. Exhaustively enumerate DAGs for small n before trusting the recurrence. [Task 30]
 - P10197 repaired implementation is `C:/Users/605/Documents/Output/P10197-debug-20261119/main.cpp`, with `check.py` beside it. Preserve the `f/g` DP but traverse the right sentinel `n+1`, update `lst` after every fixed point, use `R[i]=max` of endpoint values, index candidate intervals by sorted-candidate count `m`, enumerate nonempty proper submasks, and minimize every candidate transition. [Task 32]
 - P10197 state boundaries: nonempty-set states, including an empty candidate interval, must initialize to infinity; only `g[l][r][0]=0`. At a singleton, use the correct final `min(c[l], L[i])`; set the padding sentinel to `1e6` and subtract `2000000` (rather than collide with `1e9` infinity). The checker reported `PASS: 288 sample and exhaustive-permutation comparisons; seed=1019720261119`, plus n=300 balanced/short-gap/upper-bound cases. Complexity is `O(m^2 3^q)` time, `O(m^2 2^q)` space, with dual arrays about 90.8 MiB. [Task 32]
 - P10197 records live in `outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md`, `outputs/训练记录.md`, and `outputs/训练档案.md`; `git diff --check` passed. [Task 33]
@@ -619,8 +626,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - FHQ Treap split error: saying the right subtree receives `s-k` nodes is wrong; it is `k-s-1`. Immediately self-check the boundary `k=s+1`. [Task 39]
 - For multi-choice bitset transitions, sequentially updating from the newly modified `f` incorrectly permits taking both `a[i]` and `b[i]`; evaluate both shifted terms from the old state. [Task 39]
 - Do not mark the prefix/suffix query as solved: this rollout provided neither an algorithm nor code/tests. Derive and verify a solution that meets `n,q≤5×10^5` before presenting it as established. [Task 38]
-- Symptom: reused `g` table undercounts or has an incorrectly restricted state space -> cause: forcing the ordinary prefix's last point into `S` -> only force the final point when extracting the size-`r` result; ordinary prefix endpoints may be either category. Keep both endpoint constraints: `1,n∈R` in `f`, and the first/last points in `S` in `g`. [Task 30]
-- P12445 symptom: `n=2` yields `2 0 0` rather than `1 0 1` -> the `h` zero column was neither propagated nor added to `t`; hand-check the smallest nontrivial case, and do not write `h[i][i]=-1` beyond the `h[1][1]` initialization. [Task 30]
 - P10197 symptom: `g[l+1][l][S]` unexpectedly contributes zero -> cause: default-zero initialization of a nonempty-set empty interval -> explicitly initialize all nonempty states to infinity, then check right sentinel coverage, `lst`, `m` versus `n`, `L/R` extrema, singleton formula, and submask minimization before trusting the implementation. The current result has local differential evidence and user-reported AC; it is not an independent redo. [Task 32][Task 33]
 - Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [ad-hoc note]
 

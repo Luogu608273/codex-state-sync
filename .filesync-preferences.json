@@ -7,17 +7,17 @@
     "composer-permission-mode-visibility": true,
     "composer-recent-model-configurations-v1": [
       {
+        "model": "gpt-6.1-sol",
+        "reasoningEffort": "high",
+        "serviceTier": null
+      },
+      {
         "model": "gpt-6.3-astra",
         "reasoningEffort": "high",
         "serviceTier": "priority"
       },
       {
         "model": "gpt-6.2-astra",
-        "reasoningEffort": "high",
-        "serviceTier": "priority"
-      },
-      {
-        "model": "gpt-6.2-sol",
         "reasoningEffort": "high",
         "serviceTier": "priority"
       }
@@ -1959,6 +1959,41 @@
       "thread_section_id": null
     },
     "01a2885c-fba1-7933-8817-129d0adb53e9": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a28887-7cc2-79c3-9b71-4df6866e291f": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a288fc-7c81-7183-bf07-06fe8617c245": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a28906-e98e-73a3-9beb-9f26dfc7cefb": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a28911-8de9-72b1-8fbf-e28c5600df4a": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a28911-dd45-78d1-8497-d9e5ee780228": {
       "is_pinned": false,
       "project_id": null,
       "section_entered_at_ms": null,
