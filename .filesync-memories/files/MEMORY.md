@@ -1,34 +1,81 @@
-# Task Group: CHAT with GPT GTL 1.4.5.0 early steam machines and water planning
+# Task Group: CHAT with GPT GTL 1.4.5.0 progression, recipes, and GTCEu troubleshooting
 
-scope: Plan early GTL steam-machine materials, interfaces, and boiler water from local pack evidence; omit workstation and multiblock-placement diagrams.
-applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=Reuse only with GTL 1.4.5.0 local files or revalidate recipes/quests for another pack or version; do not treat `the_void` pump figures as universal.
+scope: Plan GTL progress and material checklists from local pack evidence, answer steam-era mechanics, and diagnose GTCEu machine output without layout diagrams.
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT and C:\Users\605\Documents\Output\GTL; reuse_rule=Reuse only after checking the installed GTL/GTCEu version and local recipes/quests; static recipe inspection and unconfirmed in-game behavior remain conditional.
 
-## Task 1: GTL steam-machine materials, interfaces, and large-boiler water supply
+## Task 1: Plan MV progression to AE2 blank patterns and machine-material checklists
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-11T01-41-45-nxCZ-gtl_steam_machines_materials_and_water_planning.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\17\rollout-2026-12-17T15-01-13-01a262c3-7227-7540-a2b5-8aa7fb58470d_01a282ce-1565-7562-8482-e9c67c542972.jsonl, updated_at=2026-12-17T09:11:36+00:00, partial: machine facts validated locally; exact pump count remains environment-dependent)
+- rollout_summaries/2026-12-11T01-41-45-nxCZ-gtl_mv_progression_and_machine_material_checklists.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\18\rollout-2026-12-18T19-45-47-01a262c3-7227-7540-a2b5-8aa7fb58470d_01a288f8-f98b-7b62-993a-74bad092ce33.jsonl, updated_at=2026-12-18T12:44:28+00:00, uncertain: recipe facts locally inspected; complete totals not in-game verified)
 
 ### keywords
 
-- GTL, GregTech, GTCEu, steam-foundry, steam-piston-hammer, large-steam-centrifuge, large-boiler, primitive-pump, steamPerWater, ftbquests, KubeJS
+- GTL, GTCEu, blank_pattern, ae2.js, mv_assembler, electric_blast_furnace, cupronickel_coil, lv_muffler_hatch, ftbquests, gtceu.js
+
+## Task 2: Research wrought-iron routes
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-17T07-31-28-cZT9-gtl_wrought_iron_alternative_recipes.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\17\rollout-2026-12-17T15-31-28-01a282e9-c618-79e3-b97b-0798478641ff.jsonl, updated_at=2026-12-17T07:32:43+00:00, partial: ULV route and LV arc-furnace evidence)
+
+### keywords
+
+- wrought_iron, 锻铁, 铁粒, CraftingRecipeLoader, MachineRecipeLoader, 电弧炉, 蒸汽熔炉, blastFurnaceTemp(2400)
+
+## Task 3: Recommend steam-era multiblocks
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-17T08-08-03-6Uor-gtl_steam_multiblock_recommendations.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\17\rollout-2026-12-17T16-08-03-01a2830b-43be-7921-a0b7-b8022353e31b.jsonl, updated_at=2026-12-17T08:09:16+00:00, success: local task/recipe evidence)
+
+### keywords
+
+- 蒸汽多方块, steam_foundry, large_steam_centrifuge, large_steam_circuit_assembler, bronze_large_boiler, dimensionally_transcendent_dirt_forge, steam_oven
+
+## Task 4: Explain maintenance-hatch use
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-17T08-38-36-YPRP-gtl_maintenance_hatch_usage.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\17\rollout-2026-12-17T16-38-37-01a28327-3d28-7051-a0ca-d8de151f0665.jsonl, updated_at=2026-12-17T08:39:39+00:00, success: task, config, and bytecode checked)
+
+### keywords
+
+- maintenance hatch, duct_tape, auto_maintenance_hatch, enableMaintenance, MaintenanceHatchPartMachine, WRENCH, SCREWDRIVER, CROWBAR
+
+## Task 5: Troubleshoot GTCEu fluid output to a pipe
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-18T12-12-59-L7Qc-gtceu_fluid_output_pipe_troubleshooting.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\18\rollout-2026-12-18T20-12-59-01a28911-dd45-78d1-8497-d9e5ee780228.jsonl, updated_at=2026-12-18T12:14:43+00:00, uncertain: likely cause not user-confirmed)
+
+### keywords
+
+- AutoOutputFluidConfigHandler, IAutoOutputFluid, SimpleTieredMachine, 流体自动输出, gt6StylePipesCables, 流体管道, 基础提取机
 
 ## User preferences
 
-- when answering later machine-material questions, the user said “后面不需要告诉我工作台和多方块摆放方式” -> give structure-block counts, raw-material totals, staged crafting list, and material-saving advice; do not add crafting-grid or multiblock-layer diagrams. [Task 1]
+- when asking “我应该优先做什么” -> give a concrete fastest-next-step order and parallelizable work, rather than broad progression discussion. [Task 1]
+- when asking for “合成清单” or stating that controller, coils, or chambers are already made -> subtract owned components; separate controller, structure, required/optional hatches, staged raw totals, and leftovers. [Task 1]
+- when answering GTL machine questions, the user said “后面不需要告诉我工作台和多方块摆放方式” -> give quantities, machine/circuit requirements, and staged crafting; omit crafting-grid and multiblock-layout diagrams. [Task 1]
+- when asking “维护仓怎么用，用什么维护” -> lead with direct operation, required item/tool, and the easiest early-game option. [Task 4]
 
 ## Reusable knowledge
 
-- Local truth sources are `C:\Users\605\Documents\Output\GTL\gtceu-1.20.1-1.4.4.jar`, `H:\GTL\GregTech-Leisure-1.4.5.0.zip`, and the quest pack; inspect `.minecraft/kubejs/server_scripts/gtceu.js`, `.minecraft/config/gtceu.yaml`, and `config/ftbquests/quests/chapters/*.snbt` before bytecode. [Task 1]
-- Four bronze gearboxes need 72 bronze ingots (54 copper, 18 tin) without a gear mold, or 56 (42 copper, 14 tin) with one; the quest book can reward the full mold set. [Task 1]
-- Large steam centrifuge: steam input hatch plus steam item input/output buses; ordinary LV input/output hatches serve fluids. A typical build uses one LV fluid input, two LV fluid outputs, and LV muffler; viscous-resin centrifuging can omit the fluid input temporarily. [Task 1]
-- Steam piston hammer needs a low-pressure steam forging hammer and uses steam machine blocks, wrought-iron blocks, sticky pistons, steam input hatch, and steam item input/output buses; no muffler, maintenance, or fluid hatches. Small Market trades 1 cupronickel coin + 10 cobblestone for 10 steam machine blocks. `gtceu:steam_foundry` is 3×3×3 with 8 bronze fireboxes, 14 steam machine blocks, and the same steam/item interfaces; retain the existing low-pressure steam alloy smelter until alloy work is done. [Task 1]
-- `largeBoilers.steamPerWater: 160` and bronze-boiler max 6400 imply about 800 mB/s water at full output. Upgrade the primitive pump output hatch first, throttle boiler output to sustainable supply, and treat storage as a buffer only. [Task 1]
+- Inspect local truth sources first: `H:\GTL\GregTech-Leisure-1.4.5.0.zip`, `C:\Users\605\Documents\Output\GTL\gtceu-1.20.1-1.4.4.jar`, `.minecraft/kubejs/server_scripts/gtceu.js`, `.minecraft/kubejs/server_scripts/ae2.js`, `.minecraft/config/gtceu.yaml`, and `config/ftbquests/quests/chapters/*.snbt`; validate names/recipes with language files, KubeJS, and quests before bytecode. [Task 1][Task 3]
+- `ae2.js` blank patterns: PE uses 3 steel plates, 2 polyethylene plates, 4 red-alloy fine wires, an MV circuit, and 144 mB glass for 1 `ae2:blank_pattern`; PVC uses 2 PVC plates and 288 mB glass for 4. Quest data requires an MV assembler, elite control circuit, liquid polyethylene, and liquid glass. [Task 1]
+- One cupronickel coil uses 8 double cupronickel wires, 8 bronze foils, and 144 mB tin alloy; 16 coils need 128 double wires, 128 foils, and 2304 mB tin alloy. EBF controller: 3 furnaces, 3 LV circuits, 2 single tin cables, 1 Invar heatproof casing. LV muffler: LV hull, LV motor, tin rotor, normal bronze fluid pipe. [Task 1]
+- ULV wrought iron is the locally confirmed iron-nugget → furnace/early smelting → wrought-iron-nugget route. After LV, an arc furnace can use iron ingot/block plus oxygen; scripts contain `.inputFluids("gtceu:iron 1296")`, `.outputFluids("gtceu:wrought_iron 864")`, and `.blastFurnaceTemp(2400)`. [Task 2]
+- Steam progression priority: steam foundry → large bronze boiler → large steam centrifuge → large steam circuit assembler → dimensionally transcendent dirt forge → dimensionally transcendent steam oven. Ordinary steam multiblocks are about 8 parallel; large ones about 64. The centrifuge needs two output hatches for nitrogen/oxygen; do not put a giant input bus in a large boiler. [Task 3]
+- With `enableMaintenance: true`, use `gtceu:duct_tape` by right-clicking a normal maintenance hatch for fast repair, or put tools in inventory and click its GUI maintenance button. Fault mapping: wrench/pipe, screwdriver/screw, soft mallet/jam, hard hammer/dent, wire cutter/burnt wire, crowbar/foreign object; `auto_maintenance_hatch` automates it. [Task 4]
+- Fluid output face and fluid auto-output are distinct: after setting the output face, enable it by right-clicking that same face again until the GUI says “流体自动输出已启用”. With `gt6StylePipesCables: true`, also check/operate the physical pipe connection with a wrench. [Task 5]
 
 ## Failures and how to do differently
 
-- Symptom: a name/recipe inferred from obfuscated fields is wrong -> cross-check `zh_cn.json`, KubeJS recipes, and FTB Quests first; use decompiled structure code only to confirm capabilities. [Task 1]
-- Symptom: a fixed pump count is presented for all worlds -> cause: primitive-pump throughput varies by biome, output hatch, rain, and current throttle -> confirm those variables before calculating; the earlier `the_void` 100/400 mB/s figures are assumptions, not universal facts. [Task 1]
+- Static recipe or bytecode inspection is not in-game proof. Recompute complete dependency trees from the installed files before calling totals exact, especially motor variants, EBF hatch count, and remaining casing calculations. [Task 1]
+- Do not assert steam-furnace batching, exact parallelism, or time for wrought iron without JEI/generated-machine recipe evidence; “9 furnaces, 207 nuggets, 3:50” was unverified estimation. [Task 2]
+- Before recommending a concrete multiblock order, confirm current boiler count and steam capacity; expansion can make steam supply the real bottleneck. [Task 3]
+- A configured fluid output direction alone is insufficient. First confirm “流体自动输出已启用”, then pipe connection, then only conditionally check fluid temperature; the reported failure had no user confirmation. [Task 5]
 
 # Task Group: MAA WHK Assistant interactive high-school biology immunology tutoring
 
@@ -39,7 +86,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-17T09:08:16+00:00, success: foundations and three lines of defense)
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\18\rollout-2026-12-18T17-21-14-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a28874-a214-7383-9031-fc74912f976c.jsonl, updated_at=2026-12-17T09:08:16+00:00, success: foundations and three lines of defense)
 
 ### keywords
 
@@ -49,7 +96,7 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=Reuse
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\16\rollout-2026-12-16T17-30-13-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a27e30-21a2-79a3-a816-0f7d2c261fb5.jsonl, updated_at=2026-12-17T09:08:16+00:00, partial: mechanism boundaries clarified and cellular-immunity explanation introduced)
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-high_school_biology_immune_regulation_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\18\rollout-2026-12-18T17-21-14-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a28874-a214-7383-9031-fc74912f976c.jsonl, updated_at=2026-12-17T09:08:16+00:00, partial: mechanism boundaries clarified and cellular-immunity explanation introduced)
 
 ### keywords
 
@@ -566,33 +613,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 
 - 四边形不等式, Knuth 优化, FHQ Treap, split(u,k), k-s-1, 文艺平衡树, rev, bitset 多选择背包, f |= (f << a) | (f << b), 区间贪心, 并查集, 2×2 翻转, 贡献法 DP, 树状数组
 
-## Task 32: Debug and verify P10197 `Minimum Sum of Maximums` dual-array interval/subset DP
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-17T08-32-07-tojm-p10197_minimum_sum_of_maximums_debug_and_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T21-11-14-01a1e8a2-8658-7e60-8798-73f1d2088208_01a1eec8-6d1b-7af2-869d-6c3452db596b.jsonl, updated_at=2026-11-19T02:57:24+00:00, success: minimal repair, 288 comparisons and n=300 checks passed; user-reported AC)
-
-### keywords
-
-- P10197, USACO24FEB, Minimum Sum of Maximums, interval DP, subset DP, f, g, sentinel, lst, empty interval, brute force, O(m^2 3^q)
-
-## Task 33: Record P10197 prompt-assisted AC and single-problem review
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-17T08-32-07-tojm-p10197_minimum_sum_of_maximums_debug_and_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T21-11-14-01a1e8a2-8658-7e60-8798-73f1d2088208_01a1eec8-6d1b-7af2-869d-6c3452db596b.jsonl, updated_at=2026-11-19T02:57:24+00:00, success: records written; user-reported prompt-assisted AC, no independent redo)
-
-### keywords
-
-- outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md, outputs/训练记录.md, outputs/训练档案.md, 提示后完成, 用户反馈 AC, git diff --check
-
-
-
-
-
-
-
-
 
 
 ## User preferences
@@ -600,9 +620,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - when the user said “不讨论这个证明了，你告诉我有哪些满足四边形不等式的东西” -> when a proof detail is no longer useful, switch to a reusable classification/examples rather than continuing that proof. [Task 39]
 - when progressing through algorithm study with “接下来做什么”“然后呢” -> use short consecutive sections: ask one key question, give a brief correction, then offer the next question. When asked “回答是或否”, reply only in that requested form. [Task 39]
 - when the user said “字符串只关心 AC 自动机和 KMP，其他的不考虑了” -> for later string-algorithm problems, default to AC automaton or KMP and avoid other string-algorithm topics. [Task 38]
-- when the user says “教我这道题” and supplies a structural observation -> check that exact claim first, then give one counterexample or one advancing question and wait; do not disclose the full algorithm/code. [Task 32]
-- when the user provides complete code with `[debug]` for P10197 -> retain the dual-array interval/subset-DP idea, make the smallest justified repair, identify each concrete bug, and validate it before reporting; do not replace the algorithm merely because several boundary defects exist. [Task 32]
-- when the user reported “过了” and asked “总结记录吧” after P10197 -> write the single-problem review and training files, but record “提示后完成，含代码调试” and no independent redo. [Task 33]
 - when the user says "过了，总结记录吧" -> update training record and single-problem review, preserving prompt-assisted AC versus independent mastery. [Task 2]
 - for [hint], give one advancing hint and wait; honor "是/否", "只找原题", and "不要给思路" literally. [Task 2]
 - when the user says "有原题吗，我想做一下" -> prioritize a submit-ready problem/link and necessary property hint, not full code/solution. [Task 3]
@@ -616,9 +633,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - A binary matrix is reachable by adjacent 2×2 flips iff every row and column has even 1-count. Scan top-left to bottom-right through the first `n-1,m-1` positions, flipping at each 1; parity forces the remaining last row/column to zero. [Task 39]
 - Contribution DP: expand `f_i=Σ_{j<i}f_j(a_i-a_j)^2` using `S0=Σf_j`, `S1=Σa_jf_j`, `S2=Σa_j²f_j`, so `f_i=a_i²S0-2a_iS1+S2`; compute `f_i` before inserting i. For absolute-value transitions, maintain strict-left and total value-weighted sums in compressed Fenwick trees; right = total minus left, so equal values contribute zero. [Task 39]
 - The posed KMP-scale query asks for the largest `k<min(x,y)` such that `s[1..k]` is a suffix of both `s[1..x]` and `s[1..y]`, for `n,q≤5×10^5`; treat it as a prefix-function/border-chain or failure-tree problem to be solved, not an established algorithm. [Task 38]
-- P10197 repaired implementation is `C:/Users/605/Documents/Output/P10197-debug-20261119/main.cpp`, with `check.py` beside it. Preserve the `f/g` DP but traverse the right sentinel `n+1`, update `lst` after every fixed point, use `R[i]=max` of endpoint values, index candidate intervals by sorted-candidate count `m`, enumerate nonempty proper submasks, and minimize every candidate transition. [Task 32]
-- P10197 state boundaries: nonempty-set states, including an empty candidate interval, must initialize to infinity; only `g[l][r][0]=0`. At a singleton, use the correct final `min(c[l], L[i])`; set the padding sentinel to `1e6` and subtract `2000000` (rather than collide with `1e9` infinity). The checker reported `PASS: 288 sample and exhaustive-permutation comparisons; seed=1019720261119`, plus n=300 balanced/short-gap/upper-bound cases. Complexity is `O(m^2 3^q)` time, `O(m^2 2^q)` space, with dual arrays about 90.8 MiB. [Task 32]
-- P10197 records live in `outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md`, `outputs/训练记录.md`, and `outputs/训练档案.md`; `git diff --check` passed. [Task 33]
 - CF379F: dynamic leaf additions update diameter endpoints by comparing distances to both old endpoints via LCA/binary lifting; prove the diameter-endpoint property before relying on it. [Task 3]
 
 ## Failures and how to do differently
@@ -626,7 +640,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant*; reuse_rule=Reuse
 - FHQ Treap split error: saying the right subtree receives `s-k` nodes is wrong; it is `k-s-1`. Immediately self-check the boundary `k=s+1`. [Task 39]
 - For multi-choice bitset transitions, sequentially updating from the newly modified `f` incorrectly permits taking both `a[i]` and `b[i]`; evaluate both shifted terms from the old state. [Task 39]
 - Do not mark the prefix/suffix query as solved: this rollout provided neither an algorithm nor code/tests. Derive and verify a solution that meets `n,q≤5×10^5` before presenting it as established. [Task 38]
-- P10197 symptom: `g[l+1][l][S]` unexpectedly contributes zero -> cause: default-zero initialization of a nonempty-set empty interval -> explicitly initialize all nonempty states to infinity, then check right sentinel coverage, `lst`, `m` versus `n`, `L/R` extrema, singleton formula, and submask minimization before trusting the implementation. The current result has local differential evidence and user-reported AC; it is not an independent redo. [Task 32][Task 33]
 - Do not infer a current cloud-storage default from retired local synchronization paths; use connected Google Drive search/list/read, or a destination supplied in the current request. [ad-hoc note]
 
 # Task Group: MuMu virtrite 2 Windows transparency utility
@@ -771,38 +784,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\MAA Arknights Assistant; reuse_rule
 
 - Symptom: relying on `maa-battle` for roguelike continuation -> cause: its scope is normal automated combat -> inspect `resource/tasks/Roguelike/*.json`, `RoguelikeTask.cpp`, and official roguelike documentation first. [Task 1]
 - Do not claim the route-map screen is universally safe: no device test confirmed it, and map-node recognition failure may invoke `ExitThenAbandon`. Present it as source-chain inference and warn before starting. [Task 1]
-
-# Task Group: MAA Arknights Assistant small-account operator buff screening
-
-scope: Screen the user's small-account roster for always-on operator buffs under explicit unlock, training, target-class, and target-rarity constraints.
-applies_to: cwd=C:\Users\605\Documents\Codex\MAA Arknights Assistant; reuse_rule=Treat this roster and its progression state as account- and time-specific; re-read the current small-account roster and requested target before recommending candidates.
-
-## Task 1: Screen self-owned operators for a constant attack buff to six-star Guards
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-18T10-00-39-TVRm-small_account_six_star_guard_attack_buff_screening.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA Arknights Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T18-00-39-01a1ee19-efd5-7602-99a1-13c2699a3788.jsonl, updated_at=2026-11-18T10:04:57+00:00, success: no qualifying self-owned operator under all constraints)
-
-### keywords
-
-- 明日方舟, 小号, roster, 六星近卫, 常态加攻, 杜宾, 波登可, 阿米娅升变, JT8-2, 精英化
-
-## User preferences
-
-- when the user said “这是我小号的干员数据，注意和大号区分” -> keep small-account roster data separate from the main account; do not carry candidates across accounts. [Task 1]
-- when the user clarified “没升变，有别的吗” and “要给六星近卫加攻” -> establish transformation/unlock state plus target class and rarity before broadening a buff search. [Task 1]
-- when the user required “不用提升练度”“常态” -> exclude effects that need elite promotion, module, skill activation, or transformation unless the user explicitly relaxes that constraint. [Task 1]
-
-## Reusable knowledge
-
-- This small account's E2 Lv.80 Amiya was not transformed; Guard Amiya and her all-allies +7% ATK talent require clearing JT8-2, so it is unavailable before transformation. [Task 1]
-- Dobermann was E0 Lv.1 full potential: `新人教官` needs E1 and only buffs three-star operators. Podenco was E0 Lv.1 potential 2: `园丁` needs E1 and only buffs Supporters. Neither can buff a six-star Guard. [Task 1]
-- With the joint constraints “not transformed, no training increase, self-owned small-account operators, constant buff, target six-star Guard,” there was no candidate providing at least 5% or 41 ATK. [Task 1]
-
-## Failures and how to do differently
-
-- Symptom: recommending Guard Amiya before confirming transformation -> cause: treating an E2 base form as proof that the alternate form is unlocked -> verify the unlock condition (JT8-2) first. [Task 1]
-- Symptom: spending time on buffs for three-stars or Supporters -> cause: filtering only by generic “attack buff” -> filter early by the recipient's class and rarity. [Task 1]
 
 # Task Group: Codex local instruction memory and OI interaction rules
 
