@@ -1,6 +1,6 @@
 ﻿param(
     [ValidateSet('Documents', 'Codex', 'All')][string]$Target = 'Documents',
-    [ValidateSet('Menu', 'Init', 'Status', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login')][string]$Action = 'Menu',
+    [ValidateSet('Menu', 'Init', 'Status', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')][string]$Action = 'Menu',
     [string]$Root,
     [string]$RemoteUrl,
     [string]$Message,
@@ -96,19 +96,30 @@ function Get-GitHubRemote {
     param([string]$Url)
     $uri = $null
     if (-not [Uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri) -or $uri.Scheme -ne 'https' -or $uri.Host -ine 'github.com') { return $null }
-    if ($uri.UserInfo.Contains(':') -or $uri.Query -or $uri.Fragment) { throw '请将 GitHub 远程地址改为普通 HTTPS 仓库地址，不在 URL 中保存密码、令牌或查询参数。' }
+    if (($uri.UserInfo -and [Uri]::UnescapeDataString($uri.UserInfo) -notmatch '^[a-z0-9][a-z0-9-]{0,38}$') -or $uri.Query -or $uri.Fragment) { throw 'GitHub 仓库地址不能包含密码、令牌或查询参数。使用 Token 请选主菜单 14。' }
     return $uri
 }
 
 function Start-GitHubLogin {
-    param([Uri]$Remote)
+    param([Uri]$Remote, [switch]$Token)
     if ($NonInteractive) { throw '后台模式不能打开登录窗口。请手动运行主菜单 13。' }
-    Write-Host '正在打开 GitHub 浏览器登录，请在浏览器完成授权；关闭或取消后本轮停止。' -ForegroundColor Cyan
+    if ($Token) {
+        Write-Host '请在 Git 凭据管理器的 Token 提示中粘贴个人访问令牌。不要把令牌填入仓库地址。' -ForegroundColor Cyan
+    } else {
+        Write-Host '正在打开 GitHub 浏览器登录，请在浏览器完成授权；关闭或取消后本轮停止。' -ForegroundColor Cyan
+    }
     $saved = @{}
-    foreach ($key in @('GCM_INTERACTIVE', 'GCM_GUI_PROMPT', 'GIT_TERMINAL_PROMPT')) { $saved[$key] = [Environment]::GetEnvironmentVariable($key, 'Process') }
+    foreach ($key in @('GCM_INTERACTIVE', 'GCM_GUI_PROMPT', 'GIT_TERMINAL_PROMPT', 'GCM_GITHUB_AUTHMODES', 'GCM_CREDENTIAL_STORE')) { $saved[$key] = [Environment]::GetEnvironmentVariable($key, 'Process') }
     try {
         $env:GCM_INTERACTIVE = 'true'; $env:GCM_GUI_PROMPT = 'true'; $env:GIT_TERMINAL_PROMPT = '1'
-        $loginArgs = @('-C', $script:Root, 'credential-manager', 'github', 'login', '--url', 'https://github.com', '--browser', '--force')
+        $loginArgs = @('-C', $script:Root, 'credential-manager', 'github', 'login', '--url', 'https://github.com', '--force')
+        if ($Token) {
+            # GCM prompts directly. Never put a PAT in argv, the URL, or PowerShell.
+            $env:GCM_GITHUB_AUTHMODES = 'pat'
+            $env:GCM_GUI_PROMPT = 'false'
+            $env:GCM_CREDENTIAL_STORE = 'wincredman'
+            $loginArgs += '--no-ui'
+        } else { $loginArgs += '--browser' }
         if ($Remote.UserInfo) { $loginArgs += @('--username', [Uri]::UnescapeDataString($Remote.UserInfo)) }
         & $script:Git @loginArgs
         if ($LASTEXITCODE -ne 0) { throw 'GitHub 登录未完成或已取消，未继续同步。' }
@@ -119,9 +130,8 @@ function Start-GitHubLogin {
     if (Test-Path -LiteralPath (Join-Path $script:Root '.git')) {
         Invoke-Git @('config', '--local', '--replace-all', 'credential.https://github.com.helper', '')
         Invoke-Git @('config', '--local', '--add', 'credential.https://github.com.helper', 'manager')
-    } else {
-        $script:GitHubUseGcmForClone = $true
     }
+    $script:GitHubUseGcmForClone = $true
 }
 
 function Test-RemoteAccess {
@@ -139,7 +149,7 @@ function Test-RemoteAccess {
 }
 
 function Ensure-GitHubAccess {
-    param([string]$Url, [switch]$Login)
+    param([string]$Url, [switch]$Login, [switch]$FirstConnection)
     $remote = Get-GitHubRemote $Url
     if ($null -eq $remote) {
         if ($Login) { throw '浏览器登录入口适用于 https://github.com 的远程地址；SSH 地址请使用已配置的 SSH 密钥，其他平台使用原有认证方式。' }
@@ -152,6 +162,7 @@ function Ensure-GitHubAccess {
         Write-Host '未找到 Git Credential Manager，将沿用现有 Git 认证；需要浏览器登录时请安装 GCM 后运行 13。' -ForegroundColor Yellow
         return
     }
+    if ($FirstConnection) { $script:GitHubUseGcmForClone = $true }
     $didLogin = $false
     if (-not $NonInteractive) {
         $accounts = Invoke-GitProbe @('credential-manager', 'github', 'list', '--url', 'https://github.com', '--no-ui')
@@ -170,8 +181,8 @@ function Ensure-GitHubAccess {
     }
     $check.Output | ForEach-Object { Write-Host $_ }
     if ($NonInteractive) { throw '后台远程检查失败，未弹窗。请检查网络/仓库权限；需要重新登录时手动运行主菜单 13。' }
-    if ($detail -match '(?i)repository not found|403|permission denied') { throw '仓库地址或账号权限不匹配；登录成功不代表有此仓库权限，可用 13 更换账号后重试。' }
-    throw 'GitHub 远程检查未通过，请检查网络、代理或认证；需要重新登录可运行主菜单 13。'
+    if ($detail -match '(?i)repository not found|403|permission denied') { throw '仓库地址或账号权限不匹配；登录成功不代表有此仓库权限，可用 13 或 14 更换账号后重试。' }
+    throw 'GitHub 远程检查未通过，请检查网络、代理或认证；需要重新登录可运行主菜单 13 或 14。'
 }
 
 function Require-Repo {
@@ -354,7 +365,7 @@ try {
         $env:GIT_TERMINAL_PROMPT = '0'
         $env:GCM_INTERACTIVE = 'Never'
         if (-not $env:GIT_SSH_COMMAND) { $env:GIT_SSH_COMMAND = 'ssh -o BatchMode=yes' }
-        if ($Action -in @('Menu', 'Init', 'FirstConnect', 'Login')) { throw '定时模式不接受菜单、初始化或登录；请先手动完成配置和登录。' }
+        if ($Action -in @('Menu', 'Init', 'FirstConnect', 'Login', 'TokenLogin')) { throw '定时模式不接受菜单、初始化或登录；请先手动完成配置和登录。' }
     }
     if ($Log) {
         $logDir = Join-Path $PSScriptRoot 'logs'
@@ -373,7 +384,9 @@ try {
         Write-Host '10 = 恢复聊天正文、索引和原始标题'
         Write-Host '11 = 恢复模型、权限、项目和置顶快照'
         Write-Host '12 = 旧备份按工作目录重建项目归属（推断，不恢复置顶）'
-        Write-Host '13 = 设置 Git 姓名/邮箱并登录 GitHub，0 = 退出'
+        Write-Host '13 = 设置 Git 姓名/邮箱并登录 GitHub（浏览器）'
+        Write-Host '14 = 使用 GitHub Token 登录'
+        Write-Host '15 = 文档首次接入（自动克隆，保留本机文件），0 = 退出'
         $choice = Read-Host '选择（默认 1）'
         if ($choice -eq '0') { exit 2 }
         if ($choice -in @('5', '6')) {
@@ -390,6 +403,15 @@ try {
             if ($choice -eq '10') { $Action = 'RestoreChats' }
             if ($choice -eq '11') { $Action = 'RestorePreferences' }
             if ($choice -eq '12') { $Action = 'InferProjects' }
+        } elseif ($choice -eq '15') {
+            $Target = 'Documents'
+            $Action = 'FirstConnect'
+        } elseif ($choice -eq '14') {
+            $which = Read-Host '选择仓库（1 = 文档，2 = .codex，默认 2）'
+            if ($which -notin @('','1','2')) { throw '目录选项无效。' }
+            $Target = 'Codex'
+            if ($which -eq '1') { $Target = 'Documents' }
+            $Action = 'TokenLogin'
         } elseif ($choice -eq '13') {
             $Target = 'Documents'
             $Action = 'Login'
@@ -415,7 +437,7 @@ try {
         }
     }
     if ($Target -eq 'All') {
-        if ($Root -or $Action -in @('Init', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login')) { throw '此操作请选择单个目录；自定义路径用 -DocumentsRoot 和 -CodexRoot。' }
+        if ($Root -or $Action -in @('Init', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) { throw '此操作请选择单个目录；自定义路径用 -DocumentsRoot 和 -CodexRoot。' }
         $failed = $false
         $summary = New-Object 'System.Collections.Generic.List[string]'
         foreach ($item in @('Documents', 'Codex')) {
@@ -442,7 +464,7 @@ try {
         else { $Root = Join-Path $env:USERPROFILE '.codex' }
     }
     $script:Root = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/')
-    if ($Action -eq 'FirstConnect' -and $Target -eq 'Codex' -and -not $NonInteractive -and -not (Test-Path -LiteralPath $script:Root)) { [IO.Directory]::CreateDirectory($script:Root) | Out-Null }
+    if (($Action -in @('FirstConnect','TokenLogin') -or ($Target -eq 'Documents' -and $Action -eq 'Pull')) -and -not $NonInteractive -and -not (Test-Path -LiteralPath $script:Root)) { [IO.Directory]::CreateDirectory($script:Root) | Out-Null }
     if (-not (Test-Path -LiteralPath $script:Root -PathType Container)) { throw "目录不存在：$script:Root" }
     $command = Get-Command git.exe -ErrorAction SilentlyContinue
     if ($command) { $script:Git = $command.Source }
@@ -453,7 +475,7 @@ try {
         ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
     }
     if (-not $script:Git) { throw '没有找到 Git，请安装 Git 或把 git.exe 加入 PATH。' }
-    if ($Action -in @('Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects') -and $Target -ne 'Codex') { throw '此操作只用于 .codex。' }
+    if ($Action -in @('Prepare', 'RestoreMemory', 'RestoreChats', 'RestorePreferences', 'InferProjects') -and $Target -ne 'Codex') { throw '此操作只用于 .codex。' }
     $liveCodex = Join-Path $env:USERPROFILE '.codex'
     if ($env:CODEX_HOME) { $liveCodex = $env:CODEX_HOME }
     $codexRunning = $false
@@ -467,7 +489,7 @@ try {
         $Action = 'Push'
         Write-Host '在线备份模式：导出记忆并上传本机文件；本轮不下载或覆盖正在使用的文件。' -ForegroundColor Yellow
     }
-    if ($Action -in @('Init', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login')) {
+    if ($Action -in @('Init', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) {
         $sha = [Security.Cryptography.SHA256]::Create()
         $lockId = ([BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($script:Root.ToLowerInvariant())))).Replace('-', '')
         $sha.Dispose()
@@ -494,6 +516,31 @@ try {
             } else { Invoke-Git @('remote', '-v') }
             Write-Host '初始化完成。新仓库首次上传选“上传”；.codex 接入已有远程选“下载”或主菜单 9。两个目录使用不同仓库。' -ForegroundColor Green
         }
+        'TokenLogin' {
+            if ((Invoke-GitProbe @('credential-manager','--version')).Code -ne 0) { throw '请先安装 Git Credential Manager。' }
+            $loginUrl = $RemoteUrl
+            if (-not $loginUrl -and (Test-Path -LiteralPath (Join-Path $script:Root '.git'))) {
+                Require-Repo
+                if ('origin' -in @(Invoke-Git @('remote') -Capture)) {
+                    $loginUrl = [string](Invoke-Git @('remote','get-url','origin') -Capture)
+                }
+            }
+            $remote = [Uri]'https://github.com'
+            if ($loginUrl) {
+                $remote = Get-GitHubRemote $loginUrl
+                if (-not $remote) { throw 'Token 仅适用于 https://github.com 的仓库。' }
+            }
+            Start-GitHubLogin $remote -Token
+            if ($loginUrl) {
+                $probe = Test-RemoteAccess $loginUrl
+                if ($probe.Code -ne 0) {
+                    $probe.Output | ForEach-Object { Write-Host $_ }
+                    throw '请检查网络、Token 有效期、仓库选择和 Contents 读取权限。'
+                }
+                Write-Host '仓库读取检查通过。'
+            }
+            Write-Host 'GitHub Token 登录完成，未提交或上传。首次接入 .codex 选 9，文档选 15。' -ForegroundColor Green
+        }
         'Login' {
             Require-Repo
             Ensure-GitIdentity
@@ -501,7 +548,7 @@ try {
             Ensure-GitHubAccess -Url $loginUrl -Login
             Write-Host 'Git 身份和 GitHub 登录检查完成；未提交或上传。' -ForegroundColor Green
         }
-        'FirstConnect' { Start-CodexFirstConnect }
+        'FirstConnect' { Start-FirstConnect }
         'Prepare' {
             Require-Repo
             Update-CodexRules
@@ -520,15 +567,16 @@ try {
         }
         'Status' { Require-Repo; Invoke-Git @('status', '--short', '--branch'); Invoke-Git @('remote', '-v') }
         'Pull' {
+            if ($Target -eq 'Documents' -and -not (Test-Path -LiteralPath (Join-Path $script:Root '.git'))) {
+                Start-FirstConnect
+                break
+            }
             Require-Repo
             $head = @(Invoke-Git @('rev-parse', '--verify', '--quiet', 'HEAD') -Capture -Allowed @(0,1,128))
             if (-not $head.Count) {
-                if ($Target -eq 'Codex') {
-                    Write-Host '当前只有初始化，首次下载将先备份本机受管文件，再接入远程仓库。' -ForegroundColor Yellow
-                    Start-CodexFirstConnect
-                    break
-                }
-                throw '当前只有初始化、尚无提交。第二台电脑请先将已有文档仓库克隆到文档\Codex 根目录；不要为通过检查而创建本机初始提交。'
+                Write-Host '当前只有初始化，正在进入首次接入。' -ForegroundColor Yellow
+                Start-FirstConnect
+                break
             }
             $statusArgs = @('status', '--porcelain')
             if ($Target -eq 'Documents') {

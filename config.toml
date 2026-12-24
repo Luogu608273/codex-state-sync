@@ -1,6 +1,6 @@
-model = "gpt-6.3-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
-service_tier = "priority"
+service_tier = "default"
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
 
@@ -58,6 +58,12 @@ enabled = true
 [plugins."chrome@openai-bundled"]
 enabled = true
 
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [mcp_servers.node_repl]
 args = []
 command = 'C:\Users\605\AppData\Local\Programs\Codex\app\resources\cua_node\bin\node_repl.exe'
@@ -75,10 +81,17 @@ BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1027.30824"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/605/.codex/plugins/cache/openai-bundled/browser/26.1027.30824/scripts/browser-service.mjs"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1218.42203"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/605/.codex/plugins/cache/openai-bundled/browser/26.1218.42203/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_NATIVE_PIPE = "1"
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-54811eae-40ca-498e-bcb6-47d85abe09f8'
 CODEX_CLI_PATH = 'C:\Users\605\AppData\Local\Programs\Codex\app\resources\codex.exe'
 NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+SKY_ENABLE_AUDIO = "1"
+NODE_REPL_ENABLE_AUDIO = "1"
+SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 
 [windows]
 sandbox = "elevated"

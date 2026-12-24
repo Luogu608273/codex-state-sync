@@ -1,5 +1,7 @@
 ﻿# 手动 Git 同步
 
+排查同步、首次接入或聊天恢复故障时，请看本目录的 [项目说明与故障恢复](项目说明与故障恢复.md)。
+
 双击 `sync.cmd`，选择目录，再选择初始化、查看状态、下载或上传。操作完成（或出错）后按任意键返回，清屏重新显示主菜单；目录和操作菜单均可输入 `0` 退出。命令行带参数调用仍只执行一次。工具通过本机 Git 执行命令，终端会显示错误，不自动修复冲突。
 
 ## 同步范围
@@ -35,11 +37,21 @@ Codex 配置可能包含你手动填写的密钥；使用私有仓库，并自�
 
 ## 第二台电脑：首次接入
 
-先把完整 FileSync 工具目录复制到新电脑。文档目录仍可在目标不存在时克隆（地址和路径换成自己的）：
+先把 FileSync 工具目录复制到新电脑，双击 `sync.cmd`。两个目录使用不同仓库，首次接入都不会上传。
 
-```bash
-git clone https://github.com/你的用户名/codex-documents-sync.git "$HOME/Documents/Codex"
-```
+### 文档
+
+- 选 **15 = 文档首次接入**，或选 **1 → 3 = 文档 → 下载**。工具会自动创建缺少的文档\Codex 目录、克隆仓库并恢复空目录。目标已有初始化记录时沿用 origin，否则按提示粘贴文档仓库地址。
+- 本机独有的文件和内容相同的同名文件都会保留。同名内容不同、路径被占用或含链接时，工具会在写入前停止。先另存并移开冲突项，再选 15。原来尚无提交的 .git 会备份到目标目录旁边的 `.fs-backups\documents-编号\original-outer-git`。
+- 有提交历史时继续选文档下载，不能重复首次接入。本机独有文件仍是未跟踪文件，下一次上传前请先查看状态。
+
+### GitHub 下载中断
+
+菜单 9 和 15 使用 GitHub HTTPS 时，先下载历史与文件清单，再分批下载文件内容。进度中的百分比表示当前批次的进度，批次上方显示对象范围。网络中断后当前批次最多自动重试两次。仍未完成时，重新选择同一菜单、使用相同地址即可复用已完成的批次。未完成的单个批次需要重新下载。
+
+临时缓存位于 `%LOCALAPPDATA%\FileSync\first-*.git`，包含私有仓库历史。成功导入后工具会删除对应缓存。SSH 和其他平台仍使用普通克隆。
+
+### .codex
 
 对于已经由应用生成文件的 .codex，使用新入口。若此前只进行了 init、尚无任何本机提交，手动“下载”会自动进入同一首次接入流程，并沿用已有 origin 地址；无需先提交或上传本机自动生成的文件。后台模式不执行首次接入。
 
@@ -48,7 +60,7 @@ git clone https://github.com/你的用户名/codex-documents-sync.git "$HOME/Doc
 1. 先在原电脑用新版工具完成一次上传，确保远程已有 .filesync-memories/manifest.json 和记忆文件。
 2. 在新电脑关闭 Codex，双击 sync.cmd，选主菜单 **9 = 首次接入 .codex（先备份，以远程为准）**。
 3. 粘贴**已有的 .codex 同步仓库地址**；不是新建空仓库。工具先克隆到临时目录并验证，再自动备份本机受管配置、聊天、附件、技能和记忆。
-4. 导入远程受管文件和 Git 历史，并恢复远程记忆。本机仅有的受管聊天和记忆也会从实际目录移走，以远程为准；原内容留在备份。认证、安装程序、数据库和缓存保留，原 memories/.git 始终保留。
+4. 导入远程受管文件和 Git 历史，并恢复远程记忆。本机独有的聊天原文、附件和聊天索引条目会保留。同一聊天片段有冲突时，工具在导入前停止。本机原有记忆会留在备份。认证、安装程序、数据库和缓存保留，原 memories/.git 始终保留。
 5. 检查 config.toml 的本机绝对路径后再启动 Codex；缺少登录状态时重新登录。
 
 新版原文件在 `%USERPROFILE%\.fs-backups\时间戳-标记\files`，旧版备份仍保留在 FileSync/first-connect-backups/时间戳/files；source-path.txt 记录原目录。首次接入使用用户目录下的短临时路径，工具内 Git 操作启用长路径支持，以避免记忆归档在临时目录中超过 Windows 路径限制；原来若有尚无提交的外层 .git，则另存 original-outer-git。备份可能包含旧配置和会话，不会自动上传，请在确认迁移完成后自行决定何时删除。导入中途失败时会尝试还原；若自动还原失败，错误会显示备份路径，可从中手动恢复。
@@ -128,9 +140,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\\Documents\\FileS
 此方案备份文件和选择性导出的偏好；不跨电脑覆盖 SQLite 或应用完整状态。聊天正文先用主菜单 10 重建，再用 11 恢复设置、项目和置顶。
 
 
-首次接入的命令行形式（先退出 Codex，已有外层提交历史时会拒绝）：
+以下命令分别用于两个目录。首次接入 .codex 前请先退出 Codex。已有提交历史时请改用日常下载。
 
 ```powershell
+& "$HOME\Documents\FileSync\sync.cmd" -Target Documents -Action FirstConnect -RemoteUrl "https://github.com/你的用户名/codex-documents-sync.git"
 & "$HOME\Documents\FileSync\sync.cmd" -Target Codex -Action FirstConnect -RemoteUrl "https://github.com/你的用户名/codex-state-sync.git"
 ```
 
@@ -146,7 +159,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\\Documents\\FileS
 
 ### 换电脑后恢复聊天正文、列表和标题
 
-完成下载或首次接入后，在主菜单选择 **10 = 恢复聊天正文、索引和原始标题**。这个操作需要 Python 3.8 或以上、新版 Git 和可运行的 Codex 引擎；应用应已安装并创建 state 数据库；正文数据库尚不存在、聊天索引为空时，工具会在隔离副本中首次建库并验证，再备份和回填本机索引，不需要先新建或发送对话。修复本机正文索引前请退出 Codex；`--check-only` 隔离检查允许在线进行。新版 .codex 偏好快照也需要 Python 3.8 或以上；文档目录同步只需要 Git 和 PowerShell。
+完成下载或首次接入后，在主菜单选择 **10 = 恢复聊天正文、索引和原始标题**。这个操作需要支持 SQLite JSON 函数的 Python（推荐 Python 3.11 或更新版本）、新版 Git 和可运行的 Codex 引擎；应用应已安装并创建 state 数据库；正文数据库尚不存在、聊天索引为空时，工具会在隔离副本中首次建库并验证，再备份和回填本机索引，不需要先新建或发送对话。修复本机正文索引前请退出 Codex；`--check-only` 隔离检查允许在线进行。新版 .codex 偏好快照也需要 Python 3.8 或以上；文档目录同步只需要 Git 和 PowerShell。
 
 恢复时会显示所用引擎路径，优先使用新版桌面安装位置 `%LOCALAPPDATA%/Programs/Codex/app/resources/codex.exe`，再兼容旧安装位置与 PATH；也可用 `--codex-exe` 显式指定。旧引擎可能无法解析新版记录（例如 `unknown variant modelNotFound`）；工具现在保留 RPC 的具体错误，并显示失败的历史片段和会话 ID，便于定位。
 
@@ -154,7 +167,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\\Documents\\FileS
 
 扫描期间原文发生变化，或本机已有消息与恢复结果不同的会话会跳过；写入期间再次变化则事务回滚。它只能恢复现有原始日志包含的内容，不会补写缺失的对话。完成后重新打开会话刷新显示，若仍显示旧缓存，可退出再打开 Codex。排查时可单独运行 `repair-chat-index.py --root "$HOME\.codex" --check-only`，只验证隔离副本，不修改本机索引。
 
-这是针对当前本机数据库结构的修复工具，不等同于完整迁移。历史引用缺失、原生重放失败或原文核对不一致时，会停止本次修复，不回填未通过检查的正文；缺少原始标题时保留客户端提取的标题，不编造原名。客户端将来变更接口或数据库结构时，工具可能停止并保留备份。
+这是针对当前本机数据库结构的修复工具，不等同于完整迁移。原生重放失败时会停止本次修复。会话原文核对不通过时会记录在报告里，其他通过校验的会话可以继续恢复。新版客户端的附属会话会分别校验自己的消息和父会话中引用的历史。新增索引时会恢复原始标题，已有索引的标题和归档状态继续沿用本机数据。客户端将来变更接口或数据库结构时，工具可能停止并保留备份。
 
 命令行：
 ```powershell
@@ -195,6 +208,8 @@ python "$HOME\Documents\FileSync\codex-preferences.py" --root "$HOME\.codex" --r
 `Author identity unknown`、`unable to auto-detect email address` 表示缺少 Git 提交者姓名/邮箱，与 GitHub 登录分开。新版手动上传/同步会先检测提交身份，提示填写缺少的姓名或邮箱，保存到当前 Windows 用户的 Git 全局配置；已有信息不覆盖。邮箱可使用 GitHub 邮箱设置中提供的 `noreply` 地址，请自行填写，不根据 Windows 用户名编造。
 
 主菜单 **13 = 设置 Git 姓名/邮箱并登录 GitHub**，默认使用文档/Codex 的远程地址。也可在单目录操作菜单选 **8**，或运行 `sync.cmd -Target Codex -Action Login`。完成缺少的身份设置后，会用 Git for Windows 自带的 Git Credential Manager（GCM）打开浏览器授权；即使已有账号，也可用此入口重新登录。账号凭据由 GCM 保存在 Windows 的凭据存储中，不写入 FileSync、同步快照或 Git 仓库。此入口本身不提交、下载或上传文件。
+
+也可以选 **14 = 使用 GitHub Token 登录**，按提示选择文档或 .codex。仅在 Git Credential Manager 显示 `Token:` 后粘贴，不要写入仓库地址或命令行。此入口无需配置提交者身份。已有 origin 时会检查仓库是否可读。可在 [GitHub 的个人访问令牌设置](https://github.com/settings/personal-access-tokens/new) 创建细粒度令牌，只选择需要的仓库。只下载时给 Contents 读取权限，需要上传再授予读写权限。同一账号使用两个仓库时，请将二者都选上。令牌由凭据管理器保管，可能更新同一 GitHub 账号已有的登录凭据。详见 [GitHub 令牌说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) 和 [GCM 登录方式](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/configuration.md#credentialgithubauthmodes)。
 
 对于 `https://github.com/...`：手动上传、下载和首次接入前，会检查 GCM 账号缓存及远程可读性。没有缓存账号时打开登录；明确的认证失效会重新登录并只重试一次。缓存存在不等于账号有效，因此还会执行只读取远程 HEAD 的检查，不下载仓库正文。读取成功也不保证有推送权限，写入权限由实际上传检查。网络/代理故障、错误仓库地址和权限不足不会触发反复登录。取消登录会停止本轮操作。
 

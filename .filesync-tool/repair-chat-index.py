@@ -33,6 +33,14 @@ def read_names(root):
     return names
 
 
+def check_sqlite():
+    with contextlib.closing(sqlite3.connect(':memory:')) as db:
+        try:
+            db.execute("SELECT json_valid('{}')").fetchone()
+        except sqlite3.OperationalError as error:
+            raise RuntimeError('当前 Python 的 SQLite 缺少 JSON 函数，请改用 Python 3.11 或更新版本。') from error
+
+
 def connect_readonly(path):
     return sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=10)
 
@@ -56,7 +64,9 @@ def session_hashes(root):
 
 def backup(root, destination):
     destination.mkdir(parents=True)
-    for path in list(root.glob('state_*.sqlite')) + list(root.glob('thread_history_*.sqlite')) + [root / 'sqlite' / 'codex-dev.db']:
+    paths = list(root.glob('state_*.sqlite')) + list(root.glob('thread_history_*.sqlite'))
+    paths += [root / 'sqlite' / name for name in ('codex.db', 'codex-dev.db')]
+    for path in paths:
         if not path.exists():
             continue
         target = destination / path.relative_to(root)
@@ -268,6 +278,10 @@ def raw_paths(root):
                   if p.is_file() and (p.name.endswith('.jsonl') or p.name.endswith('.jsonl.zst')))
 
 
+class RolloutPathError(RuntimeError):
+    pass
+
+
 def relative_rollout(value, root, files):
     path = plain_path(value)
     try:
@@ -279,17 +293,25 @@ def relative_rollout(value, root, files):
     # A copied database can still contain the previous machine's absolute path.
     candidates = [name for name in files if Path(name).name in (path.name, path.name + '.zst')]
     if len(candidates) != 1:
-        raise RuntimeError('无法唯一匹配聊天原始文件；停止恢复，未猜测会话路径。')
+        raise RolloutPathError('无法唯一匹配聊天原始文件。')
     return candidates[0]
 
 
 def bind_rollouts(home, original_root, hashes):
     path = state_database(home)
+    skipped = set()
     with contextlib.closing(sqlite3.connect(str(path))) as db:
-        for tid, rollout in db.execute('SELECT id,rollout_path FROM threads').fetchall():
-            relative = relative_rollout(rollout, original_root, hashes)
-            db.execute('UPDATE threads SET rollout_path=? WHERE id=?', (str(home / relative), tid))
-        db.commit()
+        with db:
+            for tid, rollout in db.execute('SELECT id,rollout_path FROM threads').fetchall():
+                try:
+                    relative = relative_rollout(rollout, original_root, hashes)
+                except RolloutPathError:
+                    # Stale rows must not block replay in disposable databases.
+                    db.execute('DELETE FROM threads WHERE id=?', (tid,))
+                    skipped.add(tid)
+                    continue
+                db.execute('UPDATE threads SET rollout_path=? WHERE id=?', (str(home / relative), tid))
+    return skipped
 
 
 def snapshot(root, home, verify):
@@ -312,9 +334,8 @@ def snapshot(root, home, verify):
             target.write_bytes(data)
     if not hashes:
         raise RuntimeError('没有找到聊天原始文件，请先下载聊天记录。')
-    for destination in (home, verify):
-        bind_rollouts(destination, root, hashes)
-    return hashes
+    stale = bind_rollouts(home, root, hashes) | bind_rollouts(verify, root, hashes)
+    return hashes, stale
 
 
 def native_history(api, tid, message_sink=None):
@@ -360,6 +381,13 @@ def scan_metadata(api):
             seen.add(cursor)
 
 
+def paths_for_head(home, relative):
+    path = Path(relative)
+    if path.parts[0] == 'archived_sessions':
+        return home / 'sessions' / path.name
+    return home / path
+
+
 def prepare(root, executable, home, verify, hashes, raw_history):
     api = AppServer(executable, home)
     try:
@@ -369,11 +397,27 @@ def prepare(root, executable, home, verify, hashes, raw_history):
             row['rollout_path'] = relative_rollout(row['rollout_path'], home, hashes)
     finally:
         api.close()
+    # The filesystem scan can miss a fork whose head has no standalone turns.
+    # Resolve an omitted thread from its unique leaf, using the original rollout.
+    indexed = {row['id'] for row in metadata}
+    unindexed = {}
+    for relative, header in raw_history.headers.items():
+        tid = header['id']
+        if tid not in indexed and header.get('source') in ('vscode', 'cli'):
+            unindexed.setdefault(tid, set()).add(relative)
+    omitted = {}
+    failures = []
+    for tid, paths in unindexed.items():
+        leaves = paths - {raw_history.parent(path) for path in paths}
+        if len(leaves) == 1:
+            omitted[tid] = next(iter(leaves))
+        else:
+            failures.append({'id': tid, 'reason': 'ambiguous_rollout_head'})
     # Every history_base ancestor must be projected explicitly. A normal resume
     # can silently return just the last fragment when ancestor caches are absent.
     remaining = set()
-    for row in metadata:
-        remaining.update(raw_history.chain(row['rollout_path']))
+    for relative in [row['rollout_path'] for row in metadata] + list(omitted.values()):
+        remaining.update(raw_history.chain(relative))
     replayed = set(); total = len(remaining)
     while remaining:
         batch = []; logical_ids = set()
@@ -387,17 +431,18 @@ def prepare(root, executable, home, verify, hashes, raw_history):
         if not batch:
             raise RuntimeError('历史片段依赖无法排序，未修改本机。')
         # Changing the selected head is restricted to this disposable database.
+        paths = {}
         with contextlib.closing(sqlite3.connect(str(state_database(home)))) as db:
             for relative in batch:
-                node = raw_history.headers[relative]; path = home / relative
+                node = raw_history.headers[relative]
+                path = home / relative
                 if 'archived_sessions' in Path(relative).parts:
                     active = home / 'sessions' / path.name
                     active.parent.mkdir(parents=True, exist_ok=True)
                     shutil.move(str(path), str(active)); path = active
-                changed = db.execute('UPDATE threads SET rollout_path=?,archived=0,archived_at=NULL WHERE id=?',
-                                     (str(path), node['id'])).rowcount
-                if changed != 1:
-                    raise RuntimeError('历史片段缺少本机元数据，停止恢复。')
+                paths[relative] = path
+                db.execute('UPDATE threads SET rollout_path=?,archived=0,archived_at=NULL WHERE id=?',
+                           (str(path), node['id']))
             db.commit()
         api = AppServer(executable, home)
         try:
@@ -406,7 +451,8 @@ def prepare(root, executable, home, verify, hashes, raw_history):
                 logical = raw_history.headers[relative]['id']
                 try:
                     result = api.call('thread/resume', {'threadId': logical, 'excludeTurns': True,
-                                      'cwd': str(home), 'approvalPolicy': 'never', 'sandbox': 'read-only'})
+                                      'path': str(paths[relative]), 'cwd': str(home),
+                                      'approvalPolicy': 'never', 'sandbox': 'read-only'})
                 except Exception as error:
                     raise RuntimeError('片段 ' + relative + '（会话 ' + logical + '）：' + str(error)) from error
                 if result.get('thread', {}).get('id') != logical:
@@ -415,6 +461,15 @@ def prepare(root, executable, home, verify, hashes, raw_history):
         finally:
             api.close()
         print('已按依赖顺序读取 %d/%d 个历史片段。' % (len(replayed), total), flush=True)
+    recovered_metadata = {row['id']: row for row in db_rows(state_database(home), 'threads')}
+    for tid, relative in omitted.items():
+        row = recovered_metadata.get(tid)
+        if row is None or plain_path(row['rollout_path']) != paths_for_head(home, relative):
+            failures.append({'id': tid, 'reason': 'native_index_missing'})
+            continue
+        row['rollout_path'] = relative
+        row['archived'] = int(Path(relative).parts[0] == 'archived_sessions')
+        metadata.append(row)
     history = database(home, 'thread_history_*.sqlite')
     target_history = database(verify, 'thread_history_*.sqlite')
     if history is None:
@@ -425,26 +480,60 @@ def prepare(root, executable, home, verify, hashes, raw_history):
     all_ids = sorted({raw_history.file_id(name) for name in replayed})
     add_missing_metadata(state_database(verify), metadata, verify)
     replace_history(target_history, history, all_ids)
-    expected = {}; checked_messages = 0
+    expected, problems, checked_messages = verify_histories(executable, verify, metadata, raw_history)
+    return metadata, expected, failures + problems, history, checked_messages
+
+
+def verify_histories(executable, verify, metadata, raw_history):
+    expected = {}
+    failures = []
+    attached = []
+    checked_messages = 0
+    metadata_by_id = {row['id']: row for row in metadata}
     api = AppServer(executable, verify)
     try:
         api.initialize()
         for row in metadata:
+            tid = row['id']
+            relative = row['rollout_path']
             actual = {}
-            result = native_history(api, row['id'], actual)
-            wanted = raw_history.messages(row['rollout_path'])
-            missing = set(wanted) - set(actual)
-            extra = set(actual) - set(wanted)
-            changed = sum(actual[key] != wanted[key] for key in set(actual) & set(wanted))
-            if missing or extra or changed:
-                raise RuntimeError('正文与原始历史不一致（缺少 %d 条、多出 %d 条、正文不同 %d 条），未修改本机。'
-                                   % (len(missing), len(extra), changed))
-            expected[row['id']] = result
-            checked_messages += len(wanted)
+            try:
+                result = native_history(api, tid, actual)
+                wanted = raw_history.messages(relative)
+                if actual == wanted:
+                    expected[tid] = result
+                    checked_messages += len(wanted)
+                    continue
+                parent = row.get('attached_thread_parent_id')
+                header = raw_history.headers[relative]
+                ancestor = raw_history.parent(relative)
+                if (parent and parent in metadata_by_id and ancestor
+                        and parent == header.get('forked_from_id') == raw_history.headers[ancestor]['id']
+                        and actual == raw_history.messages(relative, include_ancestors=False)):
+                    base = header['history_base']
+                    prefix = raw_history.messages(ancestor, base['end_byte_offset'])
+                    attached.append((tid, parent, result, len(actual), prefix))
+                    continue
+                failures.append({'id': tid, 'reason': 'raw_message_mismatch',
+                                 'missing': len(wanted.keys() - actual.keys()),
+                                 'extra': len(actual.keys() - wanted.keys()),
+                                 'changed': sum(actual[key] != wanted[key] for key in actual.keys() & wanted.keys())})
+            except (RuntimeError, TimeoutError, ValueError) as error:
+                failures.append({'id': tid, 'reason': 'history_verification_failed', 'detail': str(error)})
     finally:
         api.close()
-    return metadata, expected, [], history, checked_messages
-
+    for tid, parent, result, message_count, prefix in attached:
+        # Current Codex displays an attached chat's own turns. Its verified
+        # ancestor transcript must still be available through its parent.
+        parent_path = metadata_by_id[parent]['rollout_path']
+        parent_messages = raw_history.messages(parent_path) if parent in expected else {}
+        if parent not in expected or any(parent_messages.get(key) != value for key, value in prefix.items()):
+            failures.append({'id': tid, 'reason': 'attached_parent_not_verified'})
+            continue
+        result['attached_chat'] = True
+        expected[tid] = result
+        checked_messages += message_count
+    return expected, failures, checked_messages
 
 def table_columns(db, table):
     names = [r[1] for r in db.execute('PRAGMA table_info(' + table + ')')]
@@ -507,7 +596,10 @@ def empty_history(source, target):
     copy_database(source, target)
     with contextlib.closing(sqlite3.connect(str(target), timeout=10)) as db:
         with db:
-            for table in ('thread_items', 'thread_turns', 'thread_history_projection_state'):
+            existing_tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            for table in ('thread_items', 'thread_turns', 'thread_history_projection_state', 'thread_realtime_items'):
+                if table not in existing_tables:
+                    continue
                 db.execute('DELETE FROM ' + table)
             if db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
                 raise RuntimeError('首次正文数据库结构校验失败。')
@@ -648,8 +740,8 @@ class RawHistory:
             result.add(relative); relative = self.parent(relative)
         return result
 
-    def messages(self, relative, limit=None):
-        key = (relative, limit)
+    def messages(self, relative, limit=None, include_ancestors=True):
+        key = (relative, limit, include_ancestors)
         if key in self.memo:
             return self.memo[key]
         if relative not in self.data:
@@ -662,7 +754,7 @@ class RawHistory:
             return {}
         base = self.headers[relative].get('history_base') or {}
         parent = self.parent(relative)
-        items = dict(self.messages(parent, base['end_byte_offset'])) if parent else {}
+        items = dict(self.messages(parent, base['end_byte_offset'])) if parent and include_ancestors else {}
         content = data if limit is None else data[:limit]
         for line in content.splitlines():
             if not line.strip():
@@ -674,37 +766,6 @@ class RawHistory:
                     items[(payload['turn_id'], item['id'])] = normalized_message(item)
         self.memo[key] = items
         return items
-
-
-def dependencies(home, hashes):
-    by_file_id = {}; bases = {}
-    for relative in hashes:
-        path = home / relative
-        ids = re.findall(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', path.name)
-        if not ids or ids[-1] in by_file_id:
-            raise RuntimeError('聊天片段标识重复或缺失，未猜测历史引用。')
-        by_file_id[ids[-1]] = relative
-        if path.name.endswith('.zst'):
-            first = zstd_header(path)
-        else:
-            with path.open('rb') as handle:
-                first = handle.readline(1024 * 1024)
-        obj = json.loads(first)
-        if obj.get('type') != 'session_meta':
-            raise RuntimeError('聊天片段缺少 session_meta。')
-        bases[relative] = (obj.get('payload', {}).get('history_base') or {}).get('thread_id')
-    def chain(relative):
-        result = set()
-        while relative:
-            if relative in result:
-                raise RuntimeError('聊天历史引用存在循环。')
-            result.add(relative)
-            parent = bases.get(relative)
-            if parent and parent not in by_file_id:
-                raise RuntimeError('聊天历史引用缺少原始片段。')
-            relative = by_file_id.get(parent)
-        return result
-    return chain
 
 
 def messages(path, tid):
@@ -721,7 +782,7 @@ def item_contents(path, tid):
 def require_offline(root):
     if os.name == 'nt':
         live_root = Path(os.environ.get('CODEX_HOME') or str(Path.home() / '.codex')).resolve()
-        if root == live_root:
+        if root in {live_root, (Path.home() / '.codex').resolve()}:
             result = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                                      '[bool](Get-Process -Name codex -ErrorAction SilentlyContinue)'],
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
@@ -733,15 +794,15 @@ def recover(root, executable, check_only=False):
     root = Path(root).resolve()
     if not check_only:
         require_offline(root)
+    check_sqlite()
     live_history = database(root, 'thread_history_*.sqlite')
     history_was_missing = live_history is None
     temp = Path(tempfile.mkdtemp(prefix='filesync-chat-rebuild-'))
     report = {'format': 6, 'check_only': check_only, 'history_database_missing': history_was_missing}
     try:
         home = temp / 'native'; verify = temp / 'verify'
-        hashes = snapshot(root, home, verify)
-        # Read dependencies from immutable copies BEFORE native resume appends settings.
-        chain = dependencies(verify, hashes)
+        hashes, stale = snapshot(root, home, verify)
+        # Read dependencies from immutable copies before native replay.
         raw_history = RawHistory(verify, hashes)
         metadata, expected, failures, recovered, checked_messages = prepare(root, executable, home, verify, hashes, raw_history)
         report.update(session_files=len(hashes), native_threads=len(expected),
@@ -749,18 +810,21 @@ def recover(root, executable, check_only=False):
                       native_users=sum(v['users'] for v in expected.values()),
                       native_agents=sum(v['agents'] for v in expected.values()),
                       native_errors=len(failures), native_empty=sum(v['turns'] == 0 for v in expected.values()),
+                      attached_chats_verified=sum(bool(v.get('attached_chat')) for v in expected.values()),
                       raw_messages_verified=checked_messages)
-        candidates = []; skipped = []; all_dependencies = set(); repair_ids = set()
+        candidates = []; all_dependencies = set(); repair_ids = set()
+        skipped = [{'id': tid, 'reason': 'missing_or_ambiguous_local_rollout'} for tid in sorted(stale)]
         current = {r['id']: r for r in db_rows(state_database(root), 'threads')}
         def unchanged(names):
             return all((root / name).is_file() and file_hash(root / name) == hashes[name] for name in names)
         for row in metadata:
             tid = row['id']
-            if tid not in expected or not expected[tid]['turns']:
+            if tid not in expected or not (expected[tid]['turns'] or expected[tid].get('attached_chat')):
                 continue
-            deps = chain(row['rollout_path'])
-            cache_ids = {re.findall(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}', Path(name).name)[-1]
-                         for name in deps}
+            if tid in stale:
+                continue
+            deps = raw_history.chain(row['rollout_path'])
+            cache_ids = {raw_history.file_id(name) for name in deps}
             if not unchanged(deps):
                 skipped.append({'id': tid, 'reason': 'raw_files_changed'}); continue
             if tid in current and relative_rollout(current[tid]['rollout_path'], root, hashes) != row['rollout_path']:
@@ -779,8 +843,11 @@ def recover(root, executable, check_only=False):
                 continue
             candidates.append(tid); all_dependencies.update(deps); repair_ids.update(cache_ids)
         report.update(repairable_threads=len(candidates), repairable_segments=len(repair_ids), skipped_threads=len(skipped))
+        if not expected:
+            raise RuntimeError('没有会话通过正文校验，未写入索引。')
         if check_only:
             return report
+        names = read_names(root)
         destination = root / '.filesync-chat-backups' / datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
         backup(root, destination)
         (destination / 'session-file-hashes.json').write_text(json.dumps(hashes, indent=2), encoding='utf-8')
@@ -810,7 +877,8 @@ def recover(root, executable, check_only=False):
         guard()
         add_missing_metadata(state_database(root), [r for r in metadata if r['id'] in candidates], root)
         # Original titles are restored separately; the live raw logs are never written.
-        cache_count = apply_names(root, read_names(root))
+        # Existing rows can carry a more recent locally edited title.
+        cache_count = apply_names(root, {tid: names[tid] for tid in candidates if tid not in current and tid in names})
         report.update(repaired_threads=len(candidates), cache_titles_updated=cache_count, backup=str(destination),
                       raw_files_written=0, failures=failures, skipped=skipped)
         (destination / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

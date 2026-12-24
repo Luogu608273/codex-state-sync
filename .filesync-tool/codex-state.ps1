@@ -273,8 +273,29 @@ function Invoke-CodexPreferences {
 
 function Restore-ChatIndex {
     if ($NonInteractive) { throw '聊天索引恢复请手动运行。' }
-    $pythonPath = Get-FileSyncPython
-    & $pythonPath (Join-Path $PSScriptRoot 'repair-chat-index.py') --root $script:Root
+    $candidates = @()
+    $launcher = Get-Command py.exe -ErrorAction SilentlyContinue
+    if ($launcher) {
+        $candidates += @(& $launcher.Source -0p | ForEach-Object {
+            if ($_ -match '^\s*-\S+\s+(?:\*\s+)?(.+?python\.exe)\s*$') { $Matches[1] }
+        })
+    }
+    $candidates += @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Programs\Python\Python*\python.exe') -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty FullName)
+    $candidates += (Get-FileSyncPython)
+    $pythonPath = $null
+    $sqliteProbe = 'import sqlite3, sys; sys.exit(0 if sqlite3.connect('':memory:'').execute(''SELECT json_valid(?)'', (''{}'',)).fetchone() == (1,) else 1)'
+    foreach ($candidate in ($candidates | Select-Object -Unique)) {
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        $null = & $candidate -c $sqliteProbe 2>$null
+        if ($LASTEXITCODE -eq 0) { $pythonPath = $candidate; break }
+    }
+    if (-not $pythonPath) { throw '聊天恢复需要带 SQLite JSON 函数的 Python，请安装 Python 3.11 或更新版本后重试。' }
+    $oldEncoding = $env:PYTHONIOENCODING
+    try {
+        $env:PYTHONIOENCODING = 'utf-8'
+        & $pythonPath (Join-Path $PSScriptRoot 'repair-chat-index.py') --root $script:Root
+    } finally { $env:PYTHONIOENCODING = $oldEncoding }
     if ($LASTEXITCODE -ne 0) { throw '聊天索引恢复未完成，请查看上方提示和备份。' }
     Write-Host '如已下载偏好快照，请继续选主菜单 11 恢复设置、项目和置顶。' -ForegroundColor Yellow
 }

@@ -154,9 +154,20 @@ def capture(root, home=None):
         if len(legacy) > 1:
             raise RuntimeError('项目路径对应多个旧项目，未导出歧义映射。')
         legacy_id = legacy[0] if legacy else pid
-        mapping[legacy_id] = pid
         result['projects'].append({'id': pid, 'legacy_id': legacy_id, 'name': project['name'],
                                    'roots': paths, 'position': project['position']})
+    # Codex can recreate an app-server project for a root already mapped to a
+    # legacy project. Only collapse duplicates confirmed by that existing map.
+    by_id = {p['id']: p for p in result['projects']}
+    aliases = {}
+    for project in result['projects']:
+        target = by_id.get(mapping.get(project['legacy_id']))
+        if (target and target['id'] != project['id'] and target['legacy_id'] == project['legacy_id']
+                and target['name'] == project['name'] and project['roots']
+                and sorted(map(norm, target['roots'])) == sorted(map(norm, project['roots']))):
+            aliases[project['id']] = target['id']
+    result['projects'] = [p for p in result['projects'] if p['id'] not in aliases]
+    mapping.update((p['legacy_id'], p['id']) for p in result['projects'])
     known_projects = {p['id'] for p in result['projects']}
     pinned = set(state.get('pinned-thread-ids', []))
     assignments = state.get('thread-project-assignments', {})
@@ -168,6 +179,7 @@ def capture(root, home=None):
         assignment = assignments.get(tid, {})
         if not item['project_id'] and assignment.get('projectKind') == 'local':
             item['project_id'] = mapping.get(assignment.get('projectId'))
+        item['project_id'] = aliases.get(item['project_id'], item['project_id'])
         if item['project_id'] and item['project_id'] not in known_projects:
             raise RuntimeError('聊天引用了缺失的本机项目，未导出不完整快照。')
         item['is_pinned'] = bool(item['is_pinned'] or tid in pinned)
@@ -189,8 +201,9 @@ def capture(root, home=None):
     selection = atoms.get('permission-selection-by-host-id:local')
     if selection and selection.get('kind') == 'agent-mode':
         result['local_permission_selection'] = {k: selection[k] for k in ('kind', 'agentMode')}
-    result['project_order'] = [mapping.get(pid, pid) for pid in state.get('project-order', [])
-                               if mapping.get(pid, pid) in known_projects]
+    order = (mapping.get(pid, pid) for pid in state.get('project-order', []))
+    order = (aliases.get(pid, pid) for pid in order)
+    result['project_order'] = list(dict.fromkeys(pid for pid in order if pid in known_projects))
     result['projects'].sort(key=lambda x: x['id'])
     result['sections'].sort(key=lambda x: x['id'])
     return result

@@ -34,10 +34,10 @@
   },
   "config": {
     "approval_policy": "never",
-    "model": "gpt-6.3-astra",
+    "model": "gpt-6.2-sol",
     "model_reasoning_effort": "high",
     "sandbox_mode": "danger-full-access",
-    "service_tier": "priority"
+    "service_tier": "default"
   },
   "format": 1,
   "local_permission_selection": {
@@ -1994,6 +1994,34 @@
       "thread_section_id": null
     },
     "01a28911-dd45-78d1-8497-d9e5ee780228": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a2a1df-99b3-7d40-85ac-1ec74fe9bf7f": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a2a1e1-cf6f-7e10-805c-e1884dd1ff8d": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a2a1f3-6d15-7462-8946-7f08861c783d": {
+      "is_pinned": false,
+      "project_id": null,
+      "section_entered_at_ms": null,
+      "section_position": null,
+      "thread_section_id": null
+    },
+    "01a2a1f4-03e1-72d0-9fa3-d186b61f53ca": {
       "is_pinned": false,
       "project_id": null,
       "section_entered_at_ms": null,
