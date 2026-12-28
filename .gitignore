@@ -5,6 +5,7 @@
 !/AGENTS.md
 !/config.toml
 !/.filesync-preferences.json
+!/.filesync-chat-list.json
 !/hooks.json
 !/history.jsonl
 !/session_index.jsonl

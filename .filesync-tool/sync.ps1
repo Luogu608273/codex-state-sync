@@ -1,6 +1,6 @@
 ﻿param(
     [ValidateSet('Documents', 'Codex', 'All')][string]$Target = 'Documents',
-    [ValidateSet('Menu', 'Init', 'Status', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')][string]$Action = 'Menu',
+    [ValidateSet('Menu', 'Init', 'Status', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RepairChatList', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')][string]$Action = 'Menu',
     [string]$Root,
     [string]$RemoteUrl,
     [string]$Message,
@@ -305,6 +305,7 @@ function Save-Changes {
         Check-CodexConfig
         Export-MemorySnapshot
         Invoke-CodexPreferences export
+        Export-FileSyncChatList
         Export-FileSyncTool
     } else {
         $installers = @(Get-DocumentsExclusions)
@@ -386,7 +387,8 @@ try {
         Write-Host '12 = 旧备份按工作目录重建项目归属（推断，不恢复置顶）'
         Write-Host '13 = 设置 Git 姓名/邮箱并登录 GitHub（浏览器）'
         Write-Host '14 = 使用 GitHub Token 登录'
-        Write-Host '15 = 文档首次接入（自动克隆，保留本机文件），0 = 退出'
+        Write-Host '15 = 文档首次接入（自动克隆，保留本机文件）'
+        Write-Host '16 = 修复聊天列表预览，0 = 退出'
         $choice = Read-Host '选择（默认 1）'
         if ($choice -eq '0') { exit 2 }
         if ($choice -in @('5', '6')) {
@@ -395,7 +397,7 @@ try {
             & (Join-Path $PSHOME 'powershell.exe') -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'schedule.ps1') -Mode $mode
             exit $LASTEXITCODE
         }
-        if ($choice -in @('7', '8', '9', '10', '11', '12')) {
+        if ($choice -in @('7', '8', '9', '10', '11', '12', '16')) {
             $Target = 'Codex'
             $Action = 'Prepare'
             if ($choice -eq '8') { $Action = 'RestoreMemory' }
@@ -403,6 +405,7 @@ try {
             if ($choice -eq '10') { $Action = 'RestoreChats' }
             if ($choice -eq '11') { $Action = 'RestorePreferences' }
             if ($choice -eq '12') { $Action = 'InferProjects' }
+            if ($choice -eq '16') { $Action = 'RepairChatList' }
         } elseif ($choice -eq '15') {
             $Target = 'Documents'
             $Action = 'FirstConnect'
@@ -437,7 +440,7 @@ try {
         }
     }
     if ($Target -eq 'All') {
-        if ($Root -or $Action -in @('Init', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) { throw '此操作请选择单个目录；自定义路径用 -DocumentsRoot 和 -CodexRoot。' }
+        if ($Root -or $Action -in @('Init', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RepairChatList', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) { throw '此操作请选择单个目录；自定义路径用 -DocumentsRoot 和 -CodexRoot。' }
         $failed = $false
         $summary = New-Object 'System.Collections.Generic.List[string]'
         foreach ($item in @('Documents', 'Codex')) {
@@ -475,7 +478,7 @@ try {
         ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
     }
     if (-not $script:Git) { throw '没有找到 Git，请安装 Git 或把 git.exe 加入 PATH。' }
-    if ($Action -in @('Prepare', 'RestoreMemory', 'RestoreChats', 'RestorePreferences', 'InferProjects') -and $Target -ne 'Codex') { throw '此操作只用于 .codex。' }
+    if ($Action -in @('Prepare', 'RestoreMemory', 'RestoreChats', 'RepairChatList', 'RestorePreferences', 'InferProjects') -and $Target -ne 'Codex') { throw '此操作只用于 .codex。' }
     $liveCodex = Join-Path $env:USERPROFILE '.codex'
     if ($env:CODEX_HOME) { $liveCodex = $env:CODEX_HOME }
     $codexRunning = $false
@@ -489,7 +492,7 @@ try {
         $Action = 'Push'
         Write-Host '在线备份模式：导出记忆并上传本机文件；本轮不下载或覆盖正在使用的文件。' -ForegroundColor Yellow
     }
-    if ($Action -in @('Init', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) {
+    if ($Action -in @('Init', 'Pull', 'Push', 'Sync', 'Prepare', 'RestoreMemory', 'FirstConnect', 'RestoreChats', 'RepairChatList', 'RestorePreferences', 'InferProjects', 'Login', 'TokenLogin')) {
         $sha = [Security.Cryptography.SHA256]::Create()
         $lockId = ([BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($script:Root.ToLowerInvariant())))).Replace('-', '')
         $sha.Dispose()
@@ -506,7 +509,7 @@ try {
             Invoke-Git @('config', 'core.autocrlf', 'false')
             Invoke-Git @('config', 'pull.ff', 'only')
             $ignore = Join-Path $script:Root '.gitignore'
-            if ($Target -eq 'Codex') { Update-CodexRules; Export-MemorySnapshot; Invoke-CodexPreferences export; Export-FileSyncTool }
+            if ($Target -eq 'Codex') { Update-CodexRules; Export-MemorySnapshot; Invoke-CodexPreferences export; Export-FileSyncChatList; Export-FileSyncTool }
             $attrs = Join-Path $script:Root '.gitattributes'
             if (-not (Test-Path -LiteralPath $attrs)) { [IO.File]::WriteAllText($attrs, "* -text`n", $utf8) }
             $remotes = @(Invoke-Git @('remote') -Capture)
@@ -555,11 +558,13 @@ try {
             Check-CodexConfig
             Export-MemorySnapshot
             Invoke-CodexPreferences export
+            Export-FileSyncChatList
             Export-FileSyncTool
             Write-Host '规则、记忆、偏好和工具快照已准备；尚未提交或上传。' -ForegroundColor Green
         }
         'RestoreMemory' { Require-Repo; Restore-MemorySnapshot }
         'RestoreChats' { Require-Repo; Restore-ChatIndex }
+        'RepairChatList' { Require-Repo; Restore-ChatIndex -ListOnly }
         'RestorePreferences' { Require-Repo; Invoke-CodexPreferences restore }
         'InferProjects' {
             Require-Repo

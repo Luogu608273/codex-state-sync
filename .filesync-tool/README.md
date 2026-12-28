@@ -159,6 +159,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$HOME\\Documents\\FileS
 
 ### 换电脑后恢复聊天正文、列表和标题
 
+同步 `.codex` 时会生成 `.filesync-chat-list.json`，记录会话 ID、标题、归档状态和父会话。菜单 10 会按此清单核对原文和索引，把缺原文、缺索引和正文未核验的条目按标题及 ID 列在终端和备份目录的 `report.json`。旧备份缺少清单时使用 `session_index.jsonl` 核对。新导出会保留已在清单上但本机暂时没有的记录，避免一次恢复不完整就丢掉检查依据。
+
+聊天能打开、但没有出现在普通列表时，可以先用主菜单 **16 = 修复聊天列表预览**。它从原文中取第一条有文本的用户消息，与本机已重建的正文索引核对，再备份和更新空白预览。此操作可在 Codex 运行时执行。菜单 10 完成正文恢复后也会尝试补空白预览。归档聊天到归档列表查看，附属会话从父会话打开。
+
 完成下载或首次接入后，在主菜单选择 **10 = 恢复聊天正文、索引和原始标题**。这个操作需要支持 SQLite JSON 函数的 Python（推荐 Python 3.11 或更新版本）、新版 Git 和可运行的 Codex 引擎；应用应已安装并创建 state 数据库；正文数据库尚不存在、聊天索引为空时，工具会在隔离副本中首次建库并验证，再备份和回填本机索引，不需要先新建或发送对话。修复本机正文索引前请退出 Codex；`--check-only` 隔离检查允许在线进行。新版 .codex 偏好快照也需要 Python 3.8 或以上；文档目录同步只需要 Git 和 PowerShell。
 
 恢复时会显示所用引擎路径，优先使用新版桌面安装位置 `%LOCALAPPDATA%/Programs/Codex/app/resources/codex.exe`，再兼容旧安装位置与 PATH；也可用 `--codex-exe` 显式指定。旧引擎可能无法解析新版记录（例如 `unknown variant modelNotFound`）；工具现在保留 RPC 的具体错误，并显示失败的历史片段和会话 ID，便于定位。

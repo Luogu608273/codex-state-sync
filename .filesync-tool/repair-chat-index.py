@@ -18,6 +18,9 @@ import threading
 import time
 import tempfile
 
+CHAT_LIST = '.filesync-chat-list.json'
+SESSION_ID = re.compile(r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}')
+
 
 def read_names(root):
     path = root / 'session_index.jsonl'
@@ -779,6 +782,131 @@ def item_contents(path, tid):
             for r in db_rows(path, 'thread_items', tid)}
 
 
+def read_chat_list(root):
+    path = root / CHAT_LIST
+    if not path.exists():
+        return {tid: {'id': tid, 'title': name} for tid, name in read_names(root).items()}, 'session_index.jsonl'
+    data = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(data, dict) or data.get('format') != 1 or not isinstance(data.get('chats'), list):
+        raise RuntimeError('聊天清单格式无效：' + str(path))
+    entries = {}
+    for entry in data['chats']:
+        if (not isinstance(entry, dict) or not SESSION_ID.fullmatch(str(entry.get('id', '')))
+                or not isinstance(entry.get('title'), str) or type(entry.get('archived')) is not bool
+                or entry.get('parent_id') is not None and not SESSION_ID.fullmatch(str(entry['parent_id']))
+                or entry['id'] in entries):
+            raise RuntimeError('聊天清单中有无效或重复的会话：' + str(path))
+        entries[entry['id']] = entry
+    return entries, CHAT_LIST
+
+
+def export_chat_list(root):
+    path = root / CHAT_LIST
+    expected = read_chat_list(root)[0] if path.exists() else {}
+    db = state_database(root)
+    if db is None:
+        raise RuntimeError('找不到 Codex 聊天数据库，未导出聊天清单。')
+    names = read_names(root)
+    for row in db_rows(db, 'threads'):
+        tid = row['id']
+        if not SESSION_ID.fullmatch(tid) or row.get('source') not in ('vscode', 'cli'):
+            continue
+        expected[tid] = {'id': tid, 'title': row.get('name') or row.get('title') or names.get(tid, ''),
+                         'archived': bool(row['archived']), 'parent_id': row.get('attached_thread_parent_id')}
+    content = (json.dumps({'format': 1, 'chats': [expected[tid] for tid in sorted(expected)]},
+                          ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    if not path.exists() or path.read_bytes() != content:
+        fd, temporary = tempfile.mkstemp(prefix=CHAT_LIST + '-', suffix='.tmp', dir=str(root))
+        try:
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(content)
+            os.replace(temporary, path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+    return len(expected)
+
+
+def audit_chat_list(inventory, rows, raw, verified=None):
+    entries, source = inventory
+    raw_ids = {header['id'] for header in raw.headers.values()}
+    missing, unverified = [], []
+    for tid, entry in sorted(entries.items()):
+        detail = {'id': tid, 'title': entry['title']}
+        if tid not in raw_ids:
+            missing.append(dict(detail, reason='missing_raw_log'))
+        elif tid not in rows:
+            missing.append(dict(detail, reason='missing_index'))
+        elif verified is not None and tid not in verified:
+            unverified.append(dict(detail, reason='not_verified'))
+    return {'chat_list_source': source, 'expected_chats': len(entries), 'missing_chats': missing,
+            'unverified_chats': unverified}
+
+
+def missing_preview_rows(rows):
+    return [row for row in rows.values() if row.get('source') in ('vscode', 'cli')
+            and not row.get('archived') and not row.get('attached_thread_parent_id')
+            and 'preview' in row and not (row['preview'] or '').strip()]
+
+
+def plan_previews(root, rows, raw, history):
+    patches = {}
+    if history is None:
+        return patches
+    for row in missing_preview_rows(rows):
+        try:
+            relative = relative_rollout(row['rollout_path'], root, raw.headers)
+            text = next(((key, msg, part['text']) for key, msg in raw.messages(relative).items() if msg['kind'] == 'user'
+                         for part in msg['content'] if isinstance(part, dict) and part.get('type') == 'text'
+                         and isinstance(part.get('text'), str) and part['text'].strip()), None)
+            if text is None:
+                continue
+            key, message, content = text
+            for fragment in raw.chain(relative):
+                cached = messages(history, raw.file_id(fragment)).get(key)
+                if cached and normalized_message(cached, native=True) == message:
+                    patches[row['id']] = (row['rollout_path'], row['preview'], ' '.join(content.split())[:240])
+                    break
+        except (RuntimeError, OSError, ValueError, KeyError):
+            continue
+    return patches
+
+
+def apply_previews(db_path, patches):
+    if not patches:
+        return 0
+    # An isolated SQLite transaction updates only preview cells whose source
+    # still matches the plan. The full history restore keeps its offline guard.
+    with contextlib.closing(sqlite3.connect(str(db_path), timeout=10)) as db, db:
+        db.execute('BEGIN IMMEDIATE')
+        for tid, (rollout, old, preview) in patches.items():
+            result = db.execute('UPDATE threads SET preview=? WHERE id=? AND rollout_path=? AND preview IS ? '
+                                'AND archived=0', (preview, tid, rollout, old))
+            if result.rowcount != 1:
+                raise RuntimeError('修复期间聊天列表已变化，预览更新已回滚。')
+    return len(patches)
+
+
+def repair_list(root, check_only):
+    db = state_database(root)
+    if db is None:
+        raise RuntimeError('找不到 Codex 聊天数据库。')
+    raw = RawHistory(root, {str(p.relative_to(root)): None for p in raw_paths(root)})
+    rows = {row['id']: row for row in db_rows(db, 'threads')}
+    patches = plan_previews(root, rows, raw, database(root, 'thread_history_*.sqlite'))
+    report = audit_chat_list(read_chat_list(root), rows, raw)
+    report.update(check_only=check_only, repairable_previews=len(patches), preview_repairs=0,
+                  previews_unresolved=[{'id': row['id'], 'title': row['title']} for row in missing_preview_rows(rows)
+                                       if row['id'] not in patches])
+    if not check_only and patches:
+        dest = root / '.filesync-chat-backups' / datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+        dest.mkdir(parents=True)
+        copy_database(db, dest / db.name)
+        report.update(preview_repairs=apply_previews(db, patches), backup=str(dest))
+        (dest / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    return report
+
+
 def require_offline(root):
     if os.name == 'nt':
         live_root = Path(os.environ.get('CODEX_HOME') or str(Path.home() / '.codex')).resolve()
@@ -795,6 +923,7 @@ def recover(root, executable, check_only=False):
     if not check_only:
         require_offline(root)
     check_sqlite()
+    inventory = read_chat_list(root)
     live_history = database(root, 'thread_history_*.sqlite')
     history_was_missing = live_history is None
     temp = Path(tempfile.mkdtemp(prefix='filesync-chat-rebuild-'))
@@ -843,11 +972,15 @@ def recover(root, executable, check_only=False):
                 continue
             candidates.append(tid); all_dependencies.update(deps); repair_ids.update(cache_ids)
         report.update(repairable_threads=len(candidates), repairable_segments=len(repair_ids), skipped_threads=len(skipped))
+        verified = set(expected) - {row['id'] for row in skipped}
+        report.update(audit_chat_list(inventory, current, raw_history, verified))
         if not expected:
+            print_chat_audit(report)
             raise RuntimeError('没有会话通过正文校验，未写入索引。')
         if check_only:
             return report
-        names = read_names(root)
+        names = {tid: entry['title'] for tid, entry in inventory[0].items() if entry['title']}
+        names.update(read_names(root))
         destination = root / '.filesync-chat-backups' / datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
         backup(root, destination)
         (destination / 'session-file-hashes.json').write_text(json.dumps(hashes, indent=2), encoding='utf-8')
@@ -879,6 +1012,15 @@ def recover(root, executable, check_only=False):
         # Original titles are restored separately; the live raw logs are never written.
         # Existing rows can carry a more recent locally edited title.
         cache_count = apply_names(root, {tid: names[tid] for tid in candidates if tid not in current and tid in names})
+        db_path = state_database(root)
+        current_rows = {r['id']: r for r in db_rows(db_path, 'threads')}
+        patches = plan_previews(root, current_rows, raw_history, live_history)
+        guard()
+        preview_count = apply_previews(db_path, patches)
+        report.update(audit_chat_list(inventory, current_rows, raw_history, verified))
+        report.update(preview_repairs=preview_count,
+                      previews_unresolved=[{'id': row['id'], 'title': row['title']}
+                                           for row in missing_preview_rows(current_rows) if row['id'] not in patches])
         report.update(repaired_threads=len(candidates), cache_titles_updated=cache_count, backup=str(destination),
                       raw_files_written=0, failures=failures, skipped=skipped)
         (destination / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -894,14 +1036,24 @@ def recover(root, executable, check_only=False):
             print('临时副本稍后可删除：' + str(temp), flush=True)
 
 
+def print_chat_audit(report):
+    missing = report['missing_chats']
+    unverified = report['unverified_chats']
+    print('聊天清单 %d 条，未找到 %d 条，正文未核验 %d 条。' % (report['expected_chats'], len(missing), len(unverified)))
+    labels = {'missing_raw_log': '缺原文', 'missing_index': '缺索引', 'not_verified': '正文未核验'}
+    for row in missing + unverified:
+        print('  %s  %s  %s' % (labels[row['reason']], row['id'], json.dumps(row['title'] or '无标题', ensure_ascii=False)))
+
+
 def restore(root, executable, check_only=False):
     print('恢复引擎：' + str(executable), flush=True)
     report = recover(root, executable, check_only)
-    safe = {k: v for k, v in report.items() if k not in ('failures', 'skipped')}
+    safe = {k: v for k, v in report.items() if k not in ('failures', 'skipped', 'missing_chats', 'unverified_chats')}
     print(json.dumps(safe, ensure_ascii=False), flush=True)
+    print_chat_audit(report)
     if check_only:
         print('隔离验证完成，未修改本机索引。')
-    elif report['native_errors'] or report['skipped_threads']:
+    elif report['native_errors'] or report['skipped_threads'] or report['missing_chats'] or report['unverified_chats']:
         print('已恢复通过验证的正文；部分会话暂未处理，请查看 report.json。原文未覆盖。')
     else:
         print('正文索引和原始标题已恢复。请重新打开会话刷新显示；原文和归档状态保持不变。')
@@ -915,13 +1067,26 @@ def main():
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--check-engine', action='store_true',
                         help='只检测 Codex CLI 引擎路径，不读取或恢复聊天')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--export-chat-list', action='store_true', help='导出可同步的聊天清单')
+    modes.add_argument('--repair-list', action='store_true', help='只修复缺失的聊天列表预览')
     args = parser.parse_args()
     if args.check_engine:
         print('Codex 引擎：' + str(find_codex(args.codex_exe)))
         return
     if not args.root:
         parser.error('恢复或检查聊天时必须指定 --root')
-    restore(args.root, find_codex(args.codex_exe), args.check_only)
+    root = Path(args.root).resolve()
+    if args.export_chat_list:
+        if args.check_only:
+            parser.error('--export-chat-list 会写入清单，请去掉 --check-only')
+        print('已导出聊天清单，共 %d 条。' % export_chat_list(root))
+    elif args.repair_list:
+        report = repair_list(root, args.check_only)
+        print(json.dumps({k: v for k, v in report.items() if k not in ('missing_chats', 'unverified_chats')}, ensure_ascii=False))
+        print_chat_audit(report)
+    else:
+        restore(root, find_codex(args.codex_exe), args.check_only)
 
 
 if __name__ == '__main__':

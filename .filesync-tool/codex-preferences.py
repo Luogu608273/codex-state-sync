@@ -121,7 +121,7 @@ def patch_config(raw, settings):
     return (''.join(prefix + lines[first_section:])).encode('utf-8')
 
 
-def capture(root, home=None):
+def capture(root, home=None, *, include_project_aliases=False):
     home = Path(home or Path.home())
     state_path = repair.state_database(root)
     if not state_path:
@@ -206,7 +206,7 @@ def capture(root, home=None):
     result['project_order'] = list(dict.fromkeys(pid for pid in order if pid in known_projects))
     result['projects'].sort(key=lambda x: x['id'])
     result['sections'].sort(key=lambda x: x['id'])
-    return result
+    return (result, aliases) if include_project_aliases else result
 
 
 def validate(data):
@@ -340,15 +340,21 @@ def export(root, home=None):
             'pending_threads': len(pending_ids)}
 
 
-def plan_restore(root, data, home=None):
+def plan_restore(root, data, home=None, *, existing_projects_only=False):
     validate(data)
     home = Path(home or Path.home())
-    current = capture(root, home)
+    current, aliases = capture(root, home, include_project_aliases=True)
     state = read_json(root / '.codex-global-state.json')
     pid_map = {}; legacy_map = {}; used_legacy = set(state.get('local-projects', {}))
     existing = current['projects']
+    existing_by_id = {p['id']: p for p in existing}
     for p in data['projects']:
         roots = sorted(map(norm, p['roots']))
+        if existing_projects_only:
+            target = existing_by_id.get(p['id'])
+            if target and sorted(map(norm, target['roots'])) == roots:
+                pid_map[p['id']] = target['id']; legacy_map[p['id']] = target['legacy_id']
+            continue
         matches = [x for x in existing if roots and sorted(map(norm, x['roots'])) == roots]
         if len(matches) > 1:
             raise RuntimeError('本机有重复路径的项目，无法自动匹配。')
@@ -362,25 +368,28 @@ def plan_restore(root, data, home=None):
             pid_map[p['id']] = p['id']
             legacy_map[p['id']] = p['legacy_id'] if p['legacy_id'] not in used_legacy else str(uuid.uuid4())
         used_legacy.add(legacy_map[p['id']])
-    missing = set(data['threads']) - set(current['threads'])
+    missing = {tid for tid, row in data['threads'].items()
+               if tid not in current['threads'] or (row['project_id'] and row['project_id'] not in pid_map)}
     sid_map = {}
     for section in data['sections']:
         match = next((x for x in current['sections'] if x['id'] == section['id']), None)
         if match and match['name'] != section['name']:
             raise RuntimeError('聊天分组 ID 冲突，未覆盖。')
         sid_map[section['id']] = section['id']
-    local = state.setdefault('local-projects', {})
-    now = int(datetime.datetime.now().timestamp() * 1000)
-    for p in data['projects']:
-        lid = legacy_map[p['id']]
-        entry = local.setdefault(lid, {'id': lid, 'createdAt': now, 'updatedAt': now})
-        entry.update(name=p['name'], rootPaths=[expand(x, home) for x in p['roots']])
-    host = 'local:' + str(root)
-    mapping = state.setdefault('app-server-project-id-by-legacy-project-id-by-host', {}).setdefault(host, {})
-    for pid in pid_map:
-        mapping[legacy_map[pid]] = pid_map[pid]
-    # Mark this host migrated; otherwise the app's legacy migration can undo restored SQL metadata.
-    # Existing migration flags are preserved. Never copy another host's migration state.
+    if not existing_projects_only:
+        local = state.setdefault('local-projects', {})
+        now = int(datetime.datetime.now().timestamp() * 1000)
+        for p in data['projects']:
+            lid = legacy_map[p['id']]
+            entry = local.setdefault(lid, {'id': lid, 'createdAt': now, 'updatedAt': now})
+            entry.update(name=p['name'], rootPaths=[expand(x, home) for x in p['roots']])
+        host = 'local:' + str(root)
+        hosts_by_home = state.setdefault('app-server-project-id-by-legacy-project-id-by-host', {})
+        # Reuse the stored host key when Windows has normalized its spelling.
+        host = next((key for key in hosts_by_home if key.startswith('local:') and norm(key[6:]) == norm(root)), host)
+        mapping = hosts_by_home.setdefault(host, {})
+        for pid in pid_map:
+            mapping[legacy_map[pid]] = pid_map[pid]
     assignments = state.setdefault('thread-project-assignments', {})
     hosts = state.setdefault('thread-project-membership-host-ids', {})
     projectless = set(state.get('projectless-thread-ids', []))
@@ -404,8 +413,9 @@ def plan_restore(root, data, home=None):
         sql_threads[tid] = row
     state['projectless-thread-ids'] = sorted(projectless)
     state['pinned-thread-ids'] = sorted(pinned)
-    order = [legacy_map[pid] for pid in data['project_order']]
-    state['project-order'] = order + [pid for pid in state.get('project-order', []) if pid not in order]
+    if not existing_projects_only:
+        order = [legacy_map[pid] for pid in data['project_order']]
+        state['project-order'] = order + [pid for pid in state.get('project-order', []) if pid not in order]
     atoms = state.setdefault('electron-persisted-atom-state', {})
     for key, value in data['atoms'].items():
         if key in HOST_ATOMS:
@@ -415,9 +425,29 @@ def plan_restore(root, data, home=None):
     if data['local_permission_selection'] is not None:
         atoms['permission-selection-by-host-id:local'] = copy.deepcopy(data['local_permission_selection'])
     return {'state': state, 'pid_map': pid_map, 'threads': sql_threads, 'pending_thread_ids': sorted(missing),
+            'existing_projects_only': existing_projects_only, 'project_aliases': aliases,
             'config': patch_config(read_bytes(root / 'config.toml'), data['config']), 'data': data, 'home': home,
             'current': current, 'input_hashes': {name: digest(read_bytes(root / name))
                                               for name in ('.codex-global-state.json', 'config.toml')}}
+
+
+def unused_project_aliases(db, aliases, state, catalog=None):
+    """Only remove empty duplicates with identical metadata and no other references."""
+    if not aliases:
+        return {}
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    other = tables - {'threads', 'project_roots', 'project_idempotency_keys'}
+    if any(db.execute("SELECT 1 FROM pragma_foreign_key_list(?) WHERE [table]='projects'", (t,)).fetchone()
+           for t in other):
+        return {}
+    saved_state = encode(state)
+    projects = dict(db.execute('SELECT id, metadata FROM projects'))
+    return {duplicate: owner for duplicate, owner in aliases.items()
+            if duplicate in projects and owner in projects and projects[duplicate] == projects[owner]
+            and duplicate.encode('ascii') not in saved_state
+            and not db.execute('SELECT 1 FROM threads WHERE project_id=? LIMIT 1', (duplicate,)).fetchone()
+            and (catalog is None or not catalog.execute(
+                'SELECT 1 FROM local_thread_catalog WHERE project_id=? LIMIT 1', (duplicate,)).fetchone())}
 
 
 def apply_plan(root, plan, guard=None, refresh_snapshot=False):
@@ -456,10 +486,19 @@ def apply_plan(root, plan, guard=None, refresh_snapshot=False):
             guard()
             if any(read_bytes(p) != original[p] for p in paths):
                 raise RuntimeError('恢复前偏好发生变化，已停止。')
-            if capture(root, plan['home']) != plan['current']:
+            current, aliases = capture(root, plan['home'], include_project_aliases=True)
+            if current != plan['current'] or aliases != plan['project_aliases']:
                 raise RuntimeError('恢复前项目或置顶状态发生变化，事务回滚。')
+            removed = {}
+            original_project_ids = {}
+            if plan['existing_projects_only'] and aliases:
+                original_project_ids = dict(db.execute('SELECT id, project_id FROM threads WHERE project_id IS NOT NULL'))
+                previous_state = json.loads(original[root / '.codex-global-state.json'] or b'{}')
+                with contextlib.ExitStack() as stack:
+                    catalog = stack.enter_context(contextlib.closing(repair.connect_readonly(catalog_path))) if catalog_path.exists() else None
+                    removed = unused_project_aliases(db, aliases, [previous_state, plan['state']], catalog)
             now = int(datetime.datetime.now().timestamp() * 1000)
-            for p in plan['data']['projects']:
+            for p in ([] if plan['existing_projects_only'] else plan['data']['projects']):
                 pid = plan['pid_map'][p['id']]
                 db.execute('INSERT OR IGNORE INTO projects(id,name,metadata,position,created_at_ms,updated_at_ms) VALUES(?,?,?, ?,?,?)',
                            (pid, p['name'], '{}', p['position'], now, now))
@@ -471,12 +510,22 @@ def apply_plan(root, plan, guard=None, refresh_snapshot=False):
                 db.execute('INSERT INTO thread_sections(id,name,appearance) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,appearance=excluded.appearance',
                            (section['id'], section['name'], section['appearance']))
             for tid, row in plan['threads'].items():
+                original_id = original_project_ids.get(tid)
+                if original_id in aliases and aliases[original_id] == row['project_id']:
+                    row = dict(row, project_id=original_id)
                 count = db.execute('UPDATE threads SET ' + ','.join(k + '=?' for k in THREAD_COLUMNS) + ' WHERE id=?',
                                    tuple(row[k] for k in THREAD_COLUMNS) + (tid,)).rowcount
                 if count != 1:
                     raise RuntimeError('恢复期间聊天索引消失，事务回滚。')
                 if catalog_path.exists():
                     db.execute("UPDATE catalog.local_thread_catalog SET project_id=? WHERE thread_id=? AND host_id='local'", (row['project_id'], tid))
+            if removed:
+                has_import_keys = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_idempotency_keys'").fetchone()
+                for duplicate, owner in removed.items():
+                    if has_import_keys:
+                        db.execute('UPDATE project_idempotency_keys SET project_id=? WHERE project_id=?', (owner, duplicate))
+                    db.execute('DELETE FROM project_roots WHERE project_id=?', (duplicate,))
+                    db.execute('DELETE FROM projects WHERE id=?', (duplicate,))
             guard()
             for path, raw in updates.items():
                 if raw != original[path]:
@@ -494,6 +543,7 @@ def apply_plan(root, plan, guard=None, refresh_snapshot=False):
                     path.unlink()
             raise
     return {'backup': str(backup), 'projects': len(plan['pid_map']), 'threads': len(plan['threads']),
+            'duplicate_projects_removed': len(removed),
             'pinned': sum(x['is_pinned'] for x in plan['threads'].values()),
             'pending_threads': len(plan['pending_thread_ids']), 'pending_thread_ids': plan['pending_thread_ids']}
 
@@ -543,12 +593,19 @@ def infer_projects(root, check_only=False, home=None):
     if incoming:
         data = retain_pending(data, validate(json.loads(incoming.decode('utf-8-sig'))),
                               read_json(baseline_file).get('pending_thread_ids', []))
+    plan = plan_restore(root, data, home, existing_projects_only=True)
     if check_only:
-        missing = sorted(set(data['threads']) - {row['id'] for row in cwd_rows})
+        catalog_path = root / 'sqlite' / 'codex-dev.db'
+        with contextlib.ExitStack() as stack:
+            db = stack.enter_context(contextlib.closing(repair.connect_readonly(repair.state_database(root))))
+            catalog = stack.enter_context(contextlib.closing(repair.connect_readonly(catalog_path))) if catalog_path.exists() else None
+            removable = unused_project_aliases(db, plan['project_aliases'],
+                                               [plan['state'], read_json(root / '.codex-global-state.json')], catalog)
+        missing = plan['pending_thread_ids']
         return {'check_only': True, 'inferred_project_links': len(changed), 'pins_inferred': 0,
+                'duplicate_projects_removable': len(removable),
                 'pending_threads': len(missing), 'pending_thread_ids': missing}
     # Reconcile known global assignments as well as inferred legacy memberships.
-    plan = plan_restore(root, data, home)
     plan['input_hashes'][SNAPSHOT] = digest(incoming)
     plan['input_hashes']['.git/filesync-preferences-baseline.json'] = digest(baseline_bytes)
     # Publish the rebuilt associations together with the local snapshot and its
@@ -577,6 +634,9 @@ def main():
     else:
         report = infer_projects(root, args.check_only)
     print(json.dumps(report, ensure_ascii=False))
+    if report.get('duplicate_projects_removed'):
+        print('已清理 %d 条无引用的重复项目记录。修复前备份：%s'
+              % (report['duplicate_projects_removed'], report['backup']))
     if report.get('pending_threads'):
         print('注意：%d 个聊天的偏好仍待恢复，对应条目已保留在快照中；其余可用条目%s。'
               % (report['pending_threads'], '已检查，未写入' if args.check_only else '已处理'))

@@ -7,6 +7,7 @@ $codexIgnoreV2 = @'
 !/AGENTS.md
 !/config.toml
 !/.filesync-preferences.json
+!/.filesync-chat-list.json
 !/hooks.json
 !/history.jsonl
 !/session_index.jsonl
@@ -271,7 +272,14 @@ function Invoke-CodexPreferences {
     else { Write-Host '偏好/项目恢复完成，请重新打开 Codex；原文件备份在 .filesync-preferences-backups。' -ForegroundColor Green }
 }
 
+function Export-FileSyncChatList {
+    $pythonPath = Get-FileSyncPython
+    & $pythonPath (Join-Path $PSScriptRoot 'repair-chat-index.py') --root $script:Root --export-chat-list
+    if ($LASTEXITCODE -ne 0) { throw '聊天清单导出失败，请查看上方错误。' }
+}
+
 function Restore-ChatIndex {
+    param([switch]$ListOnly)
     if ($NonInteractive) { throw '聊天索引恢复请手动运行。' }
     $candidates = @()
     $launcher = Get-Command py.exe -ErrorAction SilentlyContinue
@@ -294,10 +302,12 @@ function Restore-ChatIndex {
     $oldEncoding = $env:PYTHONIOENCODING
     try {
         $env:PYTHONIOENCODING = 'utf-8'
-        & $pythonPath (Join-Path $PSScriptRoot 'repair-chat-index.py') --root $script:Root
+        $arguments = @('--root', $script:Root)
+        if ($ListOnly) { $arguments += '--repair-list' }
+        & $pythonPath (Join-Path $PSScriptRoot 'repair-chat-index.py') @arguments
     } finally { $env:PYTHONIOENCODING = $oldEncoding }
     if ($LASTEXITCODE -ne 0) { throw '聊天索引恢复未完成，请查看上方提示和备份。' }
-    Write-Host '如已下载偏好快照，请继续选主菜单 11 恢复设置、项目和置顶。' -ForegroundColor Yellow
+    if (-not $ListOnly) { Write-Host '如已下载偏好快照，请继续选主菜单 11 恢复设置、项目和置顶。' -ForegroundColor Yellow }
 }
 
 function Restore-MemorySnapshot {

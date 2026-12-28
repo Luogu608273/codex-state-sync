@@ -126,7 +126,7 @@ function Test-FirstManagedPath {
     foreach ($part in $Path.Split('/')) {
         if ($part -match '[. ]$|[<>|"*?\x00-\x1f]' -or $part -match '^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)') { return $false }
     }
-    if ($Path -in @('.gitignore', '.gitattributes', 'AGENTS.md', 'config.toml', '.filesync-preferences.json', 'hooks.json', 'history.jsonl', 'session_index.jsonl')) { return $true }
+    if ($Path -in @('.gitignore', '.gitattributes', 'AGENTS.md', 'config.toml', '.filesync-preferences.json', '.filesync-chat-list.json', 'hooks.json', 'history.jsonl', 'session_index.jsonl')) { return $true }
     if ($Path -match '^\.chatgpt-projects/[^/]+/AGENTS[.]md$') { return $true }
     if ($Path -match '^\.filesync-tool/([^/]+)$') { return $Matches[1] -in $fileSyncToolFiles }
     return $Path -match '^(\.filesync-memories|\.filesync-memory-archive|sessions|archived_sessions|attachments|rules|skills|prompts|instructions|agents|profiles|hooks|generated_images|visualizations|pets)/'
@@ -135,7 +135,7 @@ function Test-FirstManagedPath {
 function Get-FirstManagedInventory {
     param([string]$Base)
     $map = @{}
-    foreach ($name in @('.gitignore', '.gitattributes', 'AGENTS.md', 'config.toml', '.filesync-preferences.json', 'hooks.json', 'history.jsonl', 'session_index.jsonl')) {
+    foreach ($name in @('.gitignore', '.gitattributes', 'AGENTS.md', 'config.toml', '.filesync-preferences.json', '.filesync-chat-list.json', 'hooks.json', 'history.jsonl', 'session_index.jsonl')) {
         $path = Join-Path $Base $name
         if (Test-Path -LiteralPath $path) {
             $item = Get-Item -LiteralPath $path -Force
