@@ -1,31 +1,1114 @@
-# Task Group: GTL 1.4.5.0 无线 EU、AE2 供电和 MV 电池成本
+# Task Group: GTL FTB 存档、蒸汽多方块与 HV 进度规划
+scope: 按用户实际设备与存档选择下一步、区分机器档位并评估蒸汽供电。
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=GTL 1.4.5.0 local installation; verify version and current save before reuse
 
-scope: 排查现有无线接收器、电池箱及 AE2 连线；比较电池配方
-applies_to: cwd=GTL 本地整合包及 CHAT with GPT; reuse_rule=版本和配置相关，重新核实当前配置与库存
-
-## Task 1: 无线供电排查及电池配方比较，故障点未实机确认
+## Task 1: 读取 FTB 存档规划蒸汽机器与 HV，进度建议待实机确认
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-12-11T01-41-45-nxCZ-gtl_mv_wireless_ae2_power_and_battery_cost.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\25\rollout-2026-12-25T20-22-18-01a262c3-7227-7540-a2b5-8aa7fb58470d_01a2ad26-e8f5-7342-836b-01ba55665c19.jsonl, updated_at=2026-12-25T12:36:29+00:00, thread_id=01a262c3-7227-7540-a2b5-8aa7fb58470d)
+- rollout_summaries/2026-12-11T01-41-45-nxCZ-gtl_steam_multiblocks_ftb_save_progression.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T20-39-17-01a262c3-7227-7540-a2b5-8aa7fb58470d_01a2bca9-8b6f-74b2-a9e2-c5b7cdab552b.jsonl, updated_at=2026-12-29T01:43:18+00:00, thread_id=01a262c3-7227-7540-a2b5-8aa7fb58470d)
 
 ### keywords
 
-- nativeEUToPlatformNative, gt6StylePipesCables, MV, AE2, 电池箱, 钠电池
+- FTB Quests, SNBT, completed, task_progress, 蒸汽多方块, 超净维护仓, ultima_control_circuit
+
+## Task 2: 区分进阶组装机 II 并评估 HV 涡轮机
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-29T01-47-15-2XOI-gtl_machine_tiers_steam_power_upgrade.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\29\rollout-2026-12-29T09-47-15-01a2bf7a-f196-7f31-9c46-c774a3dc03c4.jsonl, updated_at=2026-12-29T01:51:02+00:00, thread_id=01a2bf7a-f196-7f31-9c46-c774a3dc03c4)
+
+### keywords
+
+- gtceu:mv_assembler, gtceu:hv_assembler, HV 涡轮机, GeneratorArrayMachine, gtceu.yaml
 
 ## User preferences
 
-- 用户报告“没充电，导线显示没有电流”时沿现有接线逐点检查；问“我做哪个电池更便宜”时结合当前用途和库存直接推荐，并说明成本条件。[Task 1]
+- 用户说“你可以直接访问存档文件…的 FTB book 部分来了解我现在的进度” -> 此整合包后续建议主动读取最新存档，避免反复询问；已说“超维度蒸汽熔炉做完了，电路组装和离心机也做完了”，不要重复列为待做。 [Task 1]
+- 问“现阶段还有什么蒸汽多方块结构值得做的”及“要换 HV 涡轮机吗” -> 按已有设备、阶段和收益排序，直接回答是否需要升级。 [Task 1][Task 2]
+- “这是什么，我已经有了进阶组装机了” -> 推荐新机器前核对中文名、物品 ID 与电压档位。 [Task 2]
 
 ## Reusable knowledge
 
-- GTL 1.4.5.0 本地配置 `nativeEUToPlatformNative: true`，`enablePlatformConverters: false`，后者关闭另一类转换器，不代表原生 EU→FE 关闭。`gt6StylePipesCables: true` 时相邻不代表接通，用剪线钳确认端点。[Task 1]
-- 电池箱须插兼容电池，红色面输出；16× MV 箱一块电池也可工作、每块 1 A，MV 128 V。核对无线账户、电量、输出面、线缆和 AE2 是否需要电；0 A 可因无需求。[Task 1]
-- GTCEu 1.20.1-1.4.4 的 MV 钠、锂、镉电池均用 MV 外壳加 8 粉；外壳手工 2 铜线缆 + 6 电池合金板，组装机用 2 线缆 + 3 板 + 432 mB 聚乙烯。普通盐与岩盐电解产物不同；盐含钠、岩盐含钾。本地包在 `C:\Users\605\Documents\Output\GTL`。[Task 1]
+- `D:\Minecraft\.minecraft\versions\GregTech Leisure\saves\新的世界\ftbquests` 的最新团队 SNBT 与实例 `config/ftbquests/quests/chapters/*.snbt` 对照；`completed` 是任务 ID，`task_progress` 是子任务 ID，注意 `one_completed`。模组 JAR 的 `lang/zh_cn.json` 可核对物品名，文本 SNBT 可用 Python 标准库解析。 [Task 1]
+- GTLCore 1.2.2.8-fix2 大型蒸汽多方块 64 并行、普通蒸汽仓限制 32 EU/t、大型仓 128 EU/t；高并行受蒸汽输送限制。空气离心留两个流体输出仓；蒸汽研磨无副产物。 [Task 1]
+- `终极控制电路` 与 `究极控制电路` 不同，后者 `kubejs:ultima_control_circuit` 为 480 EU/t。HV 任务书：通用组装厂加超净维护仓可处理超净电路，切割机放通用加工厂。 [Task 1]
+- `gtceu:mv_assembler` 为进阶组装机（128 EU/t），`gtceu:hv_assembler` 为进阶组装机 II（512 EU/t）；电路组装机是不同 ID。 [Task 2]
+- 本地任务书称 MV 蒸汽发电效率低于 LV、HV 更低；先看无线电余额、蒸汽供应和发电阵列负载，再决定扩容或换级。查本地任务、配置及存档，再查对应版本源码。 [Task 2]
 
 ## Failures and how to do differently
 
-- 未游戏内确认故障点；逐项列为假设，必要时查看箱体 GUI、无线监视器和线缆类型。钠最省事依赖库存与材料获取链，不是已证明的绝对最低成本。[Task 1]
+- 存档完成任务不证明设备当前已搭建或工作，旧快照不是实时状态；优先最新用户陈述并重读存档。供电、蒸汽余量及建议均未实机验证。 [Task 1][Task 2]
+- 不必先安装缺失的 `nbtlib` 来读文本 SNBT；不要将不同档次机器的中文近名混为一谈。 [Task 1][Task 2]
+
+# Task Group: GTL 黑青铜配方与热锭冷却
+scope: 查询当前包配方、早期炉线和材料特定冷却替代。
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=GTL 1.4.5.0 local installation; verify version and current save before reuse
+
+## Task 1: 黑青铜配方和其他冷冻方式，未在游戏中验证
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-28T09-11-49-3a7h-gtl_black_bronze_recipe_cooling.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T17-11-49-01a2bbeb-9b1c-7aa3-95ba-3315323f3c63.jsonl, updated_at=2026-12-28T09:25:39+00:00, thread_id=01a2bbeb-9b1c-7aa3-95ba-3315323f3c63)
+
+### keywords
+
+- 黑青铜, 琥珀金, MixerRecipes, ChemicalBathRecipes, MaterialRecipeHandler, 真空冷冻机
+
+## User preferences
+
+- 问“黑青铜怎么做”及“有其他方式冷冻吗” -> 给机器、数量、电路设置和前置，并检查是否可绕开尚未拥有的机器。 [Task 1]
+
+## Reusable knowledge
+
+- 版本匹配源码中：1 金粉 + 1 银粉 → 2 琥珀金粉，3 铜粉 + 2 琥珀金粉 → 5 黑青铜粉，均电路 1。黑青铜高炉 2000 K、120 EU/t 生成热锭；查询结果为真空冷冻机冷却。康铜线圈 1800 K 不足，坎泰尔 2700 K 可达。 [Task 1]
+- 安装包和嵌套 JAR 可用 `zipfile` 与 `io.BytesIO` 只读检查；先查 `ChemicalBathRecipes.java`、`MaterialRecipeHandler.java`，再查 KubeJS 覆盖。 [Task 1]
+
+## Failures and how to do differently
+
+- 化学浴水冷是材料特定配方：该次查到热硅及坎泰尔有注册，未查到黑青铜；通用 wiki 不能证明所有热锭均可水冷，且未记录 JEI 实测。 [Task 1]
+
+# Task Group: GTL 无线物品传输覆盖板与容器绑定
+scope: 识别从机器提取到绑定容器的覆盖板及操作。
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=GTL 1.4.5.0 local installation; verify version and current save before reuse
+
+## Task 1: 无线物品传输覆盖板名称和绑定方法
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-28T09-29-34-6NAD-gtl_wireless_item_transfer_cover.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T17-29-34-01a2bbfb-dbad-76c0-a5c6-fdc039583683.jsonl, updated_at=2026-12-28T09:30:38+00:00, thread_id=01a2bbfb-dbad-76c0-a5c6-fdc039583683)
+
+### keywords
+
+- 无线物品传输覆盖板, wireless_item_transfer_cover, GTMThings, 潜行右键
+
+## User preferences
+
+- 问“一个覆盖板可以提取物品到绑定的容器，是什么” -> 给具体中文物品名和绑定操作。 [Task 1]
+
+## Reusable knowledge
+
+- 已安装 `gtmthings-1.3.5.b.jar` 中文本地化为“无线物品传输覆盖板”，另有进阶型：潜行右键目标容器绑定，再普通右键安装于源机器；潜行右键空气解除。区分无线流体传输覆盖板。可查 JAR 中 `assets/gtmthings/lang/zh_cn.json`；未获实机反馈。 [Task 1]
+
+# Task Group: FileSync Codex 聊天列表预览修复和同步清单
+scope: 可按 ID 读取但列表缺失的会话、预览修复与恢复后缺失报告。
+applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-04\cong; reuse_rule=FileSync 和本机 Codex 版本相关，操作前核对现有脚本及状态
+
+## Task 1: 修复空 preview 导致的列表缺失
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_chat_preview_repair_inventory.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T17-01-50-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2bbe2-7655-77e3-b374-89294ed30daf.jsonl, updated_at=2026-12-28T09:08:54+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
+
+### keywords
+
+- FileSync, RepairChatList, thread/list, state_5.sqlite, preview, RawHistory.chain
+
+## Task 2: 同步聊天清单并报告恢复缺失项
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_chat_preview_repair_inventory.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T17-01-50-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2bbe2-7655-77e3-b374-89294ed30daf.jsonl, updated_at=2026-12-28T09:08:54+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
+
+### keywords
+
+- .filesync-chat-list.json, missing_raw_log, missing_index, not_verified, report.json, menu 10
+
+## User preferences
+
+- “如果不是你帮我恢复一下”及“如果可以自动化修复的话写入 FileSync” -> 能针对性修复时直接处理，并把可重复操作整合进现有工具。 [Task 1]
+- “把聊天列表写进 FileSync 同步里面”“恢复聊天完成之后报告有哪些没找到” -> 保存清单并按名称、ID 和原因报告缺项。 [Task 2]
+
+## Reusable knowledge
+
+- `state_*.sqlite` 中 `threads.preview` 空白可使可读的独立聊天不出现在列表。用原始历史和缓存中规范化后的首条非空用户文本交叉验证，原生 `thread/list` 的 `useStateDbOnly=True` 复现和验证。只针对未归档独立 vscode/cli 线程，在备份后事务条件更新空 preview；不重写历史或其他字段。 [Task 1]
+- FileSync `repair-chat-index.py --repair-list` / 菜单 16 `RepairChatList` 可在 Codex 运行时修预览；完整恢复菜单 10 仍要求退出。实测两目标重新出现在列表，与备份比较仅 preview 改变。 [Task 1]
+- `.filesync-chat-list.json` 存 ID、标题、归档及父 ID；导出合并旧条目，支持 Git allowlist 和 first-connect。菜单 10 按 `missing_raw_log`、`missing_index`、`not_verified` 分类，输出标题及 ID 并写 `report.json`；旧版回退 `session_index.jsonl`。测试含合成缺失项及幂等。 [Task 2]
+
+## Failures and how to do differently
+
+- `聊天历史引用的原始片段缺失。`：隔离测试复制完整 `RawHistory.chain()` 依赖；不要将归档或附属线程当作独立缺失聊天。 [Task 1]
+- 新清单检查零缺项仅相对于该清单：旧审计的 `Guardian review` 和 `P11089 [ROI 2021] 手机游戏 (Day 1)` 不在新清单，不能声称已恢复。覆盖旧清单会抹除缺失证据；未验证远程上传。 [Task 2]
+
+# Task Group: GTL AE2 流体输入咨询；本地确认 AE2 15.4.10 和中文名称，提出用 ME 接口接收推送代替输入总线，具体无线兼容性未实测。
+
+scope: ae2-fluid-input-options; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: AE2 流体输入
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-28T11-44-54-mBjI-gtl_ae2_fluid_input_interface.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T19-44-54-01a2bc77-bf7b-7372-8569-1ea0d81a18fa.jsonl, updated_at=2026-12-28T11:52:55+00:00, thread_id=01a2bc77-bf7b-7372-8569-1ea0d81a18fa)
+
+### keywords
+
+- AE2 流体输入, ae2-fluid-input-options, GTL, AE2, ME接口, ME输入总线, 流体存储元件, 无线流体覆盖板, IFluidHandler, 15.4.10
+
+## User preferences
+
+- 用户问“如何把流体输入进 ae2，有没有好做的方案，还是说只能用输入线缆” -> 对类似搭建问题先给简单可操作的接法，并说明是否需要输入总线。 [Task 1]
+
+## Reusable knowledge
+
+- `C:\Users\605\Documents\Output\GTL` 下可找到 `appliedenergistics2-forge-15.4.10.jar`、`ExtendedAE-1.20-1.4.12-forge.jar` 和整合包 zip。可用 Python `zipfile` 读取 `assets/ae2/lang/zh_cn.json` 核对中文名称。 [Task 1]
+- AE2 1.20.1 官方 Interface 指南描述接口可作为最多 9 种流体的缓冲。此次回答建议主网连接未配置存货的 ME 接口，并提供流体存储元件，由外部设备推液；输入总线用于从罐主动抽取。 [Task 1]
+- 静态检查发现 `InitCapabilities$1.class` 引用 `GENERIC_INTERNAL_INV` 和 `FLUID_HANDLER`，但没有验证具体覆盖板行为。 [Task 1]
+
+## Failures and how to do differently
+
+- 未做游戏内测试，用户也未确认成功。无线覆盖板绑定方式及扩展样板供应器接收流体的说法需要按实际附属模组和版本核实，不能仅从类名推定。 [Task 1]
+
+# Task Group: GTL wireless receiver placement on energy hatches; local quests document hull/battery-buffer alternatives.
+
+scope: verify_gtl_wireless_receiver_attachment; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Verify wireless receiver placement
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-28T09-39-16-ZenX-gtl_wireless_receiver_energy_hatch.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\28\rollout-2026-12-28T17-39-17-01a2bc04-bd73-7002-a1ae-6dfbe256bd1d.jsonl, updated_at=2026-12-28T09:40:00+00:00, thread_id=01a2bc04-bd73-7002-a1ae-6dfbe256bd1d)
+
+### keywords
+
+- Verify wireless receiver placement, Check whether the wireless energy receiver can attach to an energy hatch in the user's GTL version., GTL, GTM Things, WirelessEnergyReceiveCover, canAttach, energy hatch, HullMachine, BatteryBufferMachine, MV, HV
+
+## User preferences
+
+- User asked “无线能源接收器不能放能源仓上面吗” -> give a direct placement answer and a usable wiring alternative for their installed pack. [Task 1]
+
+## Reusable knowledge
+
+- Local pack files live in C:\Users\605\Documents\Output\GTL. The改进*.zip quest SNBT contains “多方块机器要等到&6HV&r才能使用无线能源仓” and describes machine hull/battery buffer plus ordinary energy hatch as substitutes. [Task 1]
+- Quest text specifies hull 1 A, battery buffer red face output, and Nx battery buffer name indicating N amperes with batteries installed. [Task 1]
+- Bundled gtmthings-1.3.5.b.jar class strings include HullMachine, BatteryBufferMachine and canAttach. Upstream 1.3.6-build_35 source canAttach checks machine type and tier; qualifying TieredEnergyMachine input also rejects duplicate receiver covers. [Task 1]
+- Answer proposed MV hull receiver -> red output face -> ordinary MV energy hatch, 1 A; alternatively populated 16× MV battery buffer red face -> hatch. [Task 1]
+
+## Failures and how to do differently
+
+- Do not conflate upstream source version 1.3.6-build_35 with installed 1.3.5.b. For exact behavior inspect installed bytecode or test in game. No in-game validation was shown. [Task 1]
+
+# Task Group: User narrowed OI string practice to AC automaton and KMP only; next exercise was delivered in Chinese without revealing the solution.
+
+scope: select next OI string practice problem; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant!; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Next string exercise
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-19T07-37-48-j14v-oi_string_practice_kmp_ac_only.md (cwd=C:\Users\605\Documents\Codex\MAA OI Assistant!, rollout_path=C:\Users\605\.codex\sessions\2026\11\24\rollout-2026-11-24T19-41-02-01a15318-5f1b-7d21-8e05-6c60e54318c3_01a20d5b-fe82-7a30-8eae-9fd4608e17f9.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a15318-5f1b-7d21-8e05-6c60e54318c3)
+
+### keywords
+
+- Next string exercise, Select next algorithm practice problem within requested string topics, OI, strings, AC 自动机, KMP, next problem, Chinese
+
+## User preferences
+
+- User said “字符串只关心 AC 自动机和 KMP，其他的不考虑了” -> restrict future string exercises to AC automaton and KMP unless the user changes scope. [Task 1]
+- User said “下一题吧” -> present the next problem directly; no need to ask which topic when selecting within the allowed set. [Task 1]
+
+## Reusable knowledge
+
+- A KMP exercise was presented with simultaneous suffix-of-prefix queries, strict bound k < min(x,y), n,q up to 500000, and 0 for no nonempty answer. Avoid repeating this exact exercise immediately. [Task 1]
+- User-facing problem presentation used Chinese, formal constraints and a closing question without solution spoilers. [Task 1]
+
+# Task Group: P9531 LCT 分级教学；用户已掌握前后缀 MST 归并，下一步从固定边的询问贡献推导。项目要求一次一个提示，等待用户回答。
+
+scope: P9531 LCT teaching; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: P9531 LCT 分级教学
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-07T07-38-30-w1fG-p9531_lct_oi_training_hints.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\07\rollout-2026-11-07T15-38-30-01a1b4f1-d68e-7d73-8129-43ad56c467f0.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1b4f1-d68e-7d73-8129-43ad56c467f0)
+
+### keywords
+
+- P9531 LCT 分级教学, Teach LCT solution from existing O(nqα(n)+nmα(n)) solution, P9531, LCT, Kruskal, MST, oi-training, 分级提示, 前后缀归并
+
+## User preferences
+
+- 用户说“教我 P9531 的 LCT 做法。现在会 O(nqα(n) + nmα(n))”，提供完整代码和归并推导；应从现有理解推进，避免从零讲解。 [Task 1]
+- 项目 `oi-training` 技能明确要求每次给一个问题或观察后等待，不追加完整解法、多个后续提示或代码。 [Task 1]
+
+## Reusable knowledge
+
+- `.agents/skills/oi-training/SKILL.md` 定义项目教学流程；先核对题面和已有推导，错误时指出具体断点，正确时给下一步观察。 [Task 1]
+- 用户算法：按原权排序，倒序求后缀生成森林，正序维护前缀森林，再按询问 x 归并；代码中分别为 `v2`、`v1`。可沿用这些概念解释优化。 [Task 1]
+- 洛谷题面 https://www.luogu.com.cn/problem/P9531 ：N≤500，M≤100000，Q≤1000000；每条边变成宽度 x 的费用为 |w-x|，目标为 MST 费用。 [Task 1]
+- 本轮提示将对象改为固定边 e，研究哪些询问会选中它；在 x≤w 时研究 `|t-x|<w-x` 对 t 的区间，以及由更便宜边形成的连通性。 [Task 1]
+
+## Failures and how to do differently
+
+- 本轮只给了第一条提示，未获得用户回答，不能认定 LCT 算法已掌握或验证。后续先等待或检查用户推导。 [Task 1]
+- 使用严格更小代价的连通性判断时需处理等权：不能直接把每条满足条件的边都算作同一棵 MST 的选中边。后续检查确定的排序规则，避免贡献重复。 [Task 1]
+
+# Task Group: P10787 树的定向经倍增段维护常数优化建议后用户反馈 AC；复盘记录了查询时机限定的安全剪枝与贪心补全证明。
+
+scope: optimize-and-record-p10787; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: 倍增段常数优化
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-09T07-45-17-F3CH-p10787_tree_orientation_optimization_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\11\rollout-2026-11-11T16-18-59-01a1bf44-c3e4-7e62-89d8-badd9f1dbb63_01a1c9b0-58cf-7460-8d1c-33b9e36f7af6.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1bf44-c3e4-7e62-89d8-badd9f1dbb63)
+
+### keywords
+
+- 倍增段常数优化, optimize P10787 existing C++ implementation, P10787, 树的定向, binary lifting, update, fl, f1, f2, deque, bfs, oi-training, 训练记录
+
+## Task 2: AC 后训练记录
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-09T07-45-17-F3CH-p10787_tree_orientation_optimization_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\11\rollout-2026-11-11T16-18-59-01a1bf44-c3e4-7e62-89d8-badd9f1dbb63_01a1c9b0-58cf-7460-8d1c-33b9e36f7af6.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1bf44-c3e4-7e62-89d8-badd9f1dbb63)
+
+### keywords
+
+- AC 后训练记录, record P10787 AC and review, P10787, 树的定向, binary lifting, update, fl, f1, f2, deque, bfs, oi-training, 训练记录
+
+## User preferences
+
+- 用户问“常数过大，有没有推荐的常数优化”，提供完整现有代码 -> 优先给可局部替换、解释正确性条件的优化。 [Task 1]
+- 用户说“过了，总结记录吧” -> 直接维护已有训练记录、档案和单题复盘。 [Task 2]
+
+## Reusable knowledge
+
+- `fl` 为 0、唯一未定向边编号、-1，分别表示剩 0、1、至少 2 条；`s_i` 为拆分段剩余数截断到 2 后求和。 [Task 1]
+- 本代码只在 `s[u]==1` 时查询方向，故 `update` 中 `old.fl == cur.fl` 可直接返回。段降至一条时两个半段分别剩 0、1 条，合并方向标记准确；不能将此剪枝无条件推广到其他查询需求。 [Task 1]
+- 同起点父段 `st[x][k+1]` 可由 `st[x][k] + st[st[x][k].fa][k]` 直接重算，条件 `k+1<M && (1<<(k+1))<=dep[x]`；删去对应 `add2` 依赖，保留另一半的反向依赖。 [Task 1]
+- 初始登记可独立成 `reg`，每个长度为 1 的段加 1，其他加 2，避免 `query` 内登记分支。 [Task 1]
+- 先读 `outputs/训练记录.md`、`outputs/训练档案.md` 尾部及 `outputs/模板/单题复盘.md`，按既有格式更新。 [Task 2]
+- P10787 记录为用户反馈 AC、提示后完成；用时未记录，无独立重做记录。用户已有按位贪心、唯一边强制传播，并在提示后推导段三类状态和 LCA 两侧方向判据。 [Task 2]
+- 贪心证明：收缩已定向边，剩余树黑白染色，全部边从黑指白，则有向路径至多经过一条剩余边；未满足限制均经过至少两条，故合法。交换黑白得到所有剩余边反向的另一合法补全，从而当前位可选 0。 [Task 2]
+- 写入 `outputs/复盘/2026-11-12-P10787-树的定向.md`，更新训练记录与档案。`git diff --check -- outputs/训练记录.md outputs/训练档案.md` 成功，`rg -n 'P10787|s_i=...'` 检查条目。 [Task 2]
+
+## Failures and how to do differently
+
+- 先前要求方向标记独立传播的判断过强；检查实际查询时机再决定是否需要传播。 [Task 1]
+- 建议未实测耗时，最终 AC 代码未提供，不能记为所有优化均已验证采用。 [Task 1]
+- AC 依据用户反馈，不等于读取评测记录、验证最终提交或独立掌握；未知用时不补写。 [Task 2]
+
+# Task Group: Factory Age 1.0.6 versus ATM10 8.6 Minecraft questions; pack-specific recipes and actual machine behavior matter more than mod presence.
+
+scope: minecraft-modpack-meat-spawners-comparison; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Meat production and alternative spawners
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-10T02-02-13-rEKc-factory_age_atm10_mob_farming_comparison.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\09\rollout-2026-12-09T16-59-02-01a1c331-0b45-7523-b01a-f24a04cbec48_01a25a07-1249-75f1-8959-03ae4cc835c1.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1c331-0b45-7523-b01a-f24a04cbec48)
+
+### keywords
+
+- Meat production and alternative spawners, Explain Factory Age bulk Meat and Apotheosis-like mob spawning, Factory Age, ATM10, Industrial Foregoing, RFTools Utility, Slaughter Factory, Mechanical Dirt, Apothic Spawners, Hostile Neural Networks, KubeJS, manifest.json
+
+## Task 2: Compare ATM10 with Factory Age
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-10T02-02-13-rEKc-factory_age_atm10_mob_farming_comparison.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\09\rollout-2026-12-09T16-59-02-01a1c331-0b45-7523-b01a-f24a04cbec48_01a25a07-1249-75f1-8959-03ae4cc835c1.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1c331-0b45-7523-b01a-f24a04cbec48)
+
+### keywords
+
+- Compare ATM10 with Factory Age, Identify content and usable automation unique to ATM10, Factory Age, ATM10, Industrial Foregoing, RFTools Utility, Slaughter Factory, Mechanical Dirt, Apothic Spawners, Hostile Neural Networks, KubeJS, manifest.json
+
+## User preferences
+
+- User asked “那肉汤怎么量产，另外有没有类似神化的刷怪笼刷怪方式” -> provide actionable pack-specific machine setup for both questions. [Task 1]
+- User asked “然后有没有什么 ATM 有 Factory Age 没有的东西” after discussing mob farming -> lead with relevant automation differences before broader exploration and endgame content. [Task 2]
+
+## Reusable knowledge
+
+- Industrial Foregoing 1.21 SlaughterFactoryTile source uses current HP: animals Meat=(int)HP mB, other mobs Meat=(int)HP*20 mB; Pink Slime reverses multipliers. Keep mobs healthy when transporting for Meat production. The suggested Mechanical Dirt feedback loop was not tested in-game. [Task 1]
+- RFTools Utility 7.0.12 embedded manual confirms fill Syringe by repeatedly sampling same mob type, insert into Spawner, link Matter Beamer using wrench (beamer first, spawner second), supply FE, redstone to beamer and required materials. Unlike Apothic Spawners this consumes resources. [Task 1]
+- Local packs under `C:\Users\605\Documents\Output\FactoryAge-review`: ATM-10-8.6/config/crash_assistant/modlist.json contains modId/name/version; FactoryAge-1.0.6/manifest.json contains CurseForge project IDs. Cross-check KubeJS scripts and Chinese FTB Quests for actual recipes and progression. [Task 2]
+- ATM10 modlist includes apothic_spawners, hostilenetworks, mob_grinding_utils, mysticalagriculture, productivebees. Factory Age manifest lacks these. HNN simulates drops rather than spawning entities. [Task 2]
+- Factory Age disables some shared Industrial Foregoing machine recipes; ATM10 keeps Mob Duplicator/Wither Builder with restrictions. Separate mod presence from craftability. [Task 2]
+- Factory Age official description explicitly says no free-resource machines (spawner cloners, collectors and similar disabled); ATM10 quest chapters document alternative farms. [Task 2]
+
+## Failures and how to do differently
+
+- Check actual mod jar manuals and pack recipe overrides before asserting a machine is available; upstream mechanics alone do not prove pack behavior. [Task 1]
+- Direct CurseForge and cfwidget HTTP calls returned `403 Forbidden`; prefer local manifest/modlist and KubeJS over repeated website fetches. Remote GitHub raw 8.7 modlist path returned `404: Not Found`. [Task 2]
+
+# Task Group: P11994 Uiro 从位置二分优化到按出现位置分段的 RMQ；记录代码、验证和用户对详细解释的需求。
+
+scope: P11994 Uiro greedy ST optimization; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: 验证二分方案
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-12T09-12-56-Pij3-p11994_uiro_st_segment_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T17-15-32-01a1cf08-1769-7dc3-8e99-cadee2329a4d_01a1d430-d3a3-7423-8a2c-22a59cd68737.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1cf08-1769-7dc3-8e99-cadee2329a4d)
+
+### keywords
+
+- 验证二分方案, 前缀和判定与复杂度, P11994, Uiro, JOI 2025, ST表, low, pre, TLE, 二分, RMQ, C++17
+
+## Task 2: 修复代码
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-12T09-12-56-Pij3-p11994_uiro_st_segment_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T17-15-32-01a1cf08-1769-7dc3-8e99-cadee2329a4d_01a1d430-d3a3-7423-8a2c-22a59cd68737.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1cf08-1769-7dc3-8e99-cadee2329a4d)
+
+### keywords
+
+- 修复代码, P11994 debug, P11994, Uiro, JOI 2025, ST表, low, pre, TLE, 二分, RMQ, C++17
+
+## Task 3: 去二分与压缩 ST
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-12T09-12-56-Pij3-p11994_uiro_st_segment_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T17-15-32-01a1cf08-1769-7dc3-8e99-cadee2329a4d_01a1d430-d3a3-7423-8a2c-22a59cd68737.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1cf08-1769-7dc3-8e99-cadee2329a4d)
+
+### keywords
+
+- 去二分与压缩 ST, P11994 TLE optimization, P11994, Uiro, JOI 2025, ST表, low, pre, TLE, 二分, RMQ, C++17
+
+## Task 4: 解释算法
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-12T09-12-56-Pij3-p11994_uiro_st_segment_optimization.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T17-15-32-01a1cf08-1769-7dc3-8e99-cadee2329a4d_01a1d430-d3a3-7423-8a2c-22a59cd68737.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1cf08-1769-7dc3-8e99-cadee2329a4d)
+
+### keywords
+
+- 解释算法, explain NV+QV+NlogN and low, P11994, Uiro, JOI 2025, ST表, low, pre, TLE, 二分, RMQ, C++17
+
+## User preferences
+
+- 用户给出自己的式子并问“nV log n 能过” -> 优先验证其推导与约束，不擅自替换路线。 [Task 1]
+- 用户贴 `[debug]` 完整代码 -> 保留原结构并指出具体错行，提供完整修正版。 [Task 2]
+- “TLE，有没有什么卡常建议，给完整代码” -> 给完整代码、实际性能证据和复杂度，而不只提建议。 [Task 3]
+- 用户连续追问“没太听懂”“那建表不是还有一个 log 吗”“low 是什么，st 表是对着段建的吗” -> 主动用具体数组、表格和段编号解释每个变量，逐项推导复杂度，区分原下标与段下标。 [Task 4]
+
+## Reusable knowledge
+
+- `pre_x` 中 A_i≤x 取负，其余取正；位置 p 后余额合法性为 `sum_{p-1}+min(pre_x[p..R])-pre_x[p-1]>=0`，需确保 p 之前沿用已合法方案。 [Task 1]
+- N,Q≤2e5，V≤100；官方解 O(NV+QV log N)，ST 位置二分版 O((N+Q)V log N)。 [Task 1]
+- `lst[i]` 是已确定符号前缀右端点，`sum[i]` 是询问余额；初始化 `lst[i]=L_i-1`，`sum[i]=0`，全正前缀初始化 `pre[0]`。 [Task 2]
+- `res=R+1` 是无可行分界哨兵；先用旧 lst 更新 sum，再设 `lst=res-1`。 [Task 2]
+- `st[L][N]` 按层连续；题目下前缀和绝对值≤2e7，可用 int。真正瓶颈是每个 x 对全长 N 建 ST。 [Task 3]
+- 假设剩余 x 全负，最低余额为 mn，需改正 `h=max(0,ceil(-mn/(2*x)))` 个，选最前 h 个 x：之前与上一轮合法方案一致，之后余额统一加 2xh。用 pos 数组定位。 [Task 3]
+- `low[i]` 是当前 x 段起点至 i 的 pre 最小值；段由每个 x 开始。完整段最小值放 ST，末段读 low[R]。Σt_x=N，因此建表总计 O(N log N)，扫描 O(NV)，查询 O(QV)。 [Task 3]
+- 本地 DP 对拍 83736 区间一致；满规模同输入随机 baseline 9.448s vs 0.250s，连续段 5.776s vs 0.238s；未在线提交。 [Task 3]
+- 示例 x=2，a=[2,1,4,2,3,1,2,1,5]，段为 [1,3],[4,6],[7,9]；low 在遇到 2 时重置。查 [1,8] 用段 ST 查前两段，再与 low[8] 取 min。 [Task 4]
+- ST 建在段最小值而非原数组上；各值出现次数 t_x 满足 Σt_x=N，故 Σt_x log t_x≤N log N。查询左端必须是某个 x 的位置。 [Task 4]
+
+## Failures and how to do differently
+
+- `sum[lst[i]]` 混用位置和询问编号；未初始化 res、先覆盖 lst 均会错。测试 n=1,a=[1],询问[1,1]。 [Task 2]
+- 本地 18554 询问通过、随机满规模 2.17s 后用户仍反馈 TLE；不要声称已通过线上。 [Task 2]
+- 单说建表的 log 在 N log N 中不足以解释；应展示为何段数总和为 N、末尾残段如何处理。 [Task 4]
+- 最后一轮解释无用户确认，不宣称已理解。 [Task 4]
+
+# Task Group: P14347 灯训练中，用户在提示后推导三状态 DP，修正滚动数组、初态及异或段方向后通过，并要求按原题号归档。
+
+scope: P14347 algorithm tutoring debugging and archive; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: P14347 推导与调试
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-13T00-42-22-KQ0H-p14347_lamps_dp_debug_training_archive.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T09-05-29-01a1d25b-0290-70d0-8681-4c5bc5f3638b_01a1d270-2f83-7cd0-9cef-cd9233db3a5e.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d25b-0290-70d0-8681-4c5bc5f3638b)
+
+### keywords
+
+- P14347 推导与调试, derive and debug interval operation DP, P14347, JOISC 2019, 灯, Lamps, nung, 三状态DP, 区间赋值, 区间异或, 差分, 滚动数组, oi-training
+
+## Task 2: 原题号归档
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-13T00-42-22-KQ0H-p14347_lamps_dp_debug_training_archive.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T09-05-29-01a1d25b-0290-70d0-8681-4c5bc5f3638b_01a1d270-2f83-7cd0-9cef-cd9233db3a5e.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d25b-0290-70d0-8681-4c5bc5f3638b)
+
+### keywords
+
+- 原题号归档, record completed training under original problem ID, P14347, JOISC 2019, 灯, Lamps, nung, 三状态DP, 区间赋值, 区间异或, 差分, 滚动数组, oi-training
+
+## User preferences
+
+- 用户自行提出“所以异或可以全部放最后处理”，并逐步回答差分下界和开段条件；类似训练可让用户先完成局部推导。 [Task 1]
+- 用户发送 `[debug]` 和完整代码；按其实际状态编号检查，避免无谓改写代码风格。 [Task 1]
+- 用户说“过了，原题是 P14347，你总结记录到原题题号”→ 训练赛别名须关联原题号，避免按别名单独建重复记录。 [Task 2]
+
+## Reusable knowledge
+
+- 固定赋值后的 c，d=c xor b，最少异或次数为 d 的 1 段数 k。两端补 0 后有 2k 个差分点，一次异或只改变两个端点。 [Task 1]
+- 用户代码状态 0、1 表示赋值，2 表示保留。转移代价为 `(j != 2 && j != k) + (!pre && cur)`，pre/cur 为相邻位置与目标串异或后的位。 [Task 1]
+- `f[0][2]=0`，其余 INF；滚动层 `p=i&1`，上一层 `p^1`，答案取 `f[n&1]` 三态最小值。时间 O(n)，DP 空间 O(1)。 [Task 1]
+- 本地修正版通过 6 组附带样例和 4 组额外测试，用户随后反馈通过。 [Task 1]
+- 本次更新 `outputs/训练记录.md`、`outputs/训练档案.md`，新增 `outputs/复盘/2026-11-13-P14347-灯.md`。可先读 `outputs/模板/单题复盘.md` 和现有最近记录。 [Task 2]
+- 原题 https://www.luogu.com.cn/problem/P14347 标题为 `[JOISC 2019] 灯 / Lamps`，训练名为《百年好合》（nung）。 [Task 2]
+- 归档区分提示后 AC 与独立掌握，未记录用时和独立重做时明确保留未知状态。`rg -n 'P14347'` 验证关联记录，`git diff --check` 本次通过。 [Task 2]
+
+## Failures and how to do differently
+
+- `f[2][3]` 使用 `f[i][j]` 越界；核对读写及最终答案的层下标。 [Task 1]
+- 空前缀赋值态不能初始化为 0，否则首段赋值免费。 [Task 1]
+- `!cur && pre` 没有右端哨兵会漏掉末尾 1 段；改为 `!pre && cur`，用单点 `a=0,b=1` 检查。 [Task 1]
+
+# Task Group: P12445 提示后完成并 AC；关键实现错误为容斥零列漏算和三项乘法溢出，已写入训练档案。
+
+scope: P12445 DP 推导、代码调试与训练复盘; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: DP 推导与初始化
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-14T06-58-41-lSS6-p12445_layered_dp_debug_training_record.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T15-02-15-01a1d8d9-e547-75e0-b493-4d341572d7ca_01a1e850-3d42-7ed3-9989-b5a43183332c.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d8d9-e547-75e0-b493-4d341572d7ca)
+
+### keywords
+
+- DP 推导与初始化, 检查三层前缀 DP 和合并边界, P12445, 数好图, Promet, inclusion-exclusion, h, f, g, H_i, C++, brute force, 训练记录, 单题复盘
+
+## Task 2: C++ WA 调试
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-14T06-58-41-lSS6-p12445_layered_dp_debug_training_record.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T15-02-15-01a1d8d9-e547-75e0-b493-4d341572d7ca_01a1e850-3d42-7ed3-9989-b5a43183332c.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d8d9-e547-75e0-b493-4d341572d7ca)
+
+### keywords
+
+- C++ WA 调试, 核查既有实现并对拍, P12445, 数好图, Promet, inclusion-exclusion, h, f, g, H_i, C++, brute force, 训练记录, 单题复盘
+
+## Task 3: 记录训练结果
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-14T06-58-41-lSS6-p12445_layered_dp_debug_training_record.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\17\rollout-2026-11-17T15-02-15-01a1d8d9-e547-75e0-b493-4d341572d7ca_01a1e850-3d42-7ed3-9989-b5a43183332c.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d8d9-e547-75e0-b493-4d341572d7ca)
+
+### keywords
+
+- 记录训练结果, 更新训练记录、档案与单题复盘, P12445, 数好图, Promet, inclusion-exclusion, h, f, g, H_i, C++, brute force, 训练记录, 单题复盘
+
+## User preferences
+
+- 用户以 `[debug]` 附完整代码，适合直接核对已有转移与实现，给出最小反例和局部修复。 [Task 2]
+- 用户说“过了，总结记录吧”后，应实际更新现有训练文件，保留提示依赖、具体错误、用时和重做状态；未记录的用时不编造。 [Task 3]
+
+## Reusable knowledge
+
+- R 为从 1 可达的点集，S 为 R 中能到 n 的点集。固定 R、S 后将边分三层独立计数；S 内用零出度容斥。合并时强制 n 加入 R 和 S，不能直接使用包含末点未加入分支的普通前缀值。 [Task 1]
+- h[1][0]=1，h[1][1]=−1 mod P；首点无需入边但仍参与零出度容斥。f[0][0]=g[0][0]=1 时须约束首点加入。 [Task 1]
+- ans_i=H_i sum_{j=i}^n 2^(n−j) f[n−1][j−1] g[j−1][i−1]，i≥2；ans_1=0，ans_0=2^binom(n,2)−sum_{i≥1}ans_i。 [Task 1]
+- h 循环从 j=1 开始会漏推 h[i][0] 及其对 t[i+1] 的贡献。n=2 应输出 `1 0 1`，原代码输出 `2 0 0`；先手算 H_2=1。 [Task 2]
+- 三个模 P 因子连乘前需中途取模：`pw[n-j] * f[n-1][j-1] % P * g[j-1][i-1]`。负数余数仅在 `<0` 时加 P。 [Task 2]
+- 修正版用 C++17 编译后，Python 穷举 n=2..6 所有边集逐项对拍通过；n=2000 检查答案总和、范围及 ans[0]==ans[2] 通过。用户随后反馈 AC。 [Task 2]
+- 先读 `outputs/模板/单题复盘.md`、`outputs/训练记录.md`、`outputs/训练档案.md` 和近期复盘。此次新增 `outputs/复盘/2026-11-17-P12445-数好图.md` 并更新两份索引。 [Task 3]
+- 复盘区分用户独立推导、提示给出的关键观察与代码调试；此次记为提示后 AC，尚无独立重做记录。用 `git diff --check`、`git status --short` 和 `rg` 验证写入。 [Task 3]
+
+# Task Group: P10441 锦标赛翻边构造提示后 AC，定位多测答案矩阵残留，并按项目格式记录推导与训练结果。
+
+scope: P10441 constructive tournament cycles and training review; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: P10441 构造与调试
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-14T07-25-11-26dU-p10441_tournament_greedy_debug_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\14\rollout-2026-11-14T17-02-48-01a1d8f2-2ac4-72d1-8e61-bca07fbca476_01a1d94b-88f5-7393-9a84-6d3d18e66b84.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d8f2-2ac4-72d1-8e61-bca07fbca476)
+
+### keywords
+
+- P10441 构造与调试, 构造指定三元环数并检查证明及 C++ 实现, P10441, 乒乓球, tournament, 三元环, 出度, 贪心, ans, 多测, oi-training, 训练记录
+
+## Task 2: AC 后训练记录
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-14T07-25-11-26dU-p10441_tournament_greedy_debug_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\14\rollout-2026-11-14T17-02-48-01a1d8f2-2ac4-72d1-8e61-bca07fbca476_01a1d94b-88f5-7393-9a84-6d3d18e66b84.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1d8f2-2ac4-72d1-8e61-bca07fbca476)
+
+### keywords
+
+- AC 后训练记录, 按项目规范写训练记录与单题复盘, P10441, 乒乓球, tournament, 三元环, 出度, 贪心, ans, 多测, oi-training, 训练记录
+
+## User preferences
+
+- 用户问“怎么证明这样贪心能做到三元环数的上限？”→ 对构造题要补齐上限证明，不只给算法。 [Task 1]
+- 用户问“到这里就完成思考可以开始写了吗”→ 写代码前明确检查证明是否完整。 [Task 1]
+- 用户贴 `[debug]` 完整代码→ 给出具体错误、反例及最小修改。 [Task 1]
+- 用户明确说“过了，总结记录吧”→ 更新仓库中的训练文件，保留推导来源和调试经历，而非只回复总结。 [Task 2]
+
+## Reusable knowledge
+
+- 非环三元组有唯一胜两场的点，环数为 C(n,3)−ΣC(d_i,2)。翻转 u→v 增量为 d_u−d_v−1。 [Task 1]
+- 按 u 递增、v 递减扫描。此前每行仅给后缀增加出度，所以 d_{v−1}−d_v≤1，向左增量每步最多下降 1；且 Δ(u+1)≤0，超过剩余量 r 时可继续寻找恰好 r 的边，不翻跳过的边。 [Task 1]
+- 总出度固定，度数 a≥b+2 时向低度点转移 1 可使 ΣC(d_i,2) 减少 a−b−1。完整贪心翻转距离 v−u>floor(n/2) 的边，终态出度均衡，达到上限。完整归纳见单题复盘。 [Task 1]
+- 先读 `outputs/模板/单题复盘.md` 与近期记录；本次更新 `outputs/训练记录.md`、`outputs/训练档案.md` 并新增单题复盘。 [Task 2]
+- 区分独立观察、提示后推导、代码调试；AC 来自用户反馈，用时未记录，未独立重做不标记掌握。 [Task 2]
+
+## Failures and how to do differently
+
+- 原代码多测只重置 d，ans 中的 1 残留。每次内层循环判断前执行 ans[j][i]=0。复现输入 `2\n3 1\n3 0\n`。用户随后反馈“过了”。 [Task 1]
+
+# Task Group: P10197 区间状压 DP 调试与训练复盘；用户提示后 AC，关键检查是空区间不可达、分段哨兵和容量断点证明。
+
+scope: oi-debug-p10197; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: P10197 调试
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-17T08-32-07-tojm-p10197_debug_and_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T21-11-14-01a1e8a2-8658-7e60-8798-73f1d2088208_01a1eec8-6d1b-7af2-869d-6c3452db596b.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1e8a2-8658-7e60-8798-73f1d2088208)
+
+### keywords
+
+- P10197 调试, debug existing C++ interval subset DP, P10197, Minimum Sum of Maximums, debug, interval DP, bitmask, f, g, w(S), oi-training, AC
+
+## Task 2: AC 后训练记录
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-17T08-32-07-tojm-p10197_debug_and_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T21-11-14-01a1e8a2-8658-7e60-8798-73f1d2088208_01a1eec8-6d1b-7af2-869d-6c3452db596b.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1e8a2-8658-7e60-8798-73f1d2088208)
+
+### keywords
+
+- AC 后训练记录, record P10197 training review, P10197, Minimum Sum of Maximums, debug, interval DP, bitmask, f, g, w(S), oi-training, AC
+
+## User preferences
+
+- 用户以 `[debug]` 提交代码；项目 AGENTS.md 明确要求保留原思路、最小修改。若做法不正确，指出具体原因或反例后停止，不擅自换做法。 [Task 1]
+- `[teach]` 一次一个提示；用户常先自行推导，确认时须检查定义、证明和复杂度，不能顺从错误结论。 [Task 1]
+- 用户说“过了，总结记录吧”；完成后同步训练记录、档案与单题复盘。 [Task 2]
+
+## Reusable knowledge
+
+- P10197 的 g 允许从排序候选区间选取元素填满段集合，f 强制两端属于同段；w(S)=Σlen_i。消除交叉及最小已选编号和的论证支持按容量切分，断点为 l+w(S)-1。 [Task 1]
+- 时间 O(m²3^q)，空间 O(m²2^q)，q 为非空段数，m 为可移动元素数。可移动元素总和单独加；零长度段的固定边单独统计。 [Task 1]
+- 本地编译命令：`& 'C:/TDM-GCC-64/bin/g++.exe' -std=c++17 -O2 -Wall -Wextra main.cpp -o main.exe`。修正版与对拍脚本位于 `C:/Users/605/Documents/Output/P10197-debug-20261119/`。 [Task 1]
+- 记录文件为 `outputs/训练记录.md`、`outputs/训练档案.md`、`outputs/复盘/2026-11-19-P10197-Minimum-Sum-of-Maximums.md`。 [Task 2]
+- 本题记录为提示后 AC，含代码调试。用户自行提出部分结构及 f/g 转移，消除交叉和容量断点证明有助手提示；用时未记录，未独立重做，不标记掌握。 [Task 2]
+
+## Failures and how to do differently
+
+- 原代码漏遍历 n+1、未更新 lst、R 写成 min。遇到每个固定点都更新 lst，包括连续固定点。 [Task 1]
+- g 的空候选区间非空集合必须为 INF，否则默认零值污染转移；空集合为 0。枚举候选区间上限用 m 而非 n。 [Task 1]
+- 拆分应枚举非空真子集并与已有值取 min，不能直接覆盖。检查单点公式中的 L/R 参数及哨兵值、整数溢出。 [Task 1]
+- 本地 288 组核对及 n=300 边界通过；用户后续反馈 AC，未读取线上评测记录。 [Task 1]
+- 不因用户反馈 AC 推定独立完成或已掌握；不虚构用时和提交记录。复盘应保留具体卡点和实现错误。 [Task 2]
+
+# Task Group: Arknights alt-account operator selection under current-investment permanent ATK buff constraints; verify unlocks and recipient eligibility.
+
+scope: arknights_permanent_attack_buff_roster; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA Arknights Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Permanent attack buffer selection
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-18T10-00-39-TVRm-arknights_alt_roster_permanent_attack_buff.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA Arknights Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\18\rollout-2026-11-18T18-00-39-01a1ee19-efd5-7602-99a1-13c2699a3788.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1ee19-efd5-7602-99a1-13c2699a3788)
+
+### keywords
+
+- Permanent attack buffer selection, Find owned operator giving ≥5% or ≥41 ATK without further investment, 明日方舟, 小号, own, elite, potential, 常态加攻, 阿米娅, 杜宾, 波登可, PRTS
+
+## User preferences
+
+- User: “这是我小号的干员数据，注意和大号区分” → never mix main and alt rosters. [Task 1]
+- User: “不用提升练度也能常态提供” → evaluate currently unlocked effects, not future upgrades or temporary buffs. [Task 1]
+- User: “没升变，有别的吗” → do not infer class conversion unlocked from elite/level alone. [Task 1]
+- User: “要给六星近卫加攻” → verify recipient rarity and class restrictions before suggesting buffers. [Task 1]
+
+## Reusable knowledge
+
+- Parse attachment JSON with PowerShell `Get-Content -LiteralPath $path -Raw | ConvertFrom-Json`; filter `Where-Object own` and select `name,elite,level,potential` to avoid huge truncated outputs. [Task 1]
+- PRTS: https://prts.wiki/w/剑兔 confirms Guard Amiya requires JT8-2; E2 talent gives deployed global +7% ATK/DEF, but user had not unlocked conversion. [Task 1]
+- https://prts.wiki/w/杜宾 : E1 talent only buffs three-stars, so not applicable to six-star Guards; roster E0 Lv1 potential 6. [Task 1]
+- https://prts.wiki/w/波登可 : E1 talent only buffs Supporters; roster E0 Lv1 potential 2. Neither meets current conditions. [Task 1]
+
+## Failures and how to do differently
+
+- Initial recommendation relied on an unknown unlock. Ask or flag unlock requirements explicitly. [Task 1]
+- Search results were noisy and numerous; intersect owned roster with relevant talent effects and inspect elite/target conditions. Do not treat damage multipliers, self buffs, temporary skills or debuffs as permanent ATK buffs. [Task 1]
+- Assistant found no other qualifying option but did not establish exhaustive verification; retain uncertainty rather than asserting impossibility. [Task 1]
+
+# Task Group: P3721 单旋提示后 AC，差分树状数组端点调试及训练复盘流程。重点是不要把子树根当作子树键值边界，记录时区分提示后完成和独立掌握。
+
+scope: P3721 单旋推导与代码调试、AC 后归档; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: P3721 单旋 debug
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-21T07-26-00-aGwm-p3721_single_rotation_debug_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\21\rollout-2026-11-21T16-12-05-01a1fcff-6b45-74d0-98ec-24411e18ce4e_01a1fd29-9c12-7193-b006-32899c0ca0a0.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1fcff-6b45-74d0-98ec-24411e18ce4e)
+
+### keywords
+
+- P3721 单旋 debug, 调试用户基于父子指针、set、差分树状数组的单旋实现, P3721, 单旋, BST, set, 差分树状数组, fa, ch, 离散化, oi-training, 训练复盘
+
+## Task 2: 训练复盘归档
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-21T07-26-00-aGwm-p3721_single_rotation_debug_training_review.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\21\rollout-2026-11-21T16-12-05-01a1fcff-6b45-74d0-98ec-24411e18ce4e_01a1fd29-9c12-7193-b006-32899c0ca0a0.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a1fcff-6b45-74d0-98ec-24411e18ce4e)
+
+### keywords
+
+- 训练复盘归档, 用户反馈 AC 后总结记录, P3721, 单旋, BST, set, 差分树状数组, fa, ch, 离散化, oi-training, 训练复盘
+
+## User preferences
+
+- 用户先自行推导“只有 x 原来的右子树深度都减一，其他点深度不变”，再询问维护方式 -> 沿已有推导核对实现，不必另起一套算法。 [Task 1]
+- 用户以 `[debug]` 提交完整代码 -> 此阶段重点是定位具体错误，尽量保留原代码结构。 [Task 1]
+- 用户说“过了，总结记录吧” -> 写入项目已有复盘、训练记录和训练档案，不仅口头总结。 [Task 2]
+
+## Reusable knowledge
+
+- 插入父亲是前驱、后继中较深者。相邻键若无祖先关系，则 LCA 键值严格介于二者之间，矛盾。 [Task 1]
+- 删除非根最小值 x，p=fa[x]，只有排名 `(x,p)` 内现存节点深度减一：`modify(x+1,-1); modify(p,1);`。最大值对称：`modify(p+1,-1); modify(x,1);`。 [Task 1]
+- 根删除须让唯一孩子接任、父亲清零，所有剩余节点深度减一。旋转目标已是根时仍输出 1；删除需同步从 set 移除。 [Task 1]
+- 修正版通过 C++17 编译、128×800 随机操作对拍与 100000 操作链形测试；用户反馈线上通过。复杂度 O(m log m)，空间 O(m)。 [Task 1]
+- 本次写入 `outputs/复盘/2026-11-23-P3721-单旋.md`、`outputs/训练记录.md`、`outputs/训练档案.md`，用 rg 验证。 [Task 2]
+- 记录用户自主推导、助手补充证明和实现错误的区别。本题为提示后完成含调试；用时未记录，尚无独立重做记录，不标记已掌握。 [Task 2]
+- 项目模板 `outputs/模板/单题复盘.md`；技能入口 `.agents/skills/oi-training/SKILL.md`。项目规则要求正常训练发现 WA/反例后先报告等待决定，不自动改解法。 [Task 2]
+- 测试及编译产物放 `C:/Users/605/Documents/Output`，不要放进 Codex 项目目录。 [Task 2]
+
+## Failures and how to do differently
+
+- `ch[N][0]` 越界，改 `ch[N][2]`。 [Task 1]
+- 不能将子树根编号当作子树的最小/最大排名。反例插入 `8,1,4,2` 后删 `1`，从右儿子 `4` 更新会漏掉 `2`。 [Task 1]
+- 根分支提前 continue 易漏输出、st.erase、接任根和深度更新，逐分支检查。 [Task 1]
+
+# Task Group: MAA 已有肉鸽探索接管问题；用户纠正应查 Roguelike 而非 maa-battle，配置显示识别失败可能自动弃局，接管建议未实测。
+
+scope: maa_roguelike_resume; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA Arknights Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: 从已有肉鸽局中途接管
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-23T03-36-17-WeKz-maa_roguelike_mid_run_takeover.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA Arknights Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T11-36-17-01a20679-d5d0-7981-8530-5f7caacf4dbf.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a20679-d5d0-7981-8530-5f7caacf4dbf)
+
+### keywords
+
+- 从已有肉鸽局中途接管, 查明 MAA 如何接手而不放弃现有探索, MAA, Roguelike, 自动肉鸽, 继续探索, ExitThenAbandon, Stages, maa-battle
+
+## User preferences
+
+- 用户说「不用看 maa-battle 了，这里面只有自动作战」→ 肉鸽问题直接查 Roguelike 配置，别走 Copilot/Fight 流程。 [Task 1]
+- 用户说「已有探索会直接放弃。我如何让它从中途启动」→ 优先保住当前局，明确弃局风险，不把重开当作答案。 [Task 1]
+
+## Reusable knowledge
+
+- 本机资源目录 `D:/MAA-Arknights-Assistant/resource/tasks/Roguelike/`；先查 `base.json` 的 `Roguelike@Begin`，再查对应主题 JSON 的 `@Stages_default`、`@Stages`、`@Continue` 覆盖。 [Task 1]
+- `Begin` 的识别候选含 `Stages#next`，也含 `ExitThenAbandon`、`Abandon`；主题 `@Stages` 的 `onErrorNext` 可指向弃局。因此地图可识别不代表安全保证。 [Task 1]
+- 助手基于配置建议手动继续探索并停在可选下一节点的路线图，选正确主题、刷等级、只启用自动肉鸽；没有实机验证。 [Task 1]
+
+## Failures and how to do differently
+
+- 未验证防弃局开关或当前局接管成功。用户若不能接受弃局风险，先核查主题识别及失败分支，不要直接启动。 [Task 1]
+- 初次读 `.agents/skills/maa-battle/SKILL.md` 只获得普通战斗信息，用户明确要求停止该路径。 [Task 1]
+
+# Task Group: OI 股票题按指定路线线性化并通过 63972 组对拍；正睿 2246 四题溯源未找到可核实出处。
+
+scope: oi-code-optimization-and-problem-sourcing; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: 股票线性化
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T05-53-07-FCuZ-oi_stock_linear_optimization_and_problem_sourcing.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\25\rollout-2026-11-25T13-58-18-01a21143-d44d-7a33-b4ed-99946884b331_01a21148-932c-72e1-bc9a-7c4c3fa4b491.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a21143-d44d-7a33-b4ed-99946884b331)
+
+### keywords
+
+- 股票线性化, stock O(n) optimization, stock.cpp, lim, monotonic deque, sparse table, prefix buckets, ZROI 2246, Luogu, QOJ, OEIS
+
+## Task 2: 正睿四题原题查找
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T05-53-07-FCuZ-oi_stock_linear_optimization_and_problem_sourcing.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\25\rollout-2026-11-25T13-58-18-01a21143-d44d-7a33-b4ed-99946884b331_01a21148-932c-72e1-bc9a-7c4c3fa4b491.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a21143-d44d-7a33-b4ed-99946884b331)
+
+### keywords
+
+- 正睿四题原题查找, identify original sources of ZROI contest 2246 problems, stock.cpp, lim, monotonic deque, sparse table, prefix buckets, ZROI 2246, Luogu, QOJ, OEIS
+
+## User preferences
+
+- 用户说“你把这个改成线性的”，并指定用一次扫描计算 l 能到的最大右端点替代 ST check；按现有算法局部改造。 [Task 1]
+- 用户说“离散化的排序和二分改成直接加一个偏移量将最小值修正到 1”；保留分桶并用平移直接寻址。 [Task 1]
+- 用户说“你找找这四道题的原题”→ 输出真正对应的来源链接，不能把相似题当原题。 [Task 2]
+
+## Reusable knowledge
+
+- `lim[l]` 用维护最大最小值的两个单调队列线性求出，主循环用 `lim[t] < i` 判极差超限。 [Task 1]
+- 前缀涨跌值相邻差为 -1/0/1，平移 `x[i] += 1-mn` 后桶号在 [1,n]，可直接查 `x[i]±r`。 [Task 1]
+- 对拍同时检查 lim 和最终答案；63972 组通过，n=10^6 严格递减测试约 0.25 秒。 [Task 1]
+- 比赛页 https://www.zhengruioi.com/contest/2246 列出 A 幸运数 3757、B 股票 3758、C 优秀数 3759、D 图腾 3760；可读 `/problem/编号?cid=2246` 获取完整定义和样例。 [Task 2]
+- C 的特征是相邻十进制数位绝对差序列回文；OEIS A086918、A328996 是相关线索，但存在额外条件，未确认同源。 [Task 2]
+
+## Failures and how to do differently
+
+- 泛搜股票、数字和等词噪声很大。应以完整数学条件、样例及数据范围核对候选；本次未确认任何原题，不应把未找到等同于正睿原创。 [Task 2]
+
+# Task Group: 中文 OI 算法交互训练；用户常要求继续下一题，能主动推导，遇到细节时询问指针、边界与不变量。保留按需讲解与简答偏好。
+
+scope: interactive competitive programming training; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: 四边形不等式
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 四边形不等式, 四边形不等式适用实例, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 2: 隐式 Treap
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 隐式 Treap, G6 FHQ Treap 文艺平衡树, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 3: 可重集合
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 可重集合, FHQ 按值插入删除, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 4: bitset DP
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- bitset DP, F8 互斥选择转移, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 5: 区间贪心
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 区间贪心, E2 最少选点与前驱并查集, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 6: 矩阵构造
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 矩阵构造, E5 相邻 2x2 翻转, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## Task 7: 贡献法 DP
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-25T08-15-22-1jus-oi_training_fhq_bitset_greedy_contribution_dp.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\27\rollout-2026-11-27T20-15-48-01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4_01a21cee-e612-7171-8cb3-430b9d73033a.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a211c6-0e34-7ce3-8e5d-7953c8d3b5e4)
+
+### keywords
+
+- 贡献法 DP, B5 平方差与绝对差贡献, FHQ Treap, split, merge, 文艺平衡树, bitset, Knuth, 区间贪心, 贡献法DP, 树状数组
+
+## User preferences
+
+- 用户说“不讨论这个证明了，你告诉我有哪些满足四边形不等式的东西” -> 明确换方向时停止证明追问，直接给分类、例子和条件。 [Task 1]
+- 用户问“Q 接回去，怎么 merge 保持平衡性” -> 解释固定随机优先级如何决定根及期望复杂度。 [Task 2]
+- 用户问“然后呢，文艺怎么做” -> 将 split、打标记、merge 串成完整流程。 [Task 2]
+- 用户问“那键值怎么处理，是不是也要翻转” -> 明确区分 val、pri、中序排名和 rev。 [Task 2]
+- 用户问“那还是要从上往下找到需要 split 的位置是吗” -> 说明 split 本身就是沿根到边界递归，回溯接儿子和更新大小。 [Task 3]
+- 用户明确说“回答是或否” -> 只答是或否，不附解释。 [Task 5]
+- 用户多次问“接下来做什么”“还有什么吗”，并逐步回答推导问题 -> 延续具体练习、一次问一个关键点的节奏；用户改为索要直接答案时切换。 [Task 7]
+
+## Reusable knowledge
+
+- 四边形不等式和 Knuth 所需包含单调性分开检查；负数区间和满足四边形等式但未必包含单调。 [Task 1]
+- `split(u,k)` 在 k>s 时右侧取 `k-s-1`，接回 P 返回 `(u,Q)`。以 k=s+1 检查边界。 [Task 2]
+- 区间翻转：两次 split，交换 B 的左右儿子，`rev ^= 1`，再 merge；递归和输出时下传。val、pri、sz 不变；若维护最大子段和，交换 pre/suf，sum/best 不变。 [Task 2]
+- 按值 split 一次得到 <=x 和 >x，插入新节点后顺序合并。删除单节点时丢弃目标节点而不是剩余树；按排名切出 P 后合并 A、Q。 [Task 3]
+- `f |= (f << a[i]) | (f << b[i]);` 从旧状态同时取两个选择；连续两次 |= 会非法组合 a+b。总机器字复杂度 `O(n ceil((V+1)/w))`。 [Task 4]
+- 按右端点排序补最靠右未选点。`fa[p]=find(p-1)` 删除点，`find(r_i)` 查不超过右端点的可用点，0 为哨兵。 [Task 5]
+- 每行每列奇偶性为不变量；若全偶，按行扫描以当前 1 为左上角翻转，最后用行列偶性证明边界全零。 [Task 6]
+- 平方差展开维护 `sum f_j`、`sum a_j f_j`、`sum a_j² f_j`，先算 f_i 再更新。 [Task 7]
+- 绝对差按值分组；按下标扫描，离散化后树状数组维护前两种和，右侧用总和减左侧，O(n log n)。 [Task 7]
+
+# Task Group: P18116 从 ST 二分到单调栈单 log；用户重视真实码风、指定算法与实际满数据计时。
+
+scope: competitive-programming-p18116; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: ST 表实现与码风
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st_monostack_single_log.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a22aa4-0146-7c73-ba86-992546846a00)
+
+### keywords
+
+- ST 表实现与码风, P18116 ST 表二分与满数据测试, P18116, brave, ST, 单调栈, 单log, st1, st2, query1, query2, CKK, 对拍, C++17, TDM-GCC
+
+## Task 2: 赛时代码性能诊断
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st_monostack_single_log.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a22aa4-0146-7c73-ba86-992546846a00)
+
+### keywords
+
+- 赛时代码性能诊断, 对比赛时代码与旧版运行时间, P18116, brave, ST, 单调栈, 单log, st1, st2, query1, query2, CKK, 对拍, C++17, TDM-GCC
+
+## Task 3: 满数据单独复测
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st_monostack_single_log.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a22aa4-0146-7c73-ba86-992546846a00)
+
+### keywords
+
+- 满数据单独复测, 只测赛时代码满数据, P18116, brave, ST, 单调栈, 单log, st1, st2, query1, query2, CKK, 对拍, C++17, TDM-GCC
+
+## Task 4: 评测机时间估算
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st_monostack_single_log.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a22aa4-0146-7c73-ba86-992546846a00)
+
+### keywords
+
+- 评测机时间估算, i7-8700K 时间推测, P18116, brave, ST, 单调栈, 单log, st1, st2, query1, query2, CKK, 对拍, C++17, TDM-GCC
+
+## Task 5: 单调栈单 log
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-30T04-08-41-45W0-p18116_st_monostack_single_log.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\30\rollout-2026-11-30T12-08-58-01a22aa4-0146-7c73-ba86-992546846a00_01a22aa4-43cf-7b60-8f0b-e2b4e5414ed0.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a22aa4-0146-7c73-ba86-992546846a00)
+
+### keywords
+
+- 单调栈单 log, 按用户指定跳点思路改写 P18116, P18116, brave, ST, 单调栈, 单log, st1, st2, query1, query2, CKK, 对拍, C++17, TDM-GCC
+
+## User preferences
+
+- “st 表要开成 st1 st2” -> 双表独立全局数组。 [Task 1]
+- “query 不要传 st 数组” -> 用 `query1(l,r)`、`query2(l,r)` 直接访问全局表。 [Task 1]
+- “造一个满数据测一下时间，另外测一下大样例” -> 生成合法极限数据，核对答案并报告本机计时。 [Task 1]
+- 用户说“为什么跑了 3s，我赛场上是 900ms”，后续提供完整赛时代码 -> 优先用同输入同编译参数实测解释，不归因于未经验证的机器差异。 [Task 2]
+- “不用比较了，再测测满数据” -> 停止其他比较，仅按要求复测。 [Task 3]
+- 用户要求“推测评测机上的时间” -> 给范围并说明假设。 [Task 4]
+- “把这个代码改成单 log，思路是单调栈预处理……” -> 沿用户赛时代码改，不擅自替换整体方法。 [Task 5]
+
+## Reusable knowledge
+
+- 项目规则要求中文、1-indexed 全局数组、短变量名、`init()`/`solve()`/`main()`、少宏、沿用现有代码风格。编译产物和测试数据统一放 `C:/Users/605/Documents/Output`，不要放 Codex 项目内。 [Task 1]
+- P18116 ST 基数组为 `a[i]-sum[i-1]` 和 `a[i]+sum[i]`，区间最大值可判定向右/左连续击败条件。 [Task 1]
+- `contest.cpp` 是用户给出的赛时代码备份，`compare_contest.py` 复用 `diagnose.py` 的 Windows CPU 计时及答案检查。交错运行三轮取中位数。 [Task 2]
+- `brave10` 用户版 1.388 s 对旧版 3.146 s；满数据 1.609 s 对 4.292 s。插桩二分次数不足以解释全部差距，不能把次数差当唯一原因。 [Task 2]
+- `full.in` 为两组，第一组 n=q=500000，合计 N=Q=600000；构造每次询问多段折返。用户版三次墙钟 1.594、1.576、1.596 s，600000 答案均匹配。 [Task 3]
+- i5-12500 上完整程序 CPU 1.812 s，模拟读写 0.719 s；可作粗略拆分基线。 [Task 4]
+- 右侧单调栈找最近严格更大的 `a[j]-sum[j-1]`，左侧找最近严格更大的 `a[j]+sum[j]`；等值需弹栈。跳点前可用前缀和批量加攻击力。 [Task 5]
+- 跳点攻击力增长至少翻倍，沿同方向原链继续跳，总跳数 O(log A)；起点定位及最后按时间截断另有 O(log n) 二分。 [Task 5]
+- `brave_single.cpp` 通过 10 组样例、54000 随机询问和 600000 满数据答案检查；本机中位数分别 brave10 0.828 s、full 0.763 s。 [Task 5]
+
+## Failures and how to do differently
+
+- 拆表及去掉数组参数并未显著加速；汇编显示 `-O2` 内联。不要假设此类改动一定降低常数。 [Task 1]
+- 本机无可用 WSL，未在 8700K 上测试。Geekbench 单核比值不能保证算法、内存、编译器和系统的实际耗时比例。 [Task 4]
+
+# Task Group: Codex Desktop stuck-thinking investigation: local read-only SQLite logs revealed 429 sampling retries despite active thread status.
+
+scope: diagnose_codex_stuck_thinking; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-12-02\s; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Inspect active stuck thread
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-02T07-56-29-K8cZ-codex_stuck_thinking_429_retry_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-12-02\s, rollout_path=C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T15-56-52-01a235c1-48f3-7e23-aea7-e82bbb5f3115_01a235c1-a2f9-7d02-aea3-6ae064e19815.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a235c1-48f3-7e23-aea7-e82bbb5f3115)
+
+### keywords
+
+- Inspect active stuck thread, Identify why a live Codex thread appears stuck, Codex, 正在思考, 429 Too Many Requests, logs_2.sqlite, responses_retry, sampling, PowerShell
+
+## Task 2: Inspect retry logs
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-02T07-56-29-K8cZ-codex_stuck_thinking_429_retry_diagnosis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-12-02\s, rollout_path=C:\Users\605\.codex\sessions\2026\12\02\rollout-2026-12-02T15-56-52-01a235c1-48f3-7e23-aea7-e82bbb5f3115_01a235c1-a2f9-7d02-aea3-6ae064e19815.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a235c1-48f3-7e23-aea7-e82bbb5f3115)
+
+### keywords
+
+- Inspect retry logs, Determine cause after repeated resends fail, Codex, 正在思考, 429 Too Many Requests, logs_2.sqlite, responses_retry, sampling, PowerShell
+
+## User preferences
+
+- User asked “为什么经常有对话卡在正在思考，现在就有一个” -> inspect the live incident when possible rather than giving only generic causes. [Task 1]
+- User corrected “多次重新发送无效，你尝试排查原因” -> actively investigate logs and report concrete evidence after generic remedies fail. [Task 2]
+
+## Reusable knowledge
+
+- `mcp__codex_app__list_threads({limit:50})` identified active threads; `read_thread` provides turn details, while `wait_threads` with `timeoutMs:0` takes an immediate snapshot. Active/inProgress without assistant output is not proof of ongoing generation. [Task 1]
+- Windows installation had `%USERPROFILE%\.codex\logs_2.sqlite`. Python `sqlite3.connect('file:'+p.replace('\\','/')+'?mode=ro', uri=True)` opens read-only; inspect `sqlite_master` for schema first. [Task 2]
+- Query `SELECT ts,target,feedback_log_body FROM logs WHERE thread_id=? AND level IN ('WARN','ERROR') AND ts>? ORDER BY id DESC LIMIT 25`. Filter by target/turn ID and inspect error suffixes to avoid enormous repeated trace prefixes. [Task 2]
+- Observed `codex_core::responses_retry`, `stream disconnected - retrying sampling request`, `last status: 429 Too Many Requests`. Planned waits of 148–363 seconds explained apparent hangs. One earlier turn eventually completed after ~106 seconds. [Task 2]
+- When a scheduled retry is visible, explain its approximate time and avoid interrupting the target thread without permission. Check usage or try another available model if persistent; outcome depends on restriction scope. [Task 2]
+
+## Failures and how to do differently
+
+- Status inspection alone left the cause ambiguous. If retries fail, pivot directly to local warning logs rather than repeatedly advising resend or network changes. [Task 1]
+- Broad recent-log queries returned truncated output. Start with WARN/ERROR, thread ID and timestamp. [Task 2]
+- No structured error code was logged, so exact quota type and reset time remained unknown. Do not equate 429 with exhausted overall subscription or claim the retry will succeed. [Task 2]
+
+# Task Group: Chinese biology tutoring session progressing through immunology mechanisms and numbered reasoning exercises; final immunodiagnosis questions remain unanswered.
+
+scope: interactive_immunology_tutoring; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Interactive immunology practice
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-16T08-46-30-m0Dt-chinese_interactive_immunology_tutoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA WHK Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\12\18\rollout-2026-12-18T17-21-14-01a27e08-1ab9-7e33-a730-375a091ebb7f_01a28874-a214-7383-9031-fc74912f976c.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a27e08-1ab9-7e33-a730-375a091ebb7f)
+
+### keywords
+
+- Interactive immunology practice, interactive_immunology_tutoring, 免疫, 高中生物, IgE, Graves, HIV, HLA, 人工主动免疫, 人工被动免疫, 免疫诊断
+
+## User preferences
+
+- The user repeatedly responded to numbered questions in concise Chinese, explaining causal chains rather than just giving labels. Preserve the interactive feedback-and-next-question rhythm in this session. [Task 1]
+- The user answered application questions linking prior material (e.g. Graves disease and hormonal negative feedback, transplantation and HLA). Continue testing conceptual connections and correct specific wording without dismissing correct reasoning. [Task 1]
+
+## Reusable knowledge
+
+- Current stopping point: immunodiagnosis exercise distinguishing detection of viral antigen (甲) from virus-specific antibodies (乙). The user has not yet answered it. [Task 1]
+- Earlier discussion emphasized colloid osmotic pressure in edema, negative feedback not suppressing TSH-receptor-stimulating antibodies, and passive antivenom not creating immune memory. [Task 1]
+- WHO and NIH search results supported distinguishing untreated asymptomatic HIV infectiousness from sustained undetectable viral load on ART (no sexual transmission). [Task 1]
+
+## Failures and how to do differently
+
+- Do not infer that the final exercise was completed or that this session format is a confirmed global preference. [Task 1]
+- Avoid overgeneralizing simplified textbook statements: transplant rejection can include humoral responses, and antibody positivity alone cannot prove current infection. [Task 1]
+
+# Task Group: MuMu 透明化工具 virtrite 2；Qt 桥接解决透明无效及老板键恢复闪屏，用户已确认实际效果。
+
+scope: mumu_opacity_virtrite; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: MuMu 透明化
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-29T14-09-44-PIt9-mumu_virtrite_2_opacity_boss_key.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\10\29\rollout-2026-10-29T22-09-44-01a187fe-c9be-7710-8b3e-0da1cb4df187.jsonl.zst, updated_at=2026-12-23T08:07:27+00:00, thread_id=01a187fe-c9be-7710-8b3e-0da1cb4df187)
+
+### keywords
+
+- MuMu 透明化, 修复 MuMu 透明化无变化, MuMuPlayer, Qt5Widgets, QWidget::setWindowOpacity, WS_EX_LAYERED, Alpha=255, virtrite 2, boss key, flicker
+
+## Task 2: 恢复与命名
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-29T14-09-44-PIt9-mumu_virtrite_2_opacity_boss_key.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\10\29\rollout-2026-10-29T22-09-44-01a187fe-c9be-7710-8b3e-0da1cb4df187.jsonl.zst, updated_at=2026-12-23T08:07:27+00:00, thread_id=01a187fe-c9be-7710-8b3e-0da1cb4df187)
+
+### keywords
+
+- 恢复与命名, 修复多窗口 Ctrl+Shift+0 并命名, MuMuPlayer, Qt5Widgets, QWidget::setWindowOpacity, WS_EX_LAYERED, Alpha=255, virtrite 2, boss key, flicker
+
+## Task 3: 老板键无闪屏恢复
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-29T14-09-44-PIt9-mumu_virtrite_2_opacity_boss_key.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\10\29\rollout-2026-10-29T22-09-44-01a187fe-c9be-7710-8b3e-0da1cb4df187.jsonl.zst, updated_at=2026-12-23T08:07:27+00:00, thread_id=01a187fe-c9be-7710-8b3e-0da1cb4df187)
+
+### keywords
+
+- 老板键无闪屏恢复, 保持 MuMu 自带老板键恢复时的透明度, MuMuPlayer, Qt5Widgets, QWidget::setWindowOpacity, WS_EX_LAYERED, Alpha=255, virtrite 2, boss key, flicker
+
+## Task 4: 打包成品
+
+### rollout_summary_files
+
+- rollout_summaries/2026-10-29T14-09-44-PIt9-mumu_virtrite_2_opacity_boss_key.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\10\29\rollout-2026-10-29T22-09-44-01a187fe-c9be-7710-8b3e-0da1cb4df187.jsonl.zst, updated_at=2026-12-23T08:07:27+00:00, thread_id=01a187fe-c9be-7710-8b3e-0da1cb4df187)
+
+### keywords
+
+- 打包成品, 生成 virtrite 2 压缩包, MuMuPlayer, Qt5Widgets, QWidget::setWindowOpacity, WS_EX_LAYERED, Alpha=255, virtrite 2, boss key, flicker
+
+## User preferences
+
+- 用户说“尽量不要呼出窗口，需要时让我手动确认窗口状态” -> 后台操作，视觉验证请用户确认。 [Task 1]
+- 用户报告“完全没有变化”“是窗口闪屏” -> 不以 Win32 返回成功代替实际画面验证。 [Task 1]
+- 用户要求“要改成透明化设为 100%” -> 普通窗口明确写 Alpha=255，保留分层样式。 [Task 2]
+- 用户指定标题和托盘提示仅为 `virtrite 2`，不要附加快捷键文字。 [Task 2]
+- 用户澄清“mumu 自带的”“会变成完全不透明”；补回后仍反馈“闪一下，建议你修复这个问题” -> 需保证显示瞬间也保持透明。 [Task 3]
+- 用户说“那你生成压缩包” -> 交付实际 ZIP 下载链接。 [Task 4]
+
+## Reusable knowledge
+
+- 本机 MuMu 12 / Qt 5.15.6：直接外设窗口 alpha 读回成功但视觉无效；通过 GUI 线程桥接 Qt5Widgets 的 QWidget::find 和 setWindowOpacity 后用户确认半透明、刷新正常、不闪屏。 [Task 1]
+- 源码 `outputs\MuMuQtBridge.cpp`、`outputs\virtrite 2.cs`；桥接检测导出符号，版本不匹配应报错。 [Task 1]
+- 旧版 Vitrite 与新版快捷键可能冲突；用户确认退出旧版后才后台启动新版。用户确认两类窗口快捷键均正常。 [Task 2]
+- 定时补回能恢复但仍闪屏。最终桥接处理 WM_STYLECHANGING / WM_SHOWWINDOW / WM_PAINT 等，在显示和样式重置过程中保持透明；用户确认“正常，直接半透明显示，不闪了”。 [Task 3]
+- `Ctrl+Shift+0` 必须解除保持，避免阻止恢复 100%。 [Task 3]
+- ZIP 包含 EXE、同目录 MuMuQtBridge.dll 和中文使用说明；exe/DLL 解压流 SHA256 对比源文件均通过。 [Task 4]
+
+## Failures and how to do differently
+
+- 高频重设窗口样式造成闪屏，已停止；不要用作成品方案。 [Task 1]
+- 隐藏 MuMu 时 MainWindowHandle 可能为 0；枚举隐藏的 Qt 主窗口时须校验进程归属。不可见测试窗上的置顶断言曾失败，不能用它证明可见窗口置顶。 [Task 3]
+
+# Task Group: Minecraft historical version matching from gameplay memories; user wants feature-equivalent Java versions, not contemporaneous releases. Distinguish flat lighting from sudden darkness and intersect confirmed feature introduction bounds.
+
+scope: minecraft_historical_version_identification; 适用于该工作流及同类问题，具体实现和验证边界见下。
+applies_to: cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=按工作目录、版本及用户实际任务核对；具体结果以原验证范围为准。
+
+## Task 1: Match remembered Minecraft features to PE and Java versions
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-16T10-33-03-9Hi9-minecraft_pe_java_historical_version_matching.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\11\16\rollout-2026-11-16T19-07-01-01a1e3ea-e2bf-7902-b8ee-5b5831758849_01a1e409-f811-7f22-9166-3753544dbaad.jsonl.zst, updated_at=2026-12-23T08:07:27+00:00, thread_id=01a1e3ea-e2bf-7902-b8ee-5b5831758849)
+
+### keywords
+
+- Match remembered Minecraft features to PE and Java versions, Identify older Pocket Edition versions and their approximate Java gameplay equivalents, Minecraft, Pocket Edition, iOS, Java Edition, version parity, smooth lighting, observer, slime block, sticky piston, item frame, anvil
+
+## User preferences
+
+- User corrected “不是同期版本，而是对应的版本” -> compare feature sets rather than release dates. [Task 1]
+- User corrected “不是突然变黑…平滑光照是失效的，就是每格亮度完全相同” -> distinguish per-block flat shading from changes in skylight when sealing a room. [Task 1]
+- User asked “携带版 0.14.0 对应哪个 java” -> provide a direct approximate Java version, then explain exceptions. [Task 1]
+- User supplied “有侦测器和粘性活塞，活塞推动粘液块可以把村民弹起” -> treat specific remembered mechanics as lower bounds, not a single universal version mapping. [Task 1]
+
+## Reusable knowledge
+
+- Wiki histories consulted: PE 0.9.0 added infinite worlds, huge mushrooms and vines; PE 0.12.1 added anvils/enchanting tables; PE 0.14.0 added item frames and slime blocks; PE 0.15.0 added pistons, sticky pistons and observers. [Task 1]
+- Java 1.8 supports piston-driven slime launches; Java 1.11 adds observers. Earliest Java satisfying both is 1.11. PE 0.14.0 was assessed as approximately Java 1.7–1.8 for overworld gameplay, with 1.8 a single reference, not exact parity. [Task 1]
+- Only intersect clues as one version if user confirms they occurred together. Report earliest possible release, not a unique version unless evidence narrows it. [Task 1]
+
+## Failures and how to do differently
+
+- Lighting clue was initially misread as sudden darkness after roofing. User meant uniformly lit individual block faces with abrupt transitions at block boundaries. No precise PE patch for mushroom lighting was established; do not confidently date it from that clue. [Task 1]
+- Final result lacked user confirmation. Avoid treating conditional Eyes of Ender/red-bed clues as newly confirmed evidence. [Task 1]
 
 # Task Group: OI 项目规则、文件位置和 Git 大文件排除
 
@@ -246,77 +1329,6 @@ applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-05\b-n; reuse_rule=统计�
 
 - 原始 `//freopen` 命中不等于缺 I/O；应检查正确的输入输出调用和宏。C/C++ 行尾反斜杠会先拼接行，曾用 `g++ -E -P` 验证看似有效调用实际被注释吞掉。[Task 1]
 - 正则初筛易误判普通代码、循环嵌套和不可达分支；复核语义。Windows GCC 缺 `iconv.h` 的环境报错不能直接归咎选手；`signed main()` 合法。[Task 1]
-
-# Task Group: FileSync preference export and duplicate-project repair plus Codex missing-chat audit. Installed tested fixes; live duplicate deletion remained pending offline menu 12. Search historical titles and raw spans before declaring chats lost.
-scope: FileSync preference export and duplicate-project repair plus Codex missing-chat audit. Installed tested fixes; live duplicate deletion remained pending offline menu 12. Search historical titles and raw spans before declaring chats lost.
-applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong; reuse_rule=适用于此项目或工作流；版本、路径与时间敏感事实使用前核实。
-
-## Task 1: Preference upload failure (success)
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_duplicate_projects_chat_recovery.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\24\rollout-2026-12-24T16-53-34-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2a741-75ae-7a40-8e11-6ec0a46874cc.jsonl, updated_at=2026-12-24T09:08:17+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
-
-### keywords
-
-- Diagnose and fix 项目快照不完整或重复 export error, Preference upload failure
-
-
-## Task 2: Repair underlying duplicate projects (partial)
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_duplicate_projects_chat_recovery.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\24\rollout-2026-12-24T16-53-34-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2a741-75ae-7a40-8e11-6ec0a46874cc.jsonl, updated_at=2026-12-24T09:08:17+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
-
-### keywords
-
-- Fix project auto-identification duplicates, Repair underlying duplicate projects
-
-
-## Task 3: Recover named chats (success)
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_duplicate_projects_chat_recovery.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\24\rollout-2026-12-24T16-53-34-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2a741-75ae-7a40-8e11-6ec0a46874cc.jsonl, updated_at=2026-12-24T09:08:17+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
-
-### keywords
-
-- Find 音游 and 更新一图流数据, Recover named chats
-
-
-## Task 4: Audit additional missing chats (success)
-
-### rollout_summary_files
-
-- rollout_summaries/2026-11-04T01-02-35-TeLj-filesync_codex_duplicate_projects_chat_recovery.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-04\cong, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\12\24\rollout-2026-12-24T16-53-34-01a1a414-4975-7c33-80ad-a44c9a087bd5_01a2a741-75ae-7a40-8e11-6ec0a46874cc.jsonl, updated_at=2026-12-24T09:08:17+00:00, thread_id=01a1a414-4975-7c33-80ad-a44c9a087bd5)
-
-### keywords
-
-- Find additional older chats and inventory them, Audit additional missing chats
-
-
-## User preferences
-
-- User: `四个同名同路径的重复记录是因为我上次自动识别项目的时候好像出了问题，你也一起修复一下` -> address underlying project records, not just export validation. [Task 2]
-- User named older missing chats `音游、更新一图流数据` -> search historical titles and provide direct links to verified readable chats. [Task 3]
-- User: `应该还有好多聊天，你看看能不能找到` -> broaden search beyond named examples and provide a searchable index. [Task 4]
-
-## Reusable knowledge
-
-- In `C:\Users\605\Documents\FileSync\codex-preferences.py`, `capture` previously assigned the same legacy ID to two server projects. Validation rejected duplicate `legacy_id` even though server IDs were unique. Read-only inspection showed 8 live projects, 4 duplicate pairs; old snapshot valid and baseline hash matched. [Task 1]
-- Canonicalize only with existing legacy mapping plus matching name and normalized nonempty roots. Remap thread references and project order in snapshot; do not blindly merge by name. Check `--export --check-only`, repeat exports on a SQLite backup copy, validate restore and pending retention. Verified 4 projects, 276 preference entries, 6 pending, 14 tests passed. [Task 1]
-- Install with original hash comparison and atomic replacement; update `项目说明与故障恢复.md`. Installed live check-only passed, actual upload not verified. [Task 1]
-- Menu 12 now uses `plan_restore(..., existing_projects_only=True)` and does not create pending projects. `unused_project_aliases` permits deletion only for mapped aliases with matching metadata, no references in global state, threads or catalog, and no unknown project foreign keys. Redirect `project_idempotency_keys` to canonical owner before deletion. [Task 2]
-- Live-data copy test: 8→4 projects, identical memberships/pins, `PRAGMA quick_check` ok, second run removed 0. 17 regression tests passed. Installed script but live check-only still reported 4 removable; Codex running. Fully exit Codex then FileSync menu 12; backup under `.codex/.filesync-preferences-backups/`. [Task 2]
-- `闲聊 - 音游` renamed `引诱`: `codex://threads/01a13a76-3840-7ff1-9bb2-e275f75b1894`. `更新一图流并调整作业部署`: `codex://threads/01a1582c-844c-7c13-b25b-67921b416404`. [Task 3]
-- Compared native app-server messages against raw `history_base` chains in isolated copied home; 107 and 80 messages respectively matched. Existing readable chat does not require destructive reimport. [Task 3]
-- Paginate `mcp__codex_app__list_threads` with `mode:'history',source:'codex',hostId:'local',archived:false/true,limit:50`; compare against `state_5.sqlite`, raw rollouts, session index, Git all/reflog and `.fs-backups`. Read suspected omitted threads by ID. [Task 4]
-- Audit found 193 archived, 62 independent active, 15 attached = 270 entries. `获取并保存明日方舟干员数据` (`01a20688-742f-7023-a58e-0579671b2d71`) and `(2)` (`01a1490c-56e1-7bb3-b635-52ccd7dea69a`) were absent from normal list but readable by ID. Six raw-only records were guardian/subagents, not independent missing chats. Historical Git had two absent segments, reported previously deleted on user request. Do not equate every raw segment with a normal chat. [Task 4]
-- `outputs/Codex 聊天索引.md` includes current and old names, dates, project/parent, links and separate archive/active/attached sections; 270 unique links verified. Links use `codex://threads/<id>?hostId=local`. [Task 4]
-
-## Failures and how to do differently
-
-- Failed test `AssertionError: 0 != 1` exposed retained references and danger of normalizing away original SQL references. Preserve original IDs for previously referenced aliases; do not delete them merely because snapshot canonicalizes them. Exact duplicate creation trigger remained unproven despite migration-code inspection. [Task 2]
 
 # Task Group: FlClash AI 美国分流与订阅扩展脚本
 scope: 通过 FlClash 扩展脚本为 ChatGPT、Gemini 和 AI Studio 增量配置美国节点分流，保留订阅和其他配置。
@@ -917,7 +1929,7 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
 
 ### keywords
 
@@ -928,7 +1940,7 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl.zst, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
 
 ### keywords
 

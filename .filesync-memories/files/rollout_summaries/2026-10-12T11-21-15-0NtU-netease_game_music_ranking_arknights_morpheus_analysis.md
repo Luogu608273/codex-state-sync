@@ -1,6 +1,6 @@
 thread_id: 01a12fd8-6c2e-79d0-ad7d-1a99f236e032
 updated_at: 2026-12-23T08:28:24+00:00
-rollout_path: C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl.zst
+rollout_path: \\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl
 cwd: \\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat
 git_branch: main
 
