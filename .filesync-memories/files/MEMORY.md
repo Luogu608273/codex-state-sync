@@ -1,3 +1,139 @@
+# Task Group: GTL 发电阵列蒸汽限量、耗汽与 LaserIO 计数过滤器
+scope: 本地 GTL 发电阵列蒸汽共享、吞吐和具体过滤器操作。
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=仅在核对本地整合包版本、配置和机器档位后复用；方案及数字未经游戏内验证。
+
+## Task 1: 四台基础蒸汽轮机耗汽与共享蒸汽限量
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-29T10-03-02-M536-gtl_steam_generator_array_laserio_count_filter.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\29\rollout-2026-12-29T18-03-02-01a2c140-db18-70b1-bfa5-c743089c12e4.jsonl, updated_at=2026-12-29T10:16:36+00:00, thread_id=01a2c140-db18-70b1-bfa5-c743089c12e4)
+
+### keywords
+
+- 发电阵列, 基础蒸汽轮机, 计数过滤器, LaserIO, 共享蒸汽, KEEP_EXACT, mB/t
+
+## User preferences
+
+- 用户纠正“巨型输入仓太大了，会把所有蒸汽全部吞走，而我的蒸汽可能会有别的用途，我可以限制数量吗” → 保留其他消费者所需蒸汽，区分缓冲容量和目标库存。[Task 1]
+- 问“计数过滤器怎么用”时提供实际 GUI 点击步骤，而非仅讲原理。[Task 1]
+
+## Reusable knowledge
+
+- 本地 LaserIO 源码显示输入端计数过滤器限制目标库存，抽取端计数过滤器保留源端库存；提议同一专用频道、断开旁路，目标 64000 mB、源端保留 128000 mB，但这些仅为未实测起点，源罐容量须大于保留量。本地配置无超频为 5000 mB/20 ticks，须核实吞吐。[Task 1]
+- 流体卡内插入计数过滤器，从 JEI 拖蒸汽至幽灵槽；空手左右键调整，Alt 1000 mB、Shift+Alt 10000 mB；过滤器数量与每次抽取量不同。具体操作源代码支持但未经游戏内确认。[Task 1]
+- 版本匹配源码推算四台约 4096 mB/t、十六台约 16384 mB/t；按批次抽取，可能突然掉库存。效率和整数时间受阵列档位影响，不能不核对地推广。[Task 1]
+
+## Failures and how to do differently
+
+- 巨型输入仓可能吞走共享蒸汽；优先核对其他用途、生产和传输能力，再确定限额。通用文档速率与本地配置不一致，以实际 JAR、配置和对应源码为准。[Task 1]
+
+# Task Group: GTL 屠宰场、炽焰之啄颅剑与和平模式下界之星
+scope: 本地 GTL 物品机制、屠宰场回路及和平模式资源路线。
+applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=核对实际整合包版本、当前进度和配置；配方路线未完成实机验证。
+
+## Task 1: 啄颅剑与屠宰场输入槽
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-29T10-24-40-ydEf-gtl_peaceful_nether_stars_and_slaughterhouse.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\29\rollout-2026-12-29T18-24-40-01a2c154-a93c-7ec1-9a01-1b788e48f3f3.jsonl, updated_at=2026-12-29T10:30:31+00:00, thread_id=01a2c154-a93c-7ec1-9a01-1b788e48f3f3)
+
+### keywords
+
+- 炽焰之啄颅剑, avaritia:skull_fire_sword, 屠宰场, 编程电路, 虚拟模式, 和平, 玩家击杀掉落
+
+## Task 2: 保持和平模式获取凋灵骷髅头或下界之星
+
+### rollout_summary_files
+
+- rollout_summaries/2026-12-29T10-24-40-ydEf-gtl_peaceful_nether_stars_and_slaughterhouse.md (cwd=\\?\C:\Users\605\Documents\Codex\CHAT with GPT, rollout_path=C:\Users\605\.codex\sessions\2026\12\29\rollout-2026-12-29T18-24-40-01a2c154-a93c-7ec1-9a01-1b788e48f3f3.jsonl, updated_at=2026-12-29T10:30:31+00:00, thread_id=01a2c154-a93c-7ec1-9a01-1b788e48f3f3)
+
+### keywords
+
+- 和平模式, 下界之星, nether_star_dust, 闪电处理器, GravityCondition, enableSkyBlokeMode, 无重力
+
+## User preferences
+
+- 用户问“屠宰场的输入槽是干什么用的，放击杀工具吗” → 先回答是否需要工具和如何设置电路。[Task 1]
+- “一直开和平模式，现阶段还有什么办法获取凋灵骷髅头或者直接做下界之星” → 保持和平约束，核实当前阶段，兼查直接合成路线。[Task 2]
+
+## Reusable knowledge
+
+- 本地 Re:Avaritia 名称为炽焰之啄颅剑；匹配源码显示玩家近期攻击骷髅类且任一手持剑可增加凋灵骷髅头掉落，和平下普通敌对骷髅可用性受限。[Task 1]
+- 屠宰场无需放击杀工具；本地说明回路 1 非敌对、2 敌对，实体生成模式支持玩家击杀掉落但需非和平；虚拟模式可和平运行但缺少玩家击杀掉落。GUI 放置未实机确认。[Task 1]
+- 本地 `kubejs/server_scripts/minecraft.js` 有钻石粉、铱粉、火箭燃料、下界空气制下界之星粉的闪电处理器配方；`GravityCondition` 检查重力仓或轨道，本地 `enableSkyBlokeMode: false`，不能照任务书假定 Y313 即可。[Task 2]
+
+## Failures and how to do differently
+
+- 虚拟掉落表不等于实体玩家击杀掉落，勿据此保证和平模式刷头。[Task 1]
+- 本次未确认铱粉早期可得性、粉末压缩准确配方或重力仓当前可获得性，且任务结束前没有最终答案；先核实这些前置和用户实际阶段，勿断言已有可行路线。[Task 2]
+
+# Task Group: Windows 内存排查 PcaSvc、WpnUserService 与 MuMu Driver Locked
+scope: 高内存、服务句柄和虚拟机锁页的现场诊断及前后验证。
+applies_to: cwd=C:\Users\605\Documents\Codex\2026-11-13\d-2; reuse_rule=流程可复用，但服务状态、句柄和设备路径均须实时复核；先确认操作授权。
+
+## Task 1: 诊断并验证 PcaSvc 进程句柄堆积
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-13T02-13-58-uXkE-windows_memory_pcasvc_mumu_diagnostics.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-13\d-2, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T10-13-58-01a1d2ae-df3f-75e3-9eca-aa7f685deb5c.jsonl, updated_at=2026-12-28T08:57:32+00:00, thread_id=01a1d2ae-df3f-75e3-9eca-aa7f685deb5c)
+
+### keywords
+
+- PcaSvc, Win32_Service, svchost, process handles, process objects, private working set
+
+## Task 2: 区分通知服务和 MuMu 锁页，解释 RAMMap Unused
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-13T02-13-58-uXkE-windows_memory_pcasvc_mumu_diagnostics.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-11-13\d-2, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\11\13\rollout-2026-11-13T10-13-58-01a1d2ae-df3f-75e3-9eca-aa7f685deb5c.jsonl, updated_at=2026-12-28T08:57:32+00:00, thread_id=01a1d2ae-df3f-75e3-9eca-aa7f685deb5c)
+
+### keywords
+
+- WpnUserService, RAMMap, Driver Locked, Unused, MuMuVMMManage, GMM, Available
+
+## User preferences
+
+- 用户指定“现在关闭 PcaSvc，检查一下内存，忽略 mumu 模拟器” → 遵守排除范围；当时停用服务有明确授权，不代表以后永久修改其他服务也获授权。[Task 1][Task 2]
+- 用户问“推送通知服务有没有优化的可能” → 先评估影响，不把调查当作永久禁用授权。[Task 2]
+
+## Reusable knowledge
+
+- 用 `Win32_Service.ProcessId` 映射 svchost；进程对象数与运行进程数不同，其他进程持句柄可使终止的进程对象保留。曾发现 PcaSvc 持 51842 个进程对象；另一次重启后对象 12219→377、可用内存 884→2064 MiB。[Task 1]
+- 先前禁用后又观察到 Running/Manual，原因未知；重新核查当前 State、StartMode 和注册表 Start。授权操作后读取提权辅助脚本结果，并独立检查状态和前后多次内存采样；最近一次 524→284 对象但可用内存未明显增加。[Task 1]
+- WpnUserService 高句柄多为键和事件；一次重启 13259→454 句柄但 private WS 仅 13.4→7.4 MiB，不等于同一泄漏。RAMMap Driver Locked 与 MuMu `debugvm <UUID> statistics --pattern=/GMM/VM/Allocated/cBasePages` 可交叉核对，先发现当前 UUID；VM 配额不是实际分配。[Task 2]
+- RAMMap Unused 的 Total 不等于被占用：查看 Active、Standby、Free、Zeroed 列，Free 和 Zeroed 可复用。GUI 捕获超时曾用提权 RAMMap 输出 .rmp 后解析成功。[Task 2]
+
+## Failures and how to do differently
+
+- 不以单次句柄数或重启前后 Available 波动断定泄漏及收益；私有工作集不包含驱动锁页，合计对不上时查 RAMMap 和虚拟机统计。[Task 1][Task 2]
+
+# Task Group: OI 黑题 DP 选题与 NOIP 式部分分设计
+scope: 项目内选黑题并设计非平凡性质档和训练题面。
+applies_to: cwd=C:\Users\605\Documents\Codex\MAA OI Assistant; reuse_rule=项目规则与用户已做题记录需重新核实；自拟评分不等于官方评测。
+
+## Task 1: 选择黑题并设计部分分训练题面
+
+### rollout_summary_files
+
+- rollout_summaries/2026-11-23T12-19-30-sEiO-oi_black_dp_noip_partial_scoring.md (cwd=\\?\C:\Users\605\Documents\Codex\MAA OI Assistant, rollout_path=C:\Users\605\.codex\sessions\2026\11\23\rollout-2026-11-23T20-19-30-01a20858-dac0-7e80-a289-1501e484a87e.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a20858-dac0-7e80-a289-1501e484a87e)
+
+### keywords
+
+- 黑题 DP, NOIP 2025 T3, P14637, P4383, P5896, P9171, 性质分, Markdown
+
+## User preferences
+
+- “不要林克卡特树，做过了”“你给的题太水了，这个也做过了” → 选题兼顾独立满分难度与已做题；记录未命中不证明没做过。[Task 1]
+- “有没有性质分” → 部分分需考虑独立有意义的特殊性质，不只按规模分档；“然后整理成 markdown”时产出实际文件。[Task 1]
+
+## Reusable knowledge
+
+- 先读项目 `oi-training` 技能、训练记录和档案；P14637 参考表前 12 点规模、13–19 点参数限制、20–25 点完整范围。最终 P9171 文档自拟 25 点共 100 分，须与原题官方评测区分。[Task 1]
+
+## Failures and how to do differently
+
+- P4383 和 P5896 均被用户指出做过；P9171 性质分只检查点号和总分，未独立验证对两问的实际算法收益，不能据此称性质有效。[Task 1]
+
 # Task Group: GTL FTB 存档、蒸汽多方块与 HV 进度规划
 scope: 按用户实际设备与存档选择下一步、区分机器档位并评估蒸汽供电。
 applies_to: cwd=C:\Users\605\Documents\Codex\CHAT with GPT; reuse_rule=GTL 1.4.5.0 local installation; verify version and current save before reuse
@@ -1929,7 +2065,7 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_gacha_rankings_arknights_morpheus_damage.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-28T08:58:11+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
 
 ### keywords
 
@@ -1940,7 +2076,7 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_game_music_ranking_arknights_morpheus_analysis.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-23T08:28:24+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
+- rollout_summaries/2026-10-12T11-21-15-0NtU-netease_gacha_rankings_arknights_morpheus_damage.md (cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat, rollout_path=\\?\C:\Users\605\.codex\sessions\2026\10\12\rollout-2026-10-12T19-59-03-01a12fd8-6c2e-79d0-ad7d-1a99f236e032_01a12ffb-0abe-75f2-9fed-e757aa81a3d5.jsonl, updated_at=2026-12-28T08:58:11+00:00, thread_id=01a12fd8-6c2e-79d0-ad7d-1a99f236e032)
 
 ### keywords
 
@@ -1961,7 +2097,6 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 - `https://music.163.com/api/v1/artist/songs?id=32540734&order=hot&limit=50&offset=0` returned the same first six as screenshot and `/api/artist/32540734` hotSongs; `order=time` differed. `12487174` is HOYO-MiX. Both sampled hotSongs lists had 50/50 popularity=100. Preserve returned order; exact tie-break algorithm remains unknown. [Task 1]
 - 铁花飞 (3342981041) preceded Speed of Light (1403774122) despite 8083 vs 25285 comments; not descending comments. `/api/v1/resource/comments/R_SO_4_<songid>?limit=1&offset=0` returns `total` for comment count. [Task 1]
-- `/api/tag/list/get` exposed tags 6084 (二次元游戏原声带), 1025 (游戏音乐); artist-specific hot order is not a cross-artist global rank. [Task 1]
 - Windows Python requests worked with Mozilla UA and NetEase Referer; use `python -X utf8 -` to avoid garbled Chinese. Relative artifacts `music_heat_2026-10-12/ordering_evidence.json`, `hotSongs_check.json`, `hot_check.json`, `time_check.json` contain comparison snapshots. [Task 1]
 - PRTS https://prts.wiki/w/莫菲丝 lists E2 Lv90 attack 675 + trust 60 + module 3 60 = 795 at P1; base interval 1.6s. State RES, potential, module and external buffs. [Task 2]
 - S2 M3: +200% ATK, +75 ASPD, four targets, 40s; 20% sleep proc, nightmare wake 300% ATK AoE. Wake depends on 40% max HP threshold and 4s duration; proc rate is not explosion count. S3 M3: +160% ATK, 230% main, 105% splash, two targets, 35s. [Task 2]
@@ -1970,7 +2105,7 @@ applies_to: cwd=\\?\C:\Users\605\Documents\Codex\2026-10-22\new-chat; reuse_rule
 
 ## Failures and how to do differently
 
-- Numeric score saturation did not prove the platform cannot order songs. Do not claim the exact hidden tie-break or a global ranking without evidence. [Task 1]
+- Numeric score saturation did not prove the platform cannot order songs. 全二游榜不可只凭两位音乐人断言全站 Top 20；需扩大候选并核对归属。 Do not claim the exact hidden tie-break or a global ranking without evidence. [Task 1]
 - Prior answer omitted wake damage and failed to distinguish aggregate from individual at first. Check every mechanic before labeling total complete. Full mechanisms depend on geometry, HP and trigger frequency; give explicit conditional scenarios when exact counts unavailable. [Task 2]
 - Bilibili search sometimes returned `HTTP Error 412: Precondition Failed`; PRTS and raw game data provided numeric evidence. Separate pre-release speculation from post-release reports. [Task 2]
 
